@@ -1,4 +1,3 @@
-// app/page.tsx
 import Navbar from './Components/Layouts/Navbar'
 import GroupeForm from './Components/GroupeForm'
 

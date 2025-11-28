@@ -1,4 +1,3 @@
-// src/app/groupe/nouveau/page.tsx
 "use client";
 
 import { useState, FormEvent } from "react";
