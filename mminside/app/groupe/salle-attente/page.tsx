@@ -9,6 +9,7 @@ export default function SalleAttentePage() {
     const code = searchParams.get("code") ?? "";
 
     const joueurs = [prenom].filter(Boolean);
+    // TODO BACK
 
     return (
         <main className="min-h-screen flex flex-col">

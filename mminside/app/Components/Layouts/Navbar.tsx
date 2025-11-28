@@ -9,12 +9,12 @@ export default function Navbar() {
 
     return (
         <nav className="relative flex items-center justify-between px-5 pt-6 pb-4">
-            {/* Logo cliquable vers la page d'accueil */}
+
             <Link href="/" className="flex items-center space-x-2">
                 <Image src="/logo.png" alt="Logo Student" width={100} height={100} />
             </Link>
 
-            {/* Bouton burger */}
+
             <button
                 aria-label="Menu"
                 onClick={() => setOpen(!open)}
