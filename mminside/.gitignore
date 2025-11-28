@@ -40,6 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+<<<<<<< HEAD
 
 .idea/*
 node_modules
+=======
+.idea/*
+>>>>>>> origin/Mohamed
