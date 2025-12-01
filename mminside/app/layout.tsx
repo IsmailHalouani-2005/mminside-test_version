@@ -1,25 +1,16 @@
-<<<<<<< HEAD
-import './globals.css'
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-    return (
-        <html lang="fr">
-        <body>{children}</body>
-        </html>
-    )
-}
-=======
+// HEAD
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css"; // Import du CSS global (si tu en as un)
+import PreLoader from "@/app/Components/PreLoader";
+import { Raleway } from "next/font/google";
 
-// Configuration de la police (optionnel mais recommandé)
-const inter = Inter({ subsets: ["latin"] });
-
+const raleway = Raleway({
+    variable: "--font-raleway",
+});
 // Métadonnées pour le SEO (titre de l'onglet, description)
 export const metadata: Metadata = {
-    title: "Mon Application Next.js",
-    description: "Créée avec Next.js",
+    title: "MMInside",
+    description: "Amuses toi bien !",
 };
 
 export default function RootLayout({
@@ -28,12 +19,12 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="fr">
-        <body className={inter.className}>
-        {/* C'est ici que le contenu de tes pages sera injecté */}
+        <html lang="fr" >
+        <body  className={raleway.variable}>
+        <PreLoader />
         {children}
         </body>
         </html>
     );
 }
->>>>>>> origin/PROD
+
