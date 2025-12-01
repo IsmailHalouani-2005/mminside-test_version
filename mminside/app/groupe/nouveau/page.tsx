@@ -4,6 +4,7 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/app/Components/Layouts/Navbar";
+import {createRoom} from "@/app/lib/game";
 
 function generateGroupCode(length = 6) {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -16,21 +17,26 @@ function generateGroupCode(length = 6) {
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
-    const [code, setCode] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false); // État de chargement
     const router = useRouter();
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
-        const newCode = generateGroupCode();
-        setCode(newCode);
+        setLoading(true);
 
-        // TODO BACK : créer le groupe en base, ajouter le joueur, etc.
+        try {
+            // APPEL À FIREBASE ICI
+            const { code } = await createRoom(prenom);
 
-        const params = new URLSearchParams({
-            prenom,
-            code: newCode,
-        });
-        router.push(`/groupe/salle-attente?${params.toString()}`);
+            // On redirige vers la salle d'attente avec le code
+            // Plus besoin de passer le prénom dans l'URL, il est dans la DB !
+            router.push(`/groupe/salle-attente?code=${code}`);
+        } catch (error) {
+            console.error("Erreur création:", error);
+            alert("Erreur lors de la création du groupe");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -47,6 +53,7 @@ export default function NouveauGroupePage() {
                     className="w-full max-w-xs mx-auto flex flex-col gap-3 mt-2"
                 >
                     <input
+                        disabled={loading}
                         type="text"
                         placeholder="Prénom"
                         value={prenom}
@@ -56,17 +63,18 @@ export default function NouveauGroupePage() {
                     />
 
                     <button
+                        disabled={loading}
                         type="submit"
                         className="mt-2 w-full rounded-md bg-emerald-400 py-3 text-sm font-semibold text-white tracking-wide"
                     >
-                        CRÉER LE GROUPE
+                        {loading ?  "CRÉATION..." : "CRÉER LE GROUPE"}
                     </button>
 
-                    {code && (
-                        <p className="mt-3 text-center text-sm font-semibold text-emerald-500">
-                            Code de groupe : {code}
-                        </p>
-                    )}
+                    {/*{code && (*/}
+                    {/*    <p className="mt-3 text-center text-sm font-semibold text-emerald-500">*/}
+                    {/*        Code de groupe : {code}*/}
+                    {/*    </p>*/}
+                    {/*)}*/}
                 </form>
             </section>
 

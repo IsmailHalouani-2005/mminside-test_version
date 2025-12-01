@@ -1,15 +1,50 @@
 // src/app/groupe/salle-attente/page.tsx
 "use client";
 
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/app/Components/Layouts/Navbar";
+import { rtdb } from "@/app/lib/firebase";
+import { ref, onValue } from "firebase/database";
 
+type Player = {
+    pseudo: string;
+    isReady: boolean;
+}
 export default function SalleAttentePage() {
     const searchParams = useSearchParams();
     const prenom = searchParams.get("prenom") ?? "";
     const code = searchParams.get("code") ?? "";
 
+    const [playersList, setPlayersList] = useState<Player[]>([])
+    const [loading, setLoading] = useState<boolean>(true)
+
     const joueurs = [prenom].filter(Boolean);
+
+    useEffect(() => {
+        if (!code) return;
+
+        // 1. Référence vers la liste des joueurs de CETTE room
+        const playersRef = ref(rtdb, `rooms/${code}/players`);
+
+        // 2. Écouteur Temps Réel (Le remplaçant du SSE)
+        const unsubscribe = onValue(playersRef, (snapshot) => {
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                // Firebase renvoie un objet { "uid1": {pseudo...}, "uid2": {pseudo...} }
+                // On transforme ça en tableau pour l'afficher
+                const playersArray = Object.values(data) as Player[];
+                setPlayersList(playersArray);
+            } else {
+                setPlayersList([]);
+            }
+            setLoading(false);
+        });
+
+        // 3. Nettoyage quand on quitte la page
+        return () => unsubscribe();
+    }, [code]);
+
 
     return (
         <main className="min-h-screen flex flex-col">
@@ -34,15 +69,19 @@ export default function SalleAttentePage() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        {joueurs.map((j) => (
-                            <div
-                                key={j}
-                                className="flex items-center gap-2 rounded-md bg-gray-100 px-4 py-3 text-sm"
-                            >
-                                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                                <span>{j}</span>
-                            </div>
-                        ))}
+                        {loading ? (
+                            <p className="text-sm text-gray-400 italic">Chargement des joueurs...</p>
+                        ) : (
+                            playersList.map((joueur, index) => (
+                                <div
+                                    key={index}
+                                    className="flex items-center gap-3 rounded-md bg-gray-100 px-4 py-3 text-sm transition-all animate-in fade-in slide-in-from-bottom-2"
+                                >
+                                    <span className={`h-2.5 w-2.5 rounded-full ${joueur.isReady ? 'bg-green-500' : 'bg-emerald-500'}`} />
+                                    <span className="font-medium">{joueur.pseudo}</span>
+                                </div>
+                            ))
+                        )}
                     </div>
                 </div>
             </section>
