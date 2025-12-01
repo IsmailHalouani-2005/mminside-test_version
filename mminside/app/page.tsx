@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import Navbar from './Components/Layouts/Navbar'
 import GroupeForm from './Components/GroupeForm'
 
@@ -16,3 +17,12 @@ export default function HomePage() {
         </main>
     )
 }
+=======
+export default function Home() {
+    return (
+        <main className="flex min-h-screen flex-col items-center justify-between p-24">
+            <h1>Bienvenue sur mon app Next.js !</h1>
+        </main>
+    );
+}
+>>>>>>> origin/PROD
