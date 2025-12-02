@@ -1,4 +1,3 @@
-// src/app/groupe/salle-attente/page.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -20,6 +19,7 @@ export default function SalleAttentePage() {
     const [loading, setLoading] = useState<boolean>(true)
 
     const joueurs = [prenom].filter(Boolean);
+    // TODO BACK
 
     useEffect(() => {
         if (!code) return;

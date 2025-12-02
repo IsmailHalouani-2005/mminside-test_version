@@ -1,9 +1,8 @@
-// app/page.tsx
+// HEAD
 import Navbar from './Components/Layouts/Navbar'
 import GroupeForm from './Components/GroupeForm'
 
 export default function HomePage() {
-
     return (
         <main className="w-screen h-screen max-w-[480px] mx-auto bg-white flex flex-col">
             <Navbar />

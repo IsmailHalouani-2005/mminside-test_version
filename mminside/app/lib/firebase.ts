@@ -21,7 +21,7 @@ const firebaseConfig = {
 
 // Initialisation (Pattern Singleton pour éviter les erreurs Next.js)
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const analytics = getAnalytics(app);
+// const analytics = getAnalytics(app)
 
 // On exporte les outils
 export const rtdb = getDatabase(app);

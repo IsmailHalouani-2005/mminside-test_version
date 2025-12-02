@@ -1,4 +1,3 @@
-// src/app/components/GroupeForm.tsx
 "use client";
 
 import {FormEvent, use, useState} from "react";

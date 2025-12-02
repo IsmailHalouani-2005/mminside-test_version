@@ -41,9 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 <<<<<<< HEAD
-
-.idea/*
-node_modules
 =======
+
+>>>>>>> origin/PROD
 .idea/*
->>>>>>> origin/Mohamed
