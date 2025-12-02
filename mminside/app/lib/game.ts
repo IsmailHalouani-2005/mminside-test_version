@@ -1,4 +1,4 @@
-import { rtdb } from "./firebase"; // Ton fichier de config
+import {db, rtdb} from "./firebase"; // Ton fichier de config
 import { ref, set, get, child, update, onDisconnect } from "firebase/database";
 import { getAuth, signInAnonymously } from "firebase/auth";
 
@@ -24,6 +24,7 @@ export const createRoom = async (pseudo: string) => {
 
     // B. On prépare les données initiales
     const roomRef = ref(rtdb, `rooms/${code}`);
+
 
     const initialData = {
         status: "LOBBY",
@@ -76,4 +77,17 @@ export const joinRoom = async (code: string, pseudo: string) => {
     onDisconnect(playerRef).remove();
 
     return { code: codeUpperCase, uid };
+};
+
+// 3. CHANGER LE STATUT "PRÊT"
+export const togglePlayerReady = async (code: string, isReady: boolean) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+
+    const codeUpperCase = code.toUpperCase();
+    const playerRef = ref(rtdb, `rooms/${codeUpperCase}/players/${uid}`);
+
+    await update(playerRef, {
+        isReady: isReady
+    });
 };
