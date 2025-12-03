@@ -16,10 +16,10 @@ export default function GroupeForm() {
         // TODO: logique de join / create group
         try {
             // LOGIQUE REJOINDRE FIREBASE
-            await joinRoom(code, prenom);
+            await joinRoom(code.toUpperCase(), prenom);
 
             // Si c'est bon, on va dans la salle d'attente
-            router.push(`/groupe/salle-attente?code=${code}`);
+            router.push(`/groupe/salle-attente?code=${code.toUpperCase()}`);
         } catch (error) {
             console.error(error);
             alert("Code invalide ou erreur de connexion");
