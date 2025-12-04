@@ -1,4 +1,4 @@
-import { rtdb } from "@/app/lib/firebase"; // Vérifie bien ton chemin d'import (src/lib ou src/app/lib)
+import { rtdb } from "@/app/lib/firebase";
 import { ref, set, get, child, update, remove, onDisconnect, serverTimestamp } from "firebase/database";
 import { getAuth, signInAnonymously } from "firebase/auth";
 
@@ -48,7 +48,7 @@ export const cleanInactivePlayers = async (code: string) => {
 
     const players = snapshot.val();
     const now = Date.now();
-    const TIMEOUT = 5 * 60 * 1000; // 5 minutes
+    const TIMEOUT = 5 * 60 * 1000; // 5 minutes pour suppression définitive
 
     for (const [uid, player] of Object.entries(players) as [string, any][]) {
         if (player.isOnline === false && player.lastSeen) {
@@ -58,6 +58,53 @@ export const cleanInactivePlayers = async (code: string) => {
         }
     }
 };
+
+// --- NOUVELLE FONCTION : MIGRATION HÔTE ---
+export const checkAndMigrateHost = async (code: string) => {
+    const codeUpperCase = code.toUpperCase();
+    const roomRef = ref(rtdb, `rooms/${codeUpperCase}`);
+    const snapshot = await get(roomRef);
+
+    if (!snapshot.exists()) return;
+    const data = snapshot.val();
+    const players = data.players || {};
+    const currentHostId = data.hostId;
+    const currentHost = players[currentHostId];
+
+    const now = Date.now();
+    const HOST_TIMEOUT = 30 * 1000; // 30 secondes avant de changer de chef
+
+    // 1. Vérifier si l'hôte est mort
+    let hostIsDead = false;
+
+    // Cas A : L'hôte n'existe plus dans la liste des joueurs
+    if (!currentHost) {
+        hostIsDead = true;
+    }
+    // Cas B : L'hôte est marqué hors ligne depuis trop longtemps
+    else if (currentHost.isOnline === false && currentHost.lastSeen) {
+        if (now - currentHost.lastSeen > HOST_TIMEOUT) {
+            hostIsDead = true;
+        }
+    }
+
+    if (hostIsDead) {
+        console.log("💀 L'hôte est indisponible. Recherche d'un nouveau chef...");
+
+        // 2. Trouver le nouveau chef : Le plus ancien (joinedAt) qui est EN LIGNE
+        const onlinePlayers = Object.entries(players)
+            .map(([uid, p]: [string, any]) => ({ uid, ...p }))
+            .filter((p) => p.isOnline === true) // Important : il doit être là
+            .sort((a, b) => a.joinedAt - b.joinedAt); // Le plus petit timestamp = le plus vieux
+
+        if (onlinePlayers.length > 0) {
+            const newHost = onlinePlayers[0];
+            // 3. Mise à jour dans la base
+            await update(roomRef, { hostId: newHost.uid });
+            console.log(`👑 Le nouveau chef est : ${newHost.pseudo}`);
+        }
+    }
+}
 
 // --- ACTIONS DU JEU ---
 
@@ -71,7 +118,7 @@ export const createRoom = async (pseudo: string) => {
         status: "LOBBY",
         createdAt: Date.now(),
         hostId: uid,
-        teamName: "", // On initialise le nom d'équipe vide
+        teamName: "",
         players: {
             [uid]: {
                 pseudo: pseudo,
@@ -118,10 +165,6 @@ export const togglePlayerReady = async (code: string, isReady: boolean) => {
     await update(ref(rtdb, `rooms/${codeUpperCase}/players/${uid}`), { isReady });
 };
 
-// --- NOUVELLES FONCTIONS ---
-
-// 5. METTRE À JOUR LE NOM DE L'ÉQUIPE
-// On utilise un "debounce" côté front pour ne pas appeler ça à chaque lettre
 export const updateTeamName = async (code: string, name: string) => {
     const codeUpperCase = code.toUpperCase();
     await update(ref(rtdb, `rooms/${codeUpperCase}`), {
@@ -129,12 +172,11 @@ export const updateTeamName = async (code: string, name: string) => {
     });
 };
 
-// 6. LANCER LA PARTIE
 export const startGame = async (code: string) => {
     const codeUpperCase = code.toUpperCase();
     await update(ref(rtdb, `rooms/${codeUpperCase}`), {
-        status: "INGAME",     // Le statut change
-        currentStep: 1,       // On passe à l'étape 1 (ex: Intro / Rebus)
-        startTime: Date.now() // Utile pour le chrono global
+        status: "INGAME",
+        currentStep: 1,
+        startTime: Date.now()
     });
 };

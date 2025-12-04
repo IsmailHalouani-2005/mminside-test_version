@@ -8,6 +8,7 @@ import { ref, onValue } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import {
     cleanInactivePlayers,
+    checkAndMigrateHost, // ✅ Import de la migration
     keepAlive,
     startGame,
     updateTeamName
@@ -45,34 +46,33 @@ export default function SalleAttentePage() {
         return () => unsubscribeAuth();
     }, [auth]);
 
-    // 2. Écoute de la Room (FIXE : On écoute tout le dossier de la room)
+    // 2. Écoute de la Room
     useEffect(() => {
         if (!code) return;
-
-        // On écoute 'rooms/CODE' pour avoir le hostId ET les players en même temps
         const roomRef = ref(rtdb, `rooms/${code}`);
 
         const unsubscribeRoom = onValue(roomRef, (snapshot) => {
             if (snapshot.exists()) {
                 const data = snapshot.val();
 
-                // Redirection si le jeu a commencé
+                // Redirection si le jeu commence
                 if (data.status === "INGAME" && data.currentStep > 0) {
                     router.push(`/game/${code}`);
                     return;
                 }
 
                 setHostId(data.hostId);
+
+                // Mise à jour du nom d'équipe si modifié par quelqu'un d'autre
                 if (data.teamName && data.teamName !== teamName) {
                     setTeamName(data.teamName);
                 }
 
                 const playersData = data.players || {};
-                // Transformation robuste : on force isReady à true visuellement
                 const playersArray: Player[] = Object.entries(playersData).map(([key, value]: [string, any]) => ({
                     uid: key,
                     pseudo: value.pseudo,
-                    isReady: true, // Tout le monde est "Prêt" visuellement
+                    isReady: true, // Visuellement prêt dès qu'on est là
                     isOnline : value.isOnline
                 }));
 
@@ -85,20 +85,32 @@ export default function SalleAttentePage() {
         return () => unsubscribeRoom();
     }, [code, router]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // 3. Keep Alive
+    // 3. Keep Alive (Présence)
     useEffect(() => {
         if (code && currentUserUid) keepAlive(code);
     }, [code, currentUserUid]);
 
-    // 4. Nettoyage (Hôte uniquement)
+    // 4. Nettoyage des joueurs fantômes (Hôte uniquement)
     useEffect(() => {
         if (!code || !hostId || currentUserUid !== hostId) return;
         const interval = setInterval(() => cleanInactivePlayers(code), 60 * 1000);
         return () => clearInterval(interval);
     }, [code, hostId, currentUserUid]);
 
+    // 5. ✅ Surveillance du Chef (Tout le monde vérifie)
+    useEffect(() => {
+        if (!code) return;
+        // On vérifie toutes les 5 secondes si le chef est toujours vivant
+        // S'il est mort depuis >30s, checkAndMigrateHost nommera un nouveau chef
+        const interval = setInterval(() => {
+            checkAndMigrateHost(code);
+        }, 5000);
+        return () => clearInterval(interval);
+    }, [code]);
 
-    // Handlers
+
+    // --- HANDLERS ---
+
     const handleStartGame = async () => {
         if (currentUserUid !== hostId) return;
         try {
@@ -181,7 +193,6 @@ export default function SalleAttentePage() {
                                         </div>
                                     ))}
 
-                                    {/* Places vides */}
                                     {placesRestantes > 0 && Array.from({ length: placesRestantes }).map((_, i) => (
                                         <div key={`empty-${i}`} className="w-full rounded-[25px] bg-white border-2 border-[#F0F0F0] border-dashed px-6 py-3 text-xs flex items-center justify-center text-gray-300 font-semibold h-12">
                                             ...
