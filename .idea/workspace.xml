@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/mminside/app/dashboard/[uid]/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/pnpm-lock.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/public/home.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/public/moon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/public/play.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/public/sun.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/lib/firebase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/lib/firebase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings">
+    <execution />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="36I5gRNiBga4zFLcMu675Xcbixa" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Mohamed&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Moha3\\Desktop\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Moha3\Desktop\sae501-groupe2\mminside\public" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-PS-252.26830.95" />
+        <option value="bundled-php-predefined-a98d8de5180a-9b563d34894c-com.jetbrains.php.sharedIndexes-PS-252.26830.95" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="" />
+      <created>1764681386616</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764681386616</updated>
+      <workItem from="1764681397958" duration="7564000" />
+      <workItem from="1764754559312" duration="1480000" />
+      <workItem from="1764765770282" duration="5106000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

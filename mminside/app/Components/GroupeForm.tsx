@@ -1,79 +1,82 @@
-// src/app/components/GroupeForm.tsx
 "use client";
 
-import {FormEvent, use, useState} from "react";
+import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import {joinRoom} from "@/app/lib/game";
+import { joinRoom } from "@/app/lib/game";
 
 export default function GroupeForm() {
     const router = useRouter();
-    const [prenom, setPrenom] = useState<string>("")
+    const [prenom, setPrenom] = useState("");
     const [code, setCode] = useState("");
-    const [loading, setLoading] = useState<boolean>(false)
+    const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
-        setLoading(true)
-        // TODO: logique de join / create group
-        try {
-            // LOGIQUE REJOINDRE FIREBASE
-            await joinRoom(code, prenom);
+        setLoading(true);
 
-            // Si c'est bon, on va dans la salle d'attente
-            router.push(`/groupe/salle-attente?code=${code}`);
+        // IMPORTANT : On nettoie le code (retire les espaces) pour éviter les bugs
+        // " ABCD " devient "ABCD"
+        const cleanCode = code.trim().toUpperCase();
+
+        try {
+            // Logique de connexion Firebase
+            await joinRoom(cleanCode, prenom);
+
+            // Redirection vers la salle d'attente
+            router.push(`/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}`);
         } catch (error) {
             console.error(error);
-            alert("Code invalide ou erreur de connexion");
+            alert("Impossible de rejoindre : Code invalide ou erreur de connexion.");
         } finally {
             setLoading(false);
         }
     };
 
     return (
-
-        <form
-            onSubmit={handleSubmit}
-            className="w-full max-w-xs mx-auto flex flex-col gap-3 mt-24"
-        >
-            <h1 className="text-xl font-bold mb-8 text-center">
+        <form onSubmit={handleSubmit} className="mx-auto flex w-full max-w-xs flex-col items-center gap-6">
+            <h1 className="text-xl font-bold text-center mb-6 text-black">
                 Rejoindre ou créer un groupe
             </h1>
 
+            {/* Input Prénom */}
             <input
                 type="text"
                 placeholder="Prénom"
-                value={prenom}
                 required
-                disabled={loading}
+                value={prenom}
                 onChange={(e) => setPrenom(e.target.value)}
-                className="w-full rounded-md border border-gray-200 bg-gray-100 px-4 py-3 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                className="w-full rounded-[15px] bg-white px-6 py-4 text-sm shadow-md placeholder-gray-400 focus:outline-none text-black"
             />
 
-            <input
-                type="text"
-                value={code}
-                disabled={loading}
-                onChange={(e) => setCode(e.target.value)}
-                placeholder="Code du groupe"
-                className="w-full rounded-md border border-gray-200 bg-gray-100 px-4 py-3 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            />
+            {/* Ligne Code + Bouton Rejoindre */}
+            <div className="flex w-full gap-3">
+                <input
+                    type="text"
+                    placeholder="Code"
+                    value={code}
+                    // On garde l'affichage tel quel pour l'utilisateur, mais on nettoie au submit
+                    onChange={(e) => setCode(e.target.value.toUpperCase())}
+                    className="flex-1 min-w-0 rounded-[15px] bg-white px-6 py-4 text-sm shadow-md placeholder-gray-400 focus:outline-none text-black"
+                />
 
-            <button
-                disabled={loading || !prenom || !code}
-                type="submit"
-                className="mt-2 w-full rounded-md bg-emerald-400 py-3 text-sm font-semibold text-white tracking-wide"
-            >
-                {loading ? "CONNEXION..." : "REJOINDRE"}
-            </button>
+                <button
+                    type="submit"
+                    disabled={loading || !code || !prenom}
+                    className="w-1/3 rounded-[15px] bg-[#FFB8B8] px-2 py-4 text-xs font-semibold uppercase shadow-md text-black disabled:opacity-50 transition-transform active:scale-95 hover:bg-[#ffacac] flex items-center justify-center"
+                >
+                    {loading ? "..." : "Rejoindre"}
+                </button>
+            </div>
 
-            <div className="text-center text-xs text-gray-400 uppercase tracking-wide">
+            <div className="text-center text-xs font-bold text-gray-300 uppercase tracking-wide">
                 ou
             </div>
 
+            {/* Bouton Créer (Redirection) */}
             <button
                 type="button"
                 onClick={() => router.push("/groupe/nouveau")}
-                className="w-full rounded-md border border-emerald-400 py-3 text-sm font-semibold text-emerald-400 tracking-wide bg-white"
+                className="w-full rounded-[15px] bg-white border-2 border-[#F0F0F0] px-6 py-4 text-xs font-semibold uppercase shadow-sm text-gray-500 hover:bg-gray-50 transition-colors"
             >
                 CRÉER UN GROUPE
             </button>
