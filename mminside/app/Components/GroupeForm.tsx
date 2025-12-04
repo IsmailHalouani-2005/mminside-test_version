@@ -1,3 +1,4 @@
+// src/app/components/GroupeForm.tsx
 "use client";
 
 import {FormEvent, use, useState} from "react";
@@ -16,10 +17,10 @@ export default function GroupeForm() {
         // TODO: logique de join / create group
         try {
             // LOGIQUE REJOINDRE FIREBASE
-            await joinRoom(code.toUpperCase(), prenom);
+            await joinRoom(code, prenom);
 
             // Si c'est bon, on va dans la salle d'attente
-            router.push(`/groupe/salle-attente?code=${code.toUpperCase()}`);
+            router.push(`/groupe/salle-attente?code=${code}`);
         } catch (error) {
             console.error(error);
             alert("Code invalide ou erreur de connexion");
