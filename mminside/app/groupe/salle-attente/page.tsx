@@ -45,7 +45,7 @@ export default function SalleAttentePage() {
 
     return (
         <main className="min-h-screen flex flex-col bg-[#F7F6F6] text-black">
-            <Navbar prenom={prenom} showHome={false} showPlay={true} />
+            <Navbar prenom={prenom} showHome={false} showPlay={true} showChat={true}/>
 
             <section className="flex-1 flex items-center justify-center px-6">
                 <div className="w-full max-w-xs flex flex-col items-center gap-8">

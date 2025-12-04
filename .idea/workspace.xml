@@ -5,26 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mminside/app/dashboard/[uid]/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mminside/pnpm-lock.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mminside/public/home.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mminside/public/moon.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mminside/public/play.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mminside/public/sun.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/public/chat.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/globals.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/lib/firebase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/lib/firebase.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +70,7 @@
       <updated>1764681386616</updated>
       <workItem from="1764681397958" duration="7564000" />
       <workItem from="1764754559312" duration="1480000" />
-      <workItem from="1764765770282" duration="5106000" />
+      <workItem from="1764765770282" duration="7439000" />
     </task>
     <servers />
   </component>

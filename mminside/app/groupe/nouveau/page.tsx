@@ -27,7 +27,7 @@ export default function NouveauGroupePage() {
 
     return (
         <main className="flex min-h-screen flex-col bg-[#F3F3F3]">
-            <Navbar showHome={false} showPlay={false} />
+            <Navbar showHome={false} showPlay={false} showChat={false} />
 
 
             <section className="flex flex-1 items-center justify-center px-6">
