@@ -6,89 +6,123 @@ import { useSearchParams } from "next/navigation";
 import Navbar from "@/app/Components/Layouts/Navbar";
 import { rtdb } from "@/app/lib/firebase";
 import { ref, onValue } from "firebase/database";
+import {router} from "next/client";
 
-type Player = {
-    pseudo: string;
-    isReady: boolean;
-}
+type Player = { pseudo: string; isReady: boolean };
+
 export default function SalleAttentePage() {
     const searchParams = useSearchParams();
     const prenom = searchParams.get("prenom") ?? "";
     const code = searchParams.get("code") ?? "";
+    const uid = searchParams.get("uid")??"";
 
-    const [playersList, setPlayersList] = useState<Player[]>([])
-    const [loading, setLoading] = useState<boolean>(true)
-
-    const joueurs = [prenom].filter(Boolean);
+    const [playersList, setPlayersList] = useState<Player[]>([]);
+    const [loading, setLoading] = useState(true);
+    const MAX_PLAYERS = 4;
 
     useEffect(() => {
         if (!code) return;
 
-        // 1. Référence vers la liste des joueurs de CETTE room
+        // ✅ RECUPÈRE TOUS LES JOUEURS PRÉSENTS DANS LA SALLE
         const playersRef = ref(rtdb, `rooms/${code}/players`);
-
-        // 2. Écouteur Temps Réel (Le remplaçant du SSE)
         const unsubscribe = onValue(playersRef, (snapshot) => {
             if (snapshot.exists()) {
                 const data = snapshot.val();
-                // Firebase renvoie un objet { "uid1": {pseudo...}, "uid2": {pseudo...} }
-                // On transforme ça en tableau pour l'afficher
-                const playersArray = Object.values(data) as Player[];
-                setPlayersList(playersArray);
+                // Transforme l'objet Firebase en tableau de TOUS les joueurs
+                const allPlayers = Object.values(data) as Player[];
+                setPlayersList(allPlayers);
+                console.log("✅ Tous les joueurs récupérés:", allPlayers); // Debug
             } else {
                 setPlayersList([]);
             }
             setLoading(false);
         });
-
-        // 3. Nettoyage quand on quitte la page
         return () => unsubscribe();
     }, [code]);
 
+    const playersCount = playersList.length;
+    const placesRestantes = Math.max(0, MAX_PLAYERS - playersCount);
 
     return (
-        <main className="min-h-screen flex flex-col">
-            <Navbar />
+        <main className="min-h-screen flex flex-col bg-[#F7F6F6] text-black">
+            <Navbar prenom={prenom} showHome={false} showPlay={true} />
 
-            <section className="flex-1 flex flex-col items-center px-6 mt-6">
-                <h1 className="text-xl font-bold mb-4 text-center">
-                    En attente des autres joueurs...
-                </h1>
-
-                <input
-                    type="text"
-                    value={code}
-                    readOnly
-                    className="w-full max-w-xs rounded-md border border-gray-200 bg-gray-100 px-4 py-3 text-sm text-center mb-8"
-                />
-
-                <div className="w-full max-w-xs">
-                    <div className="mb-2">
-                        <p className="text-sm font-bold">Joueurs</p>
-                        <div className="h-0.5 w-16 bg-emerald-500 mt-1" />
+            <section className="flex-1 flex items-center justify-center px-6">
+                <div className="w-full max-w-xs flex flex-col items-center gap-8">
+                    <div className="w-full flex items-stretch gap-3">
+                        <div className="flex-1 rounded-[25px] bg-white shadow-md px-6 py-4 flex items-center text-sm text-gray-400">
+                            Nom de l'équipe
+                        </div>
+                        <div className="w-28 rounded-[25px] bg-[#FFB8B8] shadow-md px-4 py-4 flex items-center justify-center text-xs font-semibold tracking-[0.08em]">
+                            {code || "XXXXXXX"}
+                        </div>
                     </div>
 
-                    <div className="flex flex-col gap-2">
-                        {loading ? (
-                            <p className="text-sm text-gray-400 italic">Chargement des joueurs...</p>
-                        ) : (
-                            playersList.map((joueur, index) => (
-                                <div
-                                    key={index}
-                                    className="flex items-center gap-3 rounded-md bg-gray-100 px-4 py-3 text-sm transition-all animate-in fade-in slide-in-from-bottom-2"
-                                >
-                                    <span className={`h-2.5 w-2.5 rounded-full ${joueur.isReady ? 'bg-green-500' : 'bg-emerald-500'}`} />
-                                    <span className="font-medium">{joueur.pseudo}</span>
+                    <div className="w-full rounded-[25px] bg-white shadow-md px-5 py-4">
+                        <div className="mb-4 flex items-center justify-between">
+                            <p className="text-xs font-semibold text-gray-500">Joueurs</p>
+                            <p className="text-xs text-gray-400">
+                                {playersCount}/{MAX_PLAYERS}
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3 min-h-[120px]">
+                            {loading ? (
+                                <div className="col-span-2 text-center text-xs text-gray-400 italic py-8">
+                                    Recherche de joueurs...
                                 </div>
-                            ))
-                        )}
+                            ) : playersList.length === 0 ? (
+                                <div className="col-span-2 text-center text-xs text-gray-400 italic py-8">
+                                    Aucun joueur en attente
+                                </div>
+                            ) : (
+                                <>
+                                    {/* ✅ AFFICHE TOUS LES JOUEURS RÉCUPÉRÉS */}
+                                    {playersList.map((joueur, index) => (
+                                        <div
+                                            key={`${joueur.pseudo}-${index}`} // Meilleure clé
+                                            className={`w-full rounded-[25px] px-6 py-3 text-xs shadow-md border-2 flex items-center justify-center text-center h-12 ${
+                                                joueur.isReady
+                                                    ? "bg-[#FFB8B8] border-[#FFB8B8] text-black font-semibold"
+                                                    : "bg-white border-[#FFC9C9] text-gray-700"
+                                            }`}
+                                            title={joueur.isReady ? "Prêt" : "En attente"}
+                                        >
+                                            <span className="truncate">{joueur.pseudo}</span>
+                                            {joueur.isReady && (
+                                                <div className="ml-1 w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                            )}
+                                        </div>
+                                    ))}
+
+                                    {placesRestantes > 0 ? (
+                                        <div className="w-full rounded-[25px] bg-gradient-to-r from-gray-800 to-black px-6 py-3 text-xs shadow-md flex items-center justify-center text-white font-semibold h-12">
+                                            {placesRestantes} en attente...
+                                        </div>
+                                    ) : (
+                                        <div className="w-full rounded-[25px] bg-red-500 px-6 py-3 text-xs shadow-md flex items-center justify-center text-white font-semibold h-12">
+                                            🏁 Complet
+                                        </div>
+                                    )}
+
+                                </>
+                            )}
+                        </div>
+
                     </div>
+
+                    <button
+                        type="button"
+                        className="w-full rounded-[25px] bg-[#FFB8B8] px-6 py-4 text-xs font-semibold uppercase shadow-md text-black"
+                        onClick={() => {
+                            if (!uid) return; // éventuellement un check
+                            router.push(`/dashboard/${uid}`);
+                        }}
+                    >
+                        {loading ? "LANCEMENT..." : "COMMENCER"}
+                    </button>
                 </div>
             </section>
-
-            <footer className="py-4 text-center text-[10px] text-gray-400">
-                Copyright © 2025 - MMI
-            </footer>
         </main>
     );
 }
