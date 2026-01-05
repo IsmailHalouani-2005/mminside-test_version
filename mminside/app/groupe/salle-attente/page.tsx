@@ -13,6 +13,7 @@ import {
     updateTeamName
 } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
+import { InputText } from "@/app/Components/Input/InputText";
 
 type Player = {
     uid: string;
@@ -50,14 +51,12 @@ export default function SalleAttentePage() {
     useEffect(() => {
         if (!code) return;
 
-        // On écoute 'rooms/CODE' pour avoir le hostId ET les players en même temps
         const roomRef = ref(rtdb, `rooms/${code}`);
 
         const unsubscribeRoom = onValue(roomRef, (snapshot) => {
             if (snapshot.exists()) {
                 const data = snapshot.val();
 
-                // Redirection si le jeu a commencé
                 if (data.status === "INGAME" && data.currentStep > 0) {
                     router.push(`/game/${code}`);
                     return;
@@ -69,12 +68,11 @@ export default function SalleAttentePage() {
                 }
 
                 const playersData = data.players || {};
-                // Transformation robuste : on force isReady à true visuellement
                 const playersArray: Player[] = Object.entries(playersData).map(([key, value]: [string, any]) => ({
                     uid: key,
                     pseudo: value.pseudo,
-                    isReady: true, // Tout le monde est "Prêt" visuellement
-                    isOnline : value.isOnline
+                    isReady: true,
+                    isOnline: value.isOnline
                 }));
 
                 setPlayersList(playersArray);
@@ -84,7 +82,7 @@ export default function SalleAttentePage() {
             setLoading(false);
         });
         return () => unsubscribeRoom();
-    }, [code, router]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [code, router]);
 
     // 3. Keep Alive
     useEffect(() => {
@@ -98,8 +96,6 @@ export default function SalleAttentePage() {
         return () => clearInterval(interval);
     }, [code, hostId, currentUserUid]);
 
-
-    // Handlers
     const handleStartGame = async () => {
         if (currentUserUid !== hostId) return;
         try {
@@ -126,16 +122,14 @@ export default function SalleAttentePage() {
 
                     {/* Nom d'équipe + Code */}
                     <div className="w-full flex items-stretch gap-3">
-                        <div className="flex-1 rounded-[25px] bg-white shadow-md px-0 py-0 flex items-center text-sm text-gray-400 overflow-hidden">
-                            <input
-                                type="text"
-                                value={teamName}
-                                onChange={(e) => setTeamName(e.target.value)}
-                                onBlur={handleTeamNameBlur}
-                                placeholder="Nom de l'équipe"
-                                className="w-full h-full px-6 py-4 outline-none text-black placeholder-gray-400 bg-transparent text-sm text-center"
-                            />
-                        </div>
+                        <InputText
+                            type="text"
+                            value={teamName}
+                            onChange={(e) => setTeamName(e.target.value)}
+                            onBlur={handleTeamNameBlur}
+                            placeholder="Nom de l'équipe"
+                            className="flex-1 rounded-[25px] bg-white shadow-md px-6 py-4 text-sm text-gray-400 outline-none text-black placeholder-gray-400 bg-transparent text-center"
+                        />
                         <div className="w-28 rounded-[25px] bg-[#FFB8B8] shadow-md px-4 py-4 flex items-center justify-center text-xs font-semibold tracking-[0.08em]">
                             {code || "..."}
                         </div>
@@ -174,15 +168,11 @@ export default function SalleAttentePage() {
                                                 {joueur.pseudo}
                                                 {joueur.uid === currentUserUid && " (Moi)"}
                                             </span>
-
-                                            {/* Couronne Hôte */}
                                             {joueur.uid === hostId && (
                                                 <span className="absolute -top-1 -right-1 bg-yellow-400 text-[8px] w-4 h-4 flex items-center justify-center rounded-full border border-white shadow-sm">👑</span>
                                             )}
                                         </div>
                                     ))}
-
-                                    {/* Places vides */}
                                     {placesRestantes > 0 && Array.from({ length: placesRestantes }).map((_, i) => (
                                         <div key={`empty-${i}`} className="w-full rounded-[25px] bg-white border-2 border-[#F0F0F0] border-dashed px-6 py-3 text-xs flex items-center justify-center text-gray-300 font-semibold h-12">
                                             ...
@@ -193,7 +183,6 @@ export default function SalleAttentePage() {
                         </div>
                     </div>
 
-                    {/* Bouton Commencer (Hôte uniquement) */}
                     {isHost ? (
                         <Button
                             type="button"

@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { joinRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
+import { InputText } from "@/app/Components/Input/InputText";
 
 export default function GroupeForm() {
     const router = useRouter();
@@ -41,7 +42,7 @@ export default function GroupeForm() {
                 Rejoindre ou créer un groupe
             </h1>
 
-            <input
+            <InputText
                 type="text"
                 placeholder="Prénom"
                 required
@@ -51,7 +52,7 @@ export default function GroupeForm() {
             />
 
             <div className="flex w-full gap-3">
-                <input
+                <InputText
                     type="text"
                     placeholder="Code"
                     value={code}

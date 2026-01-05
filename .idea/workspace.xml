@@ -5,13 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mminside/app/Components/Input/Button.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/app/Components/Input/InputText.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/PreLoader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Loader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/Loader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Loader.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,7 +82,7 @@
       <workItem from="1764765770282" duration="8467000" />
       <workItem from="1765187461092" duration="595000" />
       <workItem from="1765309922242" duration="41000" />
-      <workItem from="1767619522937" duration="5751000" />
+      <workItem from="1767619522937" duration="7261000" />
     </task>
     <servers />
   </component>

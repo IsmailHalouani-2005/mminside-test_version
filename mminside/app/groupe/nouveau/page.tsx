@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/app/Components/Layouts/Navbar";
 import { createRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
+import { InputText } from "@/app/Components/Input/InputText";
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
@@ -36,7 +37,7 @@ export default function NouveauGroupePage() {
                         Création d&apos;un groupe
                     </h1>
 
-                    <input
+                    <InputText
                         disabled={loading}
                         type="text"
                         placeholder="Prénom"
