@@ -12,6 +12,7 @@ import {
     startGame,
     updateTeamName
 } from "@/app/lib/game";
+import { Button } from "@/app/Components/Input/Button";
 
 type Player = {
     uid: string;
@@ -194,19 +195,19 @@ export default function SalleAttentePage() {
 
                     {/* Bouton Commencer (Hôte uniquement) */}
                     {isHost ? (
-                        <button
+                        <Button
                             type="button"
                             onClick={handleStartGame}
-                            className="w-full rounded-[25px] bg-[#FFB8B8] px-6 py-4 text-xs font-semibold uppercase shadow-md text-black transition-transform active:scale-95 hover:bg-[#ffacac]"
+                            variant="primary"
+                            className="w-full rounded-[25px]"
                         >
                             COMMENCER
-                        </button>
+                        </Button>
                     ) : (
                         <div className="w-full rounded-[25px] bg-gray-200 px-6 py-4 text-xs font-semibold uppercase text-gray-400 text-center select-none">
-                            EN ATTENTE DE L'HÔTE...
+                            EN ATTENTE DE L'HOTE
                         </div>
                     )}
-
                 </div>
             </section>
         </main>
