@@ -5,11 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mminside/public/chat.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mminside/pnpm-workspace.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/lib/firebase.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/lib/firebase.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/lib/game.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/lib/game.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,7 +39,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Mohamed&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging Mohamed&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -70,7 +73,9 @@
       <updated>1764681386616</updated>
       <workItem from="1764681397958" duration="7564000" />
       <workItem from="1764754559312" duration="1480000" />
-      <workItem from="1764765770282" duration="7439000" />
+      <workItem from="1764765770282" duration="8467000" />
+      <workItem from="1765187461092" duration="595000" />
+      <workItem from="1765309922242" duration="41000" />
     </task>
     <servers />
   </component>

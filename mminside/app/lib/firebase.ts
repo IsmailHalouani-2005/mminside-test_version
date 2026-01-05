@@ -20,7 +20,7 @@ const firebaseConfig = {
 };
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const analytics = getAnalytics(app);
+// const analytics = getAnalytics(app)
 
 export const rtdb = getDatabase(app);
 export const db = getFirestore(app);
