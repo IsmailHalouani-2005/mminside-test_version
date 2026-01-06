@@ -123,6 +123,7 @@ export default function SalleAttentePage() {
                     {/* Nom d'équipe + Code */}
                     <div className="w-full flex items-stretch gap-3">
                         <InputText
+                            disabled={!isHost}
                             type="text"
                             value={teamName}
                             onChange={(e) => setTeamName(e.target.value)}
