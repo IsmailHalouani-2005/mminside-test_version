@@ -1,5 +1,5 @@
 import React from 'react';
-const MissionCard = () => {
+const TeamCard = () => {
     return (
         <div className="relative w-80 h-80 bg-black rounded-25px shadow-custom p-6 flex flex-col justify-between">
             {/* Icône d'alerte en haut à gauche */}
@@ -35,4 +35,4 @@ const MissionCard = () => {
     );
 };
 
-export default MissionCard;
+export default TeamCard;
