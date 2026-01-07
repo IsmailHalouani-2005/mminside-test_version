@@ -9,8 +9,8 @@ export function TestPage() {
                 <TeamCard/>
                 <TeamCard/>
             </div>            <div className="flex flex-row gap-6">
-                <ActionCard text={"Discuter avec quelqu'un"} iconType={"camera"} bgColor={"black"} fontColor={"white"}/>
-                <ActionCard text={"Scanner un code"} iconType={"scanner"} bgColor={"white"} fontColor={"black"}/>
+                <ActionCard text={"Discuter avec quelqu'un"} iconType={"scanner"} bgColor={"black"} fontColor={"white"}/>
+                <ActionCard text={"Scanner un code"} iconType={"camera"} bgColor={"white"} fontColor={"black"}/>
             </div>
         </div>
     )
