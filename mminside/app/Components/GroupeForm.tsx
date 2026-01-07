@@ -21,9 +21,7 @@ export default function GroupeForm() {
         try {
             await joinRoom(cleanCode, prenom);
             router.push(
-                `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(
-                    prenom
-                )}`
+                `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}`
             );
         } catch (error) {
             console.error(error);
@@ -38,7 +36,8 @@ export default function GroupeForm() {
             onSubmit={handleSubmit}
             className="mx-auto flex w-full max-w-xs flex-col items-center gap-6"
         >
-            <h1 className="text-xl font-bold text-center mb-6 text-black">
+            {/* au lieu de text-xl/text-sm : on utilise tes tailles */}
+            <h1 className="ui-title1 text-center mb-6 text-black">
                 Rejoindre ou créer un groupe
             </h1>
 
@@ -48,7 +47,7 @@ export default function GroupeForm() {
                 required
                 value={prenom}
                 onChange={(e) => setPrenom(e.target.value)}
-                className="w-full rounded-[15px] bg-white px-6 py-4 text-sm shadow-md placeholder-gray-400 focus:outline-none text-black"
+                className="w-full rounded-[15px] bg-white px-6 py-4 shadow-md text-black"
             />
 
             <div className="flex w-full gap-3">
@@ -57,7 +56,7 @@ export default function GroupeForm() {
                     placeholder="Code"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    className="flex-1 min-w-0 rounded-[15px] bg-white px-6 py-4 text-sm shadow-md placeholder-gray-400 focus:outline-none text-black"
+                    className="flex-1 min-w-0 rounded-[15px] bg-white px-6 py-4 shadow-md text-black"
                 />
 
                 <Button
@@ -71,7 +70,8 @@ export default function GroupeForm() {
                 </Button>
             </div>
 
-            <div className="text-center text-xs font-bold text-gray-300 uppercase tracking-wide">
+            {/* au lieu de text-gray-300: on prend un token “muted” existant chez toi */}
+            <div className="text-center text-xs font-bold text-placeholder_color uppercase tracking-wide">
                 ou
             </div>
 

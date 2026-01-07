@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mminside/app/Components/Input/InputText.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/Loader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Loader.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
-    </list>
+    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -30,6 +23,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitLabDefaultAccount">
+    <option name="defaultAccountId" value="0a51f0fc-b7e8-4f24-9ad7-e8e960495d31" />
+  </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -44,7 +40,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Mohamed",
+    "git-widget-placeholder": "PROD",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "C:/Users/Moha3/Desktop/sae501-groupe2",
     "node.js.detected.package.eslint": "true",
