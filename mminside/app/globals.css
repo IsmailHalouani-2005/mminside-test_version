@@ -26,7 +26,7 @@
     --color-countdown_color: #1E1E1E;
 
     /* Shadows */
-    --shadow-custom: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
+    --shadow-custom: 0 4px 4px 0 rgba(0, 0, 0, 0.2);
 
     /* Fonts */
     --font-raleway: var(--font-raleway), sans-serif;
@@ -44,26 +44,22 @@
 /* Custom utilities for complex font styles (size + weight/style) */
 @layer utilities {
     .text-title1 {
-        color: var(--color-black);
         font-size: 16px;
         font-weight: 600;
     }
 
     .text-main {
-        color: var(--color-black);
         font-size: 16px;
         font-weight: 400;
     }
 
     .text-placeholder {
-        color: var(--color-placeholder_color);
         font-size: 16px;
         font-weight: 300;
         font-style: italic;
     }
 
     .text-subtitle {
-        color: var(--color-black);
         font-size: 12px;
         font-weight: 300;
         font-style: italic;
