@@ -14,6 +14,7 @@ import {
 } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
+import {TempsRestant} from "@/app/Components/TempsRestant";
 
 type Player = {
     uid: string;
@@ -116,7 +117,7 @@ export default function SalleAttentePage() {
     return (
         <main className="min-h-screen flex flex-col bg-[#F7F6F6] text-black">
             <Navbar prenom={prenomUrl} showHome={false} showPlay={true} showChat={false} />
-
+            <TempsRestant show mode="debut" startDate="2026-01-20T13:30:00+01:00" />
             <section className="flex-1 flex items-center justify-center px-6">
                 <div className="w-full max-w-xs flex flex-col items-center gap-8">
 

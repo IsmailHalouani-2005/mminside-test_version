@@ -6,7 +6,7 @@ import Navbar from "@/app/Components/Layouts/Navbar";
 import { createRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
-
+import {TempsRestant} from '@/app/Components/TempsRestant'
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
     const [loading, setLoading] = useState(false);
@@ -30,6 +30,7 @@ export default function NouveauGroupePage() {
     return (
         <main className="flex min-h-screen flex-col bg-[#F3F3F3] text-black">
             <Navbar showHome={false} showPlay={false} showChat={false} />
+            <TempsRestant show mode="debut" startDate="2026-01-20T13:30:00+01:00" />
 
             <section className="flex flex-1 items-center justify-center px-6">
                 <form onSubmit={handleSubmit} className="mx-auto flex w-full max-w-xs flex-col items-center gap-6">

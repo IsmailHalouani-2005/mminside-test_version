@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="" />
+    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

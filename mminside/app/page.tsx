@@ -1,9 +1,19 @@
-import TeamCard from "@/app/Components/Team_Card";
-
-export default function Home() {
+// app/page.tsx
+import './globals.css'
+import Loader from './Components/Loader'  // Ajustez le chemin si nécessaire
+import Navbar from './Components/Layouts/Navbar'
+import GroupeForm from './Components/GroupeForm'
+import {TempsRestant} from './Components/TempsRestant'
+export default function HomePage() {
     return (
-        <main className="flex min-h-screen flex-col items-center justify-between p-24 bg-white">
-            <TeamCard />
-        </main>
-    );
+        <>
+            <Loader />
+            <main className="w-screen h-screen max-w-[480px] mx-auto flex flex-col">
+                <Navbar showHome={false} showPlay={false} />
+                <section className="flex-1 flex items-center justify-center">
+                    <GroupeForm />
+                </section>
+            </main>
+        </>
+    )
 }
