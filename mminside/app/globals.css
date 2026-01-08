@@ -5,7 +5,7 @@
 @import "tailwindcss";
 
 :root {
-    --background: #F4F4F4;
+    --background: #353535;
     --foreground: #171717;
 
     --font-raleway: 'Raleway', sans-serif;
@@ -24,8 +24,8 @@
     --color-white: #FFFFFF;
     --color-input_bg: #F5F5F5;
     --color-input_bg_2: #BEBEBE;
-    --color-newGreen: #7FD374;
-    --color-newOrange: #FED15E;
+    --color-newGreen: #6db363;
+    --color-newOrange: #feb35e;
     --color-newRed: #FE5F5E;
     --color-placeholder_color: #B4B4B4;
     --color-countdown_color: #1E1E1E;
@@ -34,11 +34,14 @@
     --shadow-custom: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
 
     /* Font Sizes */
-    --text-title1: 20px;
-    --text-main: 16px;
+    --text-title1: 18px;
+    --text-action: 14px;
+    --text-main: 14px;
     --text-placeholder: 16px;
     --text-subtitle: 12px;
     --text-TitleCountdown: 16px;
+
+    --rounded-custom: 24px;
 }
 
 /* Custom utilities */
@@ -48,26 +51,35 @@
         font-weight: bold;
     }
 
+    .text-action {
+        font-size: var(--text-action);
+        font-weight: bold;
+    }
+
     .text-content-main {
-        font-size: 16px;
+        font-size: var(--text-main);
         font-weight: 400;
     }
 
     .text-placeholder {
-        font-size: 16px;
+        font-size: var(--text-placeholder);
         font-weight: 300;
         font-style: italic;
     }
 
     .text-subtitle {
-        font-size: 12px;
+        font-size: var(--text-subtitle);
         font-weight: 300;
         font-style: italic;
     }
 
     .text-TitleCountdown {
-        font-size: 16px;
+        font-size: var(--text-TitleCountdown);
         font-weight: 400;
+    }
+
+    .rounded-custom {
+        border-radius: var(--rounded-custom);
     }
 }
 
@@ -78,8 +90,22 @@
     }
 } */
 
+::-webkit-scrollbar {
+    width: 2px;
+}
+
+::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-main);
+    border-radius: 10px;
+}
+
 body {
-    background: var(--background);
+    background: var(--color-background);
     color: var(--foreground);
     /* Utilisation de Geist Sans par défaut pour le corps, ou Arial en fallback */
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;

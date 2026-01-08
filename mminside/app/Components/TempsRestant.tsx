@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {useEffect, useMemo, useState} from "react";
 
 type Mode = "debut" | "timer";
 
@@ -55,21 +55,22 @@ export function TempsRestant({
         targetMs == null ? 0 : Math.max(0, Math.floor((targetMs - now) / 1000));
 
     return (
-        <div className="fixed inset-x-0 top-24 z-50 px-4 flex justify-center">
-            <div className="w-full max-w-xs">
-                <div className="flex w-full items-center justify-center gap-3 rounded-full bg-white px-5 py-3 shadow-custom">
-          <span className="ui-title1 text-black">
-            {mode === "debut" ? "Début :" : "Temps restant :"}
-          </span>
+        <div className="flex justify-center">
+            <div className="w-full">
+                <div className="w-full flex items-center justify-center gap-3 rounded-full bg-white px-10 py-3 shadow-custom">
+                  <span className=" text-content-main text-black">
+                    {mode === "debut" ? "Début :" : "Temps restant :"}
+                  </span>
 
                     <span className="ui-titleCountdown text-countdown_color">
-            {targetMs ? formatHHMMSS(secondsLeft) : "—"}
-          </span>
+                    {targetMs ? formatHHMMSS(secondsLeft) : "—"}
+                  </span>
                 </div>
             </div>
         </div>
     );
 }
+
 // si vous voulez définir un temps par level méttez :
 // <TempsRestant show mode="timer" durationMinutes={10} />  // lvl 1
 // <TempsRestant show mode="timer" durationMinutes={8} />   // lvl 2

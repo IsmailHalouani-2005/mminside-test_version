@@ -32,18 +32,18 @@ export const ActionCard = ({ text, iconType, bgColor = "black", fontColor = "whi
 
     return (
         <div
-            className="relative w-full h-full aspect-square rounded-3xl overflow-hidden shadow-[var(--shadow-custom)] border flex items-center justify-center transition-all duration-300"
+            className="relative w-full h-full min-h-38 rounded-custom overflow-hidden shadow-[var(--shadow-custom)] flex items-center justify-center transition-all duration-300"
             style={{ backgroundColor: bgColor }}
         >
             {/* ÉTAT INITIAL */}
             {activeMode === 'none' && (
-                <div className="p-6 h-full w-full flex flex-col">
-                    <p className="text-title1" style={{ color: fontColor }}>{text}</p>
+                <div className="p-4 h-full w-full flex flex-col">
+                    <p className="text-action" style={{ color: fontColor }}>{text}</p>
                     <button
                         onClick={handleAction}
-                        className="absolute bottom-4 right-4 w-10 h-10 bg-main rounded-full flex items-center justify-center text-black hover:opacity-80 transition-transform active:scale-90"
+                        className="absolute bottom-2 right-2 w-8 h-8 bg-main rounded-full flex items-center justify-center text-black hover:opacity-80 transition-transform active:scale-90"
                     >
-                        <FontAwesomeIcon icon={iconType === 'camera' ? faCamera : faExpand} className="w-5 h-5"/>
+                        <FontAwesomeIcon icon={iconType === 'camera' ? faCamera : faExpand} className="w-4 h-4"/>
                     </button>
                 </div>
             )}
