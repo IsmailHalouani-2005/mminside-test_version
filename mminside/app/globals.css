@@ -34,7 +34,7 @@
     --shadow-custom: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
 
     /* Font Sizes */
-    --text-title1: 16px;
+    --text-title1: 20px;
     --text-main: 16px;
     --text-placeholder: 16px;
     --text-subtitle: 12px;
@@ -44,12 +44,11 @@
 /* Custom utilities */
 @layer utilities {
     .text-title1 {
-        font-size: 16px;
-        font-weight: 600;
-        font-family: var(--font-raleway), sans-serif;
+        font-size: var(--text-title1);
+        font-weight: bold;
     }
 
-    .text-main {
+    .text-content-main {
         font-size: 16px;
         font-weight: 400;
     }
