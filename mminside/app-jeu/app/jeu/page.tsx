@@ -3,7 +3,8 @@
 import React from 'react';
 import { StepId, ALL_STEPS } from '@/types/game';
 import { GameProvider, useGameState } from '@/hooks/useGameState';
-import { useSync } from '@/hooks/useSync';
+// import { useSync } from '@/hooks/useSync'; // DELETE OR COMMENT
+import TeamSyncButton from '@/components/shared/TeamSyncButton';
 
 // Import des composants d'étape
 import RebusContainer from '@/components/01_RebusSecretariat/RebusContainer';
@@ -19,7 +20,8 @@ function GameContent() {
     const { currentStep, goToNextStep } = useGameState();
 
     // Active le polling pour la synchro
-    useSync();
+    // useSync(); // Remplacé par TeamSyncButton manuel
+
 
     const renderStep = () => {
         switch (currentStep) {
@@ -56,6 +58,8 @@ function GameContent() {
     return (
         <div className="relative min-h-screen pb-24">
             {renderStep()}
+
+            <TeamSyncButton />
 
             {/* BARRE DE DEBUG FLOTTANTE */}
             <div className="fixed bottom-0 left-0 w-full bg-gray-900/95 border-t border-gray-700 p-2 z-50 shadow-2xl backdrop-blur">
