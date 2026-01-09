@@ -1,308 +1,381 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 
 // Types
-interface Question {
-    q: string;
-    options: string[];
-    correct: number;
-    images?: string[];
-    isMusicStep?: boolean;
+interface Option {
+    text: string;
+    pts: number;
+    next: string;
+    msg: string;
+    img?: string;
 }
 
-// Questions du jeu
-const questions: Question[] = [
-    { q: "Pourquoi devrais-je vous garder en MMI ?", options: ["Car je suis polyvalent", "Je sais Coder", "Je sais communiquer", "Je sais faire du montage"], correct: 0 },
-    { q: "Quels étaient les mots du rébus ?", options: ["Secrétariat", "Les Sousous", "Sécrétion", "Mme Mercier"], correct: 0 },
-    { q: "Rappelez-moi les 4 endroits vus avec le Geoguessr ?", options: ["MMI, RU, BU, Bureau", "McDo, KFC, Burger King", "Paris, Lyon, Marseille", "Le sous-sol de l'IUT"], correct: 0 },
-    { q: "Petit mot pour me séduire...", options: ["Je déteste Wordpress", "J'adore Wordpress", "i love MMI", "Vous êtes charmant"], correct: 1 },
-    { q: "Créa : Comment s'appelle les 3 petits traits ?", options: ["Les 3 Traits ZBI", "Barre de Menu", "Un menu burger", "Le bouton Menu"], correct: 2 },
-    { q: "Dev : Tu oublies le ';' à la fin de 'Je t'aime'. Que se passe-t-il ?", options: ["Erreurs logiques", "Erreur de Sexapotisation", "Erreurs d'exécution", "Il y a une erreur de syntaxe"], correct: 3 },
-    { q: "Com : Quel réseau pour une pub virale ?", options: ["Snapchat", "TIKTOK", "Instagram", "Chattroulette"], correct: 1 },
-    { q: "Est-ce que vous avez hacké mon emploi du temps ?", options: ["Pour éviter de vous voir", "Oui je veux vous saboter", "Non je ferai pas", "Oui pour rester avec vous"], correct: 3 },
-    {
-        q: "D'où vient cette musique ?",
-        images: [
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXVhu5tkzdt1dr4mODn0m11TPnDFFM_jnJyA&s",
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNzUE3SkZWqkjcAGBQ7pUqWTNWorLdqNjsJw&s",
-            "https://pbs.twimg.com/ext_tw_video_thumb/1501300321636728833/pu/img/xKI95Ns9YoH8BYiF.jpg",
-            "https://i.redd.it/kbpb1xffhadf1.jpeg"
-        ],
-        options: ["Meme TK78 Conduit", "Meme paye en cash", "Meme sa triche", "Meme du mec qui observe"],
-        correct: 0,
-        isMusicStep: true
-    },
-    {
-        q: "À quel joueur appartient cette coupe de cheveux ?",
-        images: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTee0hCIR-9NI8gLqOD9oK_QuAFQ946jLKuCA&s"],
-        options: ["R9", "Messi", "Sadio Mané", "Kanté"],
-        correct: 2
-    }
-];
+interface Question {
+    text: string;
+    options: Option[];
+}
 
-// Styles en objet
-const styles = {
-    container: {
-        fontFamily: "'Arial', sans-serif",
-        backgroundColor: '#121212',
-        color: 'white',
+interface Questions {
+    [key: string]: Question;
+}
+
+// Questions du jeu - Structure arborescente
+const questions: Questions = {
+    'Q1': {
+        text: "Pourquoi devrais-je vous garder en MMI ?",
+        options: [
+            { text: "Car je suis polyvalent", pts: 15, next: 'Q2A', msg: "Intéressant… la polyvalence est souvent surestimée, mais continuez." },
+            { text: "Développement web", pts: 12, next: 'Q2B', msg: "Le web… original. Presque." },
+            { text: "Création numérique", pts: 12, next: 'Q2C', msg: "La création, très bien. Mais encore ?" },
+            { text: "Communication", pts: 12, next: 'Q2D', msg: "La communication… tout le monde dit ça." }
+        ]
+    },
+    'Q2A': {
+        text: "La polyvalence est un mot à la mode. Que signifie-t-elle pour vous ?",
+        options: [
+            { text: "Savoir toucher à tout sans être expert", pts: 10, next: 'Q3', msg: "C'est honnête." },
+            { text: "Pouvoir m'adapter à n'importe quel projet", pts: 15, next: 'Q3', msg: "Vous marquez un point." },
+            { text: "Éviter de choisir", pts: 5, next: 'Q3', msg: "Je sens une réponse par défaut." },
+            { text: "Je ne sais pas trop", pts: 3, next: 'Q3', msg: "L'indifférence est une forme de réponse." }
+        ]
+    },
+    'Q2B': {
+        text: "Pourquoi le développement web ?",
+        options: [
+            { text: "J'aime résoudre des problèmes", pts: 15, next: 'Q3', msg: "Enfin quelqu'un qui parle concret." },
+            { text: "J'aime être sur mon ordinateur", pts: 8, next: 'Q3', msg: "Un peu léger comme argument." },
+            { text: "Parce que ça recrute", pts: 10, next: 'Q3', msg: "Pragmatique, j'aime ça." },
+            { text: "J'ai vu ça sur TikTok", pts: 3, next: 'Q3', msg: "Sortez d'ici. Enfin non, restons pro." }
+        ]
+    },
+    'Q2C': {
+        text: "Qu'est-ce qui vous attire dans la création numérique ?",
+        options: [
+            { text: "Donner du sens par le visuel", pts: 15, next: 'Q3', msg: "Une vision intéressante." },
+            { text: "Utiliser des logiciels créatifs", pts: 10, next: 'Q3', msg: "L'outil ne fait pas l'artiste." },
+            { text: "Éviter le code", pts: 5, next: 'Q3', msg: "Mauvais choix de combat, il y en aura." },
+            { text: "Faire de jolis posts", pts: 6, next: 'Q3', msg: "On n'est pas en option Instagram." }
+        ]
+    },
+    'Q2D': {
+        text: "Pourquoi la communication ?",
+        options: [
+            { text: "Comprendre les publics", pts: 15, next: 'Q3', msg: "La base du métier." },
+            { text: "Travailler en équipe", pts: 12, next: 'Q3', msg: "Essentiel en MMI." },
+            { text: "Parler devant des gens", pts: 8, next: 'Q3', msg: "C'est un début." },
+            { text: "Je ne sais pas trop", pts: 4, next: 'Q3', msg: "C'est fâcheux." }
+        ]
+    },
+    'Q3': {
+        text: "Comment réagissez-vous si je choisis votre spécialité à votre place ?",
+        options: [
+            { text: "Je m'adapte", pts: 10, next: 'Q4A', msg: "Voilà une réponse mature." },
+            { text: "Je suis frustré mais j'essaie", pts: 7, next: 'Q4B', msg: "L'honnêteté a au moins ce mérite." },
+            { text: "Je conteste", pts: 3, next: 'Q4C', msg: "Audacieux. Voyons comment." },
+            { text: "Je me réorienterai", pts: 1, next: 'Q4D', msg: "Fuir n'est pas une stratégie académique." }
+        ]
+    },
+    'Q4A': {
+        text: "Comment montrez-vous votre adaptation ?",
+        options: [
+            { text: "Je m'investis dans les projets", pts: 15, next: 'Q5', msg: "C'est précisément ce que j'attends." },
+            { text: "J'attends de voir", pts: 8, next: 'Q5', msg: "Passif, donc." },
+            { text: "Je fais le minimum", pts: 3, next: 'Q5', msg: "Dommage pour vous." },
+            { text: "Je subis", pts: 1, next: 'Q5', msg: "Le MMI n'est pas un calvaire." }
+        ]
+    },
+    'Q4B': {
+        text: "Que faites-vous de cette frustration ?",
+        options: [
+            { text: "Je la transforme en motivation", pts: 15, next: 'Q5', msg: "Très bien." },
+            { text: "J'en parle", pts: 10, next: 'Q5', msg: "La communication, toujours." },
+            { text: "Je la garde pour moi", pts: 5, next: 'Q5', msg: "Attention à l'explosion." },
+            { text: "Je me plains", pts: 2, next: 'Q5', msg: "Ce n'est pas productif." }
+        ]
+    },
+    'Q4C': {
+        text: "Comment contestez-vous ?",
+        options: [
+            { text: "De manière argumentée", pts: 12, next: 'Q5', msg: "J'écoute les arguments solides." },
+            { text: "Par passif-agressif", pts: 5, next: 'Q5', msg: "Très immature." },
+            { text: "En ignorant", pts: 3, next: 'Q5', msg: "Le silence n'aide pas." },
+            { text: "En râlant", pts: 1, next: 'Q5', msg: "Inutile." }
+        ]
+    },
+    'Q4D': {
+        text: "Vers quoi vous réorientez-vous ?",
+        options: [
+            { text: "Audiovisuel", pts: 10, next: 'Q5', msg: "C'est un choix cohérent." },
+            { text: "Informatique", pts: 12, next: 'Q5', msg: "Plus rigoureux." },
+            { text: "Marketing", pts: 11, next: 'Q5', msg: "Pourquoi pas." },
+            { text: "N'importe quoi", pts: 2, next: 'Q5', msg: "Aucune ambition ?" }
+        ]
+    },
+    'Q5': {
+        text: "Selon vous, le MMI sert principalement à…",
+        options: [
+            { text: "Ouvrir plusieurs portes", pts: 15, next: 'Q6', msg: "C'est précisément l'objectif." },
+            { text: "Trouver sa voie", pts: 12, next: 'Q6', msg: "Pas faux." },
+            { text: "Obtenir un diplôme", pts: 8, next: 'Q6', msg: "Fonctionnel, mais limité." },
+            { text: "Passer le temps", pts: 2, next: 'Q6', msg: "Ce n'est pas un club de loisirs." }
+        ]
+    },
+    'Q6': {
+        text: "Après le MMI, vous vous voyez plutôt…",
+        options: [
+            { text: "En master", pts: 10, next: 'Q7', msg: "Cohérent." },
+            { text: "En école spécialisée", pts: 9, next: 'Q7', msg: "Pourquoi pas." },
+            { text: "Dans le monde pro", pts: 7, next: 'Q7', msg: "Ambitieux." },
+            { text: "Je ne sais pas", pts: 5, next: 'Q7', msg: "L'honnêteté, encore." }
+        ]
+    },
+    'Q7': {
+        text: "Face à cet entretien, vous êtes plutôt…",
+        options: [
+            { text: "Motivé", pts: 10, next: 'Q8', msg: "Ça se ressent." },
+            { text: "Curieux", pts: 9, next: 'Q8', msg: "Bonne qualité." },
+            { text: "Stressé", pts: 6, next: 'Q8', msg: "Normal, vous êtes jugé." },
+            { text: "Blasé", pts: 3, next: 'Q8', msg: "Dommage." }
+        ]
+    },
+    'Q8': {
+        text: "Dernière question : d'où vient cette musique ?",
+        options: [
+            { text: "TK78 qui conduit", pts: 10, next: 'END', msg: "Vous avez les références.", img: "https://i.ytimg.com/vi/bs9aicj2szg/maxresdefault.jpg" },
+            { text: "Tu payes en cash ou la directe ?", pts: 6, next: 'END', msg: "Presque.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPGMPkjeJsOELi8ivTWBpiA6ZT9vP0R2vMdQ&s" },
+            { text: "Ça triche, ça triche", pts: 4, next: 'END', msg: "Non.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHH82qKPd9jg2DnTnMS95L574_FB3VKdw6pg&s" },
+            { text: "Je peux pas le prouver mais…", pts: 2, next: 'END', msg: "Absolument pas.", img: "https://pbs.twimg.com/media/G21lexMXIAA-OSL.jpg" }
+        ]
+    }
+};
+
+// Styles
+const styles: { [key: string]: React.CSSProperties } = {
+    body: {
+        fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+        backgroundColor: '#f4f4f9',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         minHeight: '100vh',
         margin: 0,
-        overflow: 'hidden' as const,
     },
     gameContainer: {
+        background: 'white',
+        padding: '2rem',
+        borderRadius: '12px',
+        boxShadow: '0 10px 25px rgba(0,0,0,0.1)',
         width: '90%',
         maxWidth: '600px',
-        background: '#1e1e1e',
-        padding: '20px',
-        borderRadius: '20px',
-        border: '3px solid #333',
-        textAlign: 'center' as const,
-        boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+        textAlign: 'center',
     },
-    avatarContainer: {
-        fontSize: '80px',
-        marginBottom: '10px',
-        transition: 'all 0.3s ease',
+    avatarArea: {
+        fontSize: '4rem',
+        marginBottom: '1rem',
     },
-    feedbackBadge: {
-        display: 'inline-block',
-        padding: '5px 15px',
-        borderRadius: '20px',
-        fontWeight: 'bold' as const,
-        marginBottom: '15px',
-    },
-    greenFlag: {
-        background: '#2ecc71',
-        color: 'white',
-    },
-    redFlag: {
-        background: '#e74c3c',
-        color: 'white',
-    },
-    questionBox: {
-        fontSize: '1.2rem',
-        marginBottom: '25px',
+    bubble: {
+        background: '#e8f4fd',
+        padding: '1rem',
+        borderRadius: '15px',
+        marginBottom: '2rem',
+        position: 'relative',
+        border: '1px solid #d1e9f9',
         minHeight: '60px',
         display: 'flex',
-        flexDirection: 'column' as const,
-        justifyContent: 'center',
         alignItems: 'center',
+        justifyContent: 'center',
+        fontStyle: 'italic',
+        color: '#2c3e50',
     },
-    qImage: {
-        width: '100%',
-        height: '140px',
-        objectFit: 'cover' as const,
-        borderRadius: '10px',
-        border: '2px solid #333',
+    questionText: {
+        fontWeight: 'bold',
+        fontSize: '1.2rem',
+        marginBottom: '1.5rem',
+        color: '#2c3e50',
     },
-    optionsGrid: {
+    options: {
+        display: 'grid',
+        gap: '10px',
+    },
+    optionsQ8: {
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: '15px',
+        gap: '10px',
     },
     button: {
-        padding: '15px',
+        padding: '12px 20px',
         border: '2px solid #3498db',
-        background: 'transparent',
-        color: 'white',
-        borderRadius: '10px',
+        background: 'white',
+        color: '#3498db',
+        borderRadius: '8px',
         cursor: 'pointer',
         fontSize: '1rem',
-        transition: '0.2s',
+        transition: 'all 0.3s',
+        textAlign: 'left',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '8px',
     },
     buttonHover: {
         background: '#3498db',
-        transform: 'translateY(-2px)',
+        color: 'white',
+    },
+    optionImg: {
+        width: '100%',
+        maxWidth: '200px',
+        height: 'auto',
+        borderRadius: '4px',
+        marginBottom: '5px',
     },
     scoreDisplay: {
         marginTop: '20px',
         color: '#888',
+        fontSize: '0.8rem',
     },
-    startButton: {
-        fontSize: '1.5rem',
-        padding: '20px 40px',
-        border: '2px solid #3498db',
-        background: 'transparent',
-        color: 'white',
-        borderRadius: '10px',
-        cursor: 'pointer',
-    },
-    resultScore: {
+    scoreBox: {
         fontSize: '3rem',
+        fontWeight: 'bold',
+        margin: '1rem 0',
+        color: '#2c3e50',
+    },
+    badge: {
+        padding: '10px 20px',
+        borderRadius: '20px',
+        color: 'white',
+        fontWeight: 'bold',
+        display: 'inline-block',
+    },
+    finalComment: {
+        marginTop: '20px',
+        color: '#555',
+    },
+    restartButton: {
+        marginTop: '30px',
+        padding: '12px 24px',
+        border: '2px solid #3498db',
+        background: 'white',
+        color: '#3498db',
+        borderRadius: '8px',
+        cursor: 'pointer',
+        fontSize: '1rem',
+        transition: 'all 0.3s',
+    },
+    title: {
+        color: '#2c3e50',
+        marginBottom: '1rem',
     },
 };
 
 export default function DateContainer() {
-    const [gameState, setGameState] = useState<'start' | 'playing' | 'end'>('start');
-    const [score, setScore] = useState(100);
-    const [currentStep, setCurrentStep] = useState(0);
-    const [avatar, setAvatar] = useState('😐');
-    const [feedback, setFeedback] = useState<{ text: string; type: 'green' | 'red' | null }>({ text: '', type: null });
-    const [isAnswering, setIsAnswering] = useState(false);
+    const [currentQuestion, setCurrentQuestion] = useState('Q1');
+    const [score, setScore] = useState(0);
+    const [message, setMessage] = useState('"Entrez. Ne restez pas sur le pas de la porte."');
+    const [gameState, setGameState] = useState<'playing' | 'end'>('playing');
     const [hoveredButton, setHoveredButton] = useState<number | null>(null);
-    const audioRef = useRef<HTMLAudioElement | null>(null);
 
-    // Jouer la musique automatiquement quand on arrive à la question musicale
-    useEffect(() => {
-        const currentQuestion = questions[currentStep];
-        if (gameState === 'playing' && currentQuestion?.isMusicStep) {
-            if (!audioRef.current) {
-                audioRef.current = new Audio('/DJ Hamida Ft. Cheb Rayan & RJ - NBrik NBrik (Son Officiel).mp3');
-            }
-            audioRef.current.play().catch(err => console.log('Autoplay bloqué:', err));
+    // Calcul de l'avatar selon le score
+    const getAvatar = () => {
+        if (score > 80) return '😏';
+        if (score > 50) return '🙂';
+        return '👨‍🏫';
+    };
+
+    // Gestion du choix
+    const handleChoice = (option: Option) => {
+        const newScore = score + option.pts;
+        setScore(newScore);
+        setMessage(`"${option.msg}"`);
+
+        if (option.next === 'END') {
+            setGameState('end');
         } else {
-            // Arrêter la musique si on passe à une autre question
-            if (audioRef.current) {
-                audioRef.current.pause();
-                audioRef.current.currentTime = 0;
-            }
+            setCurrentQuestion(option.next);
         }
+    };
 
-        // Cleanup: arrêter la musique si le composant est démonté
-        return () => {
-            if (audioRef.current) {
-                audioRef.current.pause();
-            }
-        };
-    }, [currentStep, gameState]);
+    // Verdict final
+    const getVerdict = () => {
+        const finalScore = Math.min(score, 100);
+        if (finalScore >= 80) {
+            return { text: '✅ MMI validé sans hésitation', color: '#27ae60', comment: "Impressionnant. Vous avez le profil idéal pour réussir ici. Bienvenue." };
+        } else if (finalScore >= 60) {
+            return { text: '⚠️ MMI validé avec réserve', color: '#f39c12', comment: "Il y a du potentiel, mais restez vigilant. Ne vous reposez pas sur vos acquis." };
+        } else if (finalScore >= 40) {
+            return { text: '😐 MMI toléré', color: '#d35400', comment: "C'était juste. Il va falloir prouver votre motivation dès la rentrée." };
+        } else {
+            return { text: '❌ MMI très incertain', color: '#c0392b', comment: "Je ne suis pas convaincu. Peut-être devriez-vous reconsidérer votre orientation." };
+        }
+    };
 
-    const startGame = () => {
+    // Redémarrer le jeu
+    const restartGame = () => {
+        setCurrentQuestion('Q1');
+        setScore(0);
+        setMessage('"Entrez. Ne restez pas sur le pas de la porte."');
         setGameState('playing');
     };
 
-    const checkAnswer = (choice: number) => {
-        if (isAnswering) return;
-        setIsAnswering(true);
-
-        const qData = questions[currentStep];
-
-        if (choice === qData.correct) {
-            setAvatar('🥰');
-            setFeedback({ text: 'GREEN FLAG', type: 'green' });
-        } else {
-            setScore(prev => Math.max(0, prev - 12));
-            setAvatar('🤮');
-            setFeedback({ text: 'RED FLAG', type: 'red' });
-        }
-
-        setTimeout(() => {
-            if (currentStep + 1 >= questions.length) {
-                setGameState('end');
-            } else {
-                setCurrentStep(prev => prev + 1);
-            }
-            setAvatar('😐');
-            setFeedback({ text: '', type: null });
-            setIsAnswering(false);
-        }, 1500);
-    };
-
-    const getFinalComment = () => {
-        if (score === 100) return "Le date parfait ! Lestidaux est amoureux.";
-        if (score > 70) return "Pas mal, vous survivez au MMI.";
-        if (score > 40) return "Beaucoup de Red Flags... C'est limite.";
-        return "Pire Date. Lestidaux vous a bloqué partout.";
-    };
-
-    const restartGame = () => {
-        setScore(100);
-        setCurrentStep(0);
-        setAvatar('😐');
-        setFeedback({ text: '', type: null });
-        setGameState('start');
-    };
+    const currentQ = questions[currentQuestion];
+    const isQ8 = currentQuestion === 'Q8';
 
     return (
-        <div style={styles.container}>
+        <div style={styles.body}>
             <div style={styles.gameContainer}>
-                {/* Écran de démarrage */}
-                {gameState === 'start' && (
-                    <div>
-                        <h1>Prêt pour le Date ?</h1>
-                        <p>Lestidaux t&apos;attend...</p>
-                        <button
-                            style={styles.startButton}
-                            onClick={startGame}
-                        >
-                            Commencer le Date
-                        </button>
-                    </div>
-                )}
-
-                {/* Interface de jeu */}
+                {/* Écran de jeu */}
                 {gameState === 'playing' && (
                     <div>
-                        <div style={styles.scoreDisplay}>
-                            Score : <span>{score}</span>/100
-                        </div>
-                        <div style={styles.avatarContainer}>{avatar}</div>
-                        {feedback.type && (
-                            <div style={{
-                                ...styles.feedbackBadge,
-                                ...(feedback.type === 'green' ? styles.greenFlag : styles.redFlag)
-                            }}>
-                                {feedback.text}
-                            </div>
-                        )}
+                        <div style={styles.avatarArea}>{getAvatar()}</div>
+                        <div style={styles.bubble}>{message}</div>
+                        <div style={styles.questionText}>{currentQ.text}</div>
 
-                        <div style={styles.questionBox}>
-                            <div style={{ marginBottom: '15px' }}>{questions[currentStep].q}</div>
-
-                            {/* Afficher les images si elles existent */}
-                            {questions[currentStep].images && questions[currentStep].images!.length > 0 && (
-                                <div style={{
-                                    display: 'grid',
-                                    gridTemplateColumns: questions[currentStep].images!.length > 1 ? '1fr 1fr' : '1fr',
-                                    gap: '10px',
-                                    width: '100%',
-                                }}>
-                                    {questions[currentStep].images!.map((imgUrl, idx) => (
-                                        <img
-                                            key={idx}
-                                            src={imgUrl}
-                                            alt={`Option ${idx + 1}`}
-                                            style={styles.qImage}
-                                        />
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        <div style={{
-                            ...styles.optionsGrid,
-                            pointerEvents: isAnswering ? 'none' : 'auto'
-                        }}>
-                            {questions[currentStep].options.map((opt, index) => (
+                        <div style={isQ8 ? styles.optionsQ8 : styles.options}>
+                            {currentQ.options.map((option, index) => (
                                 <button
                                     key={index}
                                     style={{
                                         ...styles.button,
-                                        ...(hoveredButton === index ? styles.buttonHover : {})
+                                        ...(hoveredButton === index ? styles.buttonHover : {}),
                                     }}
                                     onMouseEnter={() => setHoveredButton(index)}
                                     onMouseLeave={() => setHoveredButton(null)}
-                                    onClick={() => checkAnswer(index)}
+                                    onClick={() => handleChoice(option)}
                                 >
-                                    {opt}
+                                    {option.img && (
+                                        <img
+                                            src={option.img}
+                                            alt={option.text}
+                                            style={styles.optionImg}
+                                        />
+                                    )}
+                                    <span>{option.text}</span>
                                 </button>
                             ))}
                         </div>
+
+                        <p style={styles.scoreDisplay}>
+                            Score actuel : <span>{Math.min(score, 100)}</span>/100
+                        </p>
                     </div>
                 )}
 
                 {/* Écran final */}
                 {gameState === 'end' && (
                     <div>
-                        <h1>Bilan du Date</h1>
-                        <p>{getFinalComment()}</p>
-                        <h2 style={styles.resultScore}>{score}/100</h2>
+                        <h2 style={styles.title}>Entretien terminé</h2>
+                        <div style={styles.scoreBox}>{Math.min(score, 100)}/100</div>
+                        <div style={{ ...styles.badge, backgroundColor: getVerdict().color }}>
+                            {getVerdict().text}
+                        </div>
+                        <p style={styles.finalComment}>{getVerdict().comment}</p>
                         <button
-                            style={styles.button}
+                            style={{
+                                ...styles.restartButton,
+                                ...(hoveredButton === -1 ? { background: '#3498db', color: 'white' } : {}),
+                            }}
+                            onMouseEnter={() => setHoveredButton(-1)}
+                            onMouseLeave={() => setHoveredButton(null)}
                             onClick={restartGame}
                         >
                             Recommencer
