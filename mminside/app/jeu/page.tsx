@@ -15,6 +15,7 @@ import ImposteurGame from '@/components/03_TestsDeNolan/QuiEstLimposteur/Imposte
 import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
 import ShooterGame from '@/components/04_Hacking/JacquotsBots/ShooterGame';
 import DateContainer from '@/components/05_PireDateLestideau/DateContainer';
+import DevinPoidsContainer from '@/components/06_DevinPoids/DevinPoidsContainer';
 
 function GameContent() {
     const { currentStep, goToNextStep } = useGameState();
@@ -43,6 +44,8 @@ function GameContent() {
                 return <ShooterGame />;
             case '05_PireDateLestideau':
                 return <DateContainer />;
+            case '06_DevinPoids':
+                return <DevinPoidsContainer />;
             case 'FIN':
                 return (
                     <div className="flex flex-col items-center justify-center min-h-screen bg-green-900 text-white">
