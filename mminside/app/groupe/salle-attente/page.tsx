@@ -6,15 +6,10 @@ import Navbar from "@/app/Components/Layouts/Navbar";
 import { rtdb } from "@/app/lib/firebase";
 import { ref, onValue } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import {
-    cleanInactivePlayers,
-    keepAlive,
-    startGame,
-    updateTeamName
-} from "@/app/lib/game";
+import { cleanInactivePlayers, keepAlive, startGame, updateTeamName } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
-import {TempsRestant} from "@/app/Components/TempsRestant";
+import { TempsRestant } from "@/app/Components/TempsRestant";
 
 type Player = {
     uid: string;
@@ -40,7 +35,6 @@ export default function SalleAttentePage() {
 
     const MAX_PLAYERS = 4;
 
-    // 1. Auth
     useEffect(() => {
         const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
             if (user) setCurrentUserUid(user.uid);
@@ -48,7 +42,6 @@ export default function SalleAttentePage() {
         return () => unsubscribeAuth();
     }, [auth]);
 
-    // 2. Écoute de la Room (FIXE : On écoute tout le dossier de la room)
     useEffect(() => {
         if (!code) return;
 
@@ -69,12 +62,14 @@ export default function SalleAttentePage() {
                 }
 
                 const playersData = data.players || {};
-                const playersArray: Player[] = Object.entries(playersData).map(([key, value]: [string, any]) => ({
-                    uid: key,
-                    pseudo: value.pseudo,
-                    isReady: true,
-                    isOnline: value.isOnline
-                }));
+                const playersArray: Player[] = Object.entries(playersData).map(
+                    ([key, value]: [string, any]) => ({
+                        uid: key,
+                        pseudo: value.pseudo,
+                        isReady: true,
+                        isOnline: value.isOnline,
+                    })
+                );
 
                 setPlayersList(playersArray);
             } else {
@@ -82,15 +77,14 @@ export default function SalleAttentePage() {
             }
             setLoading(false);
         });
+
         return () => unsubscribeRoom();
     }, [code, router]);
 
-    // 3. Keep Alive
     useEffect(() => {
         if (code && currentUserUid) keepAlive(code);
     }, [code, currentUserUid]);
 
-    // 4. Nettoyage (Hôte uniquement)
     useEffect(() => {
         if (!code || !hostId || currentUserUid !== hostId) return;
         const interval = setInterval(() => cleanInactivePlayers(code), 60 * 1000);
@@ -115,14 +109,14 @@ export default function SalleAttentePage() {
     const isHost = currentUserUid === hostId;
 
     return (
-        <main className="min-h-screen flex flex-col bg-[#F7F6F6] text-black">
+        <main className="flex min-h-screen flex-col bg-background text-foreground">
             <Navbar prenom={prenomUrl} showHome={false} showPlay={true} showChat={false} />
             <TempsRestant show mode="debut" startDate="2026-01-20T13:30:00+01:00" />
-            <section className="flex-1 flex items-center justify-center px-6">
-                <div className="w-full max-w-xs flex flex-col items-center gap-8">
 
+            <section className="flex flex-1 items-center justify-center px-6">
+                <div className="flex w-full max-w-xs flex-col items-center gap-8">
                     {/* Nom d'équipe + Code */}
-                    <div className="w-full flex items-stretch gap-3">
+                    <div className="flex w-full items-stretch gap-3">
                         <InputText
                             disabled={!isHost}
                             type="text"
@@ -130,29 +124,30 @@ export default function SalleAttentePage() {
                             onChange={(e) => setTeamName(e.target.value)}
                             onBlur={handleTeamNameBlur}
                             placeholder="Nom de l'équipe"
-                            className="flex-1 rounded-[25px] bg-white shadow-md px-6 py-4 text-sm text-gray-400 outline-none text-black placeholder-gray-400 bg-transparent text-center"
+                            className="flex-1 rounded-[25px] bg-input_bg px-6 py-4 text-center text-sm text-foreground shadow-md outline-none placeholder:text-placeholder_color"
                         />
-                        <div className="w-28 rounded-[25px] bg-[#FFB8B8] shadow-md px-4 py-4 flex items-center justify-center text-xs font-semibold tracking-[0.08em]">
+
+                        <div className="flex w-28 items-center justify-center rounded-[25px] bg-main px-4 py-4 text-xs font-semibold tracking-[0.08em] text-foreground shadow-md">
                             {code || "..."}
                         </div>
                     </div>
 
                     {/* Liste des Joueurs */}
-                    <div className="w-full rounded-[25px] bg-white shadow-md px-5 py-4">
+                    <div className="w-full rounded-[25px] bg-input_bg px-5 py-4 shadow-md">
                         <div className="mb-4 flex items-center justify-between">
-                            <p className="text-xs font-semibold text-gray-500">Joueurs</p>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs font-semibold text-placeholder_color">Joueurs</p>
+                            <p className="text-xs text-placeholder_color">
                                 {playersCount}/{MAX_PLAYERS}
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3 min-h-[120px]">
+                        <div className="grid min-h-[120px] grid-cols-2 gap-3">
                             {loading ? (
-                                <div className="col-span-2 text-center text-xs text-gray-400 italic py-8">
+                                <div className="col-span-2 py-8 text-center text-xs italic text-placeholder_color">
                                     Chargement...
                                 </div>
                             ) : playersList.length === 0 ? (
-                                <div className="col-span-2 text-center text-xs text-gray-400 italic py-8">
+                                <div className="col-span-2 py-8 text-center text-xs italic text-placeholder_color">
                                     La room semble vide...
                                 </div>
                             ) : (
@@ -160,26 +155,35 @@ export default function SalleAttentePage() {
                                     {playersList.map((joueur) => (
                                         <div
                                             key={joueur.uid}
-                                            className={`w-full rounded-[25px] px-3 py-3 text-xs shadow-md border-2 flex items-center justify-center text-center h-12 relative ${
+                                            className={[
+                                                "relative flex h-12 w-full items-center justify-center rounded-[25px] border-2 px-3 py-3 text-center text-xs shadow-md",
                                                 joueur.isOnline
-                                                    ? "bg-[#FFB8B8] border-[#FFB8B8] text-black font-semibold"
-                                                    : "bg-gray-100 border-gray-200 text-gray-400"
-                                            }`}
+                                                    ? "bg-main border-main text-foreground font-semibold"
+                                                    : "bg-input_bg_2 border-input_bg_2 text-placeholder_color",
+                                            ].join(" ")}
                                         >
-                                            <span className="truncate w-full px-1">
-                                                {joueur.pseudo}
-                                                {joueur.uid === currentUserUid && " (Moi)"}
-                                            </span>
+                      <span className="w-full truncate px-1">
+                        {joueur.pseudo}
+                          {joueur.uid === currentUserUid && " (Moi)"}
+                      </span>
+
                                             {joueur.uid === hostId && (
-                                                <span className="absolute -top-1 -right-1 bg-yellow-400 text-[8px] w-4 h-4 flex items-center justify-center rounded-full border border-white shadow-sm">👑</span>
+                                                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-input_bg bg-yellow-400 text-[8px] shadow-sm">
+                          👑
+                        </span>
                                             )}
                                         </div>
                                     ))}
-                                    {placesRestantes > 0 && Array.from({ length: placesRestantes }).map((_, i) => (
-                                        <div key={`empty-${i}`} className="w-full rounded-[25px] bg-white border-2 border-[#F0F0F0] border-dashed px-6 py-3 text-xs flex items-center justify-center text-gray-300 font-semibold h-12">
-                                            ...
-                                        </div>
-                                    ))}
+
+                                    {placesRestantes > 0 &&
+                                        Array.from({ length: placesRestantes }).map((_, i) => (
+                                            <div
+                                                key={`empty-${i}`}
+                                                className="flex h-12 w-full items-center justify-center rounded-[25px] border-2 border-dashed border-input_bg_2 bg-input_bg px-6 py-3 text-xs font-semibold text-placeholder_color"
+                                            >
+                                                ...
+                                            </div>
+                                        ))}
                                 </>
                             )}
                         </div>
@@ -195,8 +199,8 @@ export default function SalleAttentePage() {
                             COMMENCER
                         </Button>
                     ) : (
-                        <div className="w-full rounded-[25px] bg-gray-200 px-6 py-4 text-xs font-semibold uppercase text-gray-400 text-center select-none">
-                            EN ATTENTE DE L'HOTE
+                        <div className="w-full select-none rounded-[25px] bg-input_bg_2 px-6 py-4 text-center text-xs font-semibold uppercase text-placeholder_color">
+                            EN ATTENTE DE L&apos;HOTE
                         </div>
                     )}
                 </div>

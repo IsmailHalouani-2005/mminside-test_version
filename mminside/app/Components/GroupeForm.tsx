@@ -36,8 +36,7 @@ export default function GroupeForm() {
             onSubmit={handleSubmit}
             className="mx-auto flex w-full max-w-xs flex-col items-center gap-6"
         >
-            {/* au lieu de text-xl/text-sm : on utilise tes tailles */}
-            <h1 className="ui-title1 text-center mb-6 text-black">
+            <h1 className="ui-title1 mb-6 text-center text-foreground">
                 Rejoindre ou créer un groupe
             </h1>
 
@@ -47,7 +46,7 @@ export default function GroupeForm() {
                 required
                 value={prenom}
                 onChange={(e) => setPrenom(e.target.value)}
-                className="w-full rounded-[15px] bg-white px-6 py-4 shadow-md text-black"
+                className="w-full rounded-[15px] bg-input_bg px-6 py-4 text-foreground shadow-md placeholder:text-placeholder_color"
             />
 
             <div className="flex w-full gap-3">
@@ -56,7 +55,7 @@ export default function GroupeForm() {
                     placeholder="Code"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    className="flex-1 min-w-0 rounded-[15px] bg-white px-6 py-4 shadow-md text-black"
+                    className="min-w-0 flex-1 rounded-[15px] bg-input_bg px-6 py-4 text-foreground shadow-md placeholder:text-placeholder_color"
                 />
 
                 <Button
@@ -70,14 +69,13 @@ export default function GroupeForm() {
                 </Button>
             </div>
 
-            {/* au lieu de text-gray-300: on prend un token “muted” existant chez toi */}
             <div className="text-center text-xs font-bold text-placeholder_color uppercase tracking-wide">
                 ou
             </div>
 
             <Button
                 type="button"
-                variant="secondary"
+                variant="primary"
                 className="w-full"
                 onClick={() => router.push("/groupe/nouveau")}
             >

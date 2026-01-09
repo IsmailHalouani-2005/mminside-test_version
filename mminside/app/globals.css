@@ -14,6 +14,18 @@
     --font-geist-mono: 'Geist Mono', monospace;
 }
 
+:root[data-theme="dark"] {
+    --background: #1d1d1d;
+    --foreground: #ededed;
+
+    --color-input_bg: #14141a;
+    --color-input_bg_2: #2a2a33;
+    --color-placeholder_color: #8a8a96;
+    --color-countdown_color: #ededed;
+
+    --shadow-custom: 0 4px 14px 0 rgba(0, 0, 0, 0.6);
+}
+
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);

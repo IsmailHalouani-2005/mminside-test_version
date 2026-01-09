@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="" />
+    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/Layouts/Navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/public/sun.svg" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/public/sun.svg" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -21,6 +30,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="798a3be7b765001af4dc75f5f7d728f3c066eef5" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitLabDefaultAccount">
@@ -35,27 +49,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "PROD",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/Users/Moha3/Desktop/sae501-groupe2",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\Moha3\\Desktop\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;PROD&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Moha3/Desktop/sae501-groupe2&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Moha3\\Desktop\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Moha3\Desktop\sae501-groupe2\mminside\public" />
+      <recent name="C:\Users\Moha3\Desktop\sae501-groupe2\mminside\app" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -84,5 +99,16 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>

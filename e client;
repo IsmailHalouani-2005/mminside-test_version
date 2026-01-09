@@ -1,0 +1,361 @@
+[33mcommit 798a3be7b765001af4dc75f5f7d728f3c066eef5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mMohamed[m[33m, [m[1;31morigin/Mohamed[m[33m)[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Fri Jan 9 08:16:22 2026 +0100
+
+    darkmode
+
+[33mcommit afca43c8384961aebc160327fb3d534c20302cb0[m
+Merge: 2eb998a b8f36f8
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Wed Jan 7 14:08:08 2026 +0100
+
+    m
+
+[33mcommit b8f36f8901faf18cf3142f817bbf65f2372dacd3[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Wed Jan 7 14:06:25 2026 +0100
+
+    m
+
+[33mcommit 2eb998ac8466c6ec46933fa6370ebf385d4f9a3b[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Wed Jan 7 11:56:45 2026 +0100
+
+    pull prod
+
+[33mcommit 99e69cf7b224b879c0a51aadc4e498f57e0fdb01[m
+Merge: 0a22e54 38aaa85
+Author: Maxence ROZIER <maxence.rozier38@gmail.com>
+Date:   Tue Jan 6 14:36:10 2026 +0100
+
+    merge de la branche de Mohamed
+
+[33mcommit 0a22e5450e32428aa07d4380ff2339099d951719[m
+Author: Maxence ROZIER <maxence.rozier38@gmail.com>
+Date:   Tue Jan 6 14:22:20 2026 +0100
+
+    [feat](chore) ajout tailwindconfig by Alexandre
+
+[33mcommit 4dd625a6205792a277d756d92ad2a27ae2cb576a[m
+Author: Alexandre Teppaz <alexandre.teppaz@etu.univ-grenoble-alpes.fr>
+Date:   Tue Jan 6 14:05:09 2026 +0100
+
+    Delete TestAlexandre.txt
+
+[33mcommit 9aab459a180d95ca354e80e069a38199a903d716[m[33m ([m[1;31morigin/origin/PROD[m[33m)[m
+Merge: 9904f1e 8db4de5
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Tue Jan 6 13:59:02 2026 +0100
+
+    Merge branch 'PROD' of gricad-gitlab.univ-grenoble-alpes.fr:mmi-students-projects/s5-2026/sae501/groupe-2/sae501-groupe2 into PROD
+
+[33mcommit 8db4de56ef4dcda8f060292572ce17bff5d8afac[m
+Author: Maxence ROZIER <maxence.rozier38@gmail.com>
+Date:   Tue Jan 6 13:53:20 2026 +0100
+
+    ajout gitignore
+
+[33mcommit 38aaa8566f5808fd780822f57d219aec80d41f2d[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Jan 5 16:39:56 2026 +0100
+
+    inputtext
+
+[33mcommit 49816280e6bcf7a161a600f835505dbcac4e27e8[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Jan 5 16:05:28 2026 +0100
+
+    composant bouton et loader modifier
+
+[33mcommit db5cf9988c16ce88f8208a59d837ecf74898a21a[m
+Merge: 8bf963a f64c715
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Jan 5 14:31:43 2026 +0100
+
+    page.tsx et salle d'attente
+
+[33mcommit 9904f1e7b4d8ebb75384b641276db033442c53ae[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Thu Dec 4 15:01:51 2025 +0100
+
+    Backend - deconnexion and host optimization - Input for Team name disabled for others than host
+
+[33mcommit 8bf963ab4584850fe7c75d1b96e9edcb0da00af3[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Thu Dec 4 14:34:07 2025 +0100
+
+    chatbot button
+
+[33mcommit f64c7154b5cb6d18147c3ed9b518eeb9372acb38[m
+Merge: 1f4f672 7c6e64c
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Thu Dec 4 14:30:21 2025 +0100
+
+    Implimenter le back avec le nouveau front
+
+[33mcommit 1f4f6723054a10ac42d63532ebd5302611114c04[m
+Merge: baa320f b3aade8
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Thu Dec 4 14:06:54 2025 +0100
+
+    Commiting changes
+
+[33mcommit 7c6e64cb1f9b1a724a65944f43cf0251991a90a3[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Thu Dec 4 13:59:17 2025 +0100
+
+    front
+
+[33mcommit baa320f7b0ddc67217e8f6d2a41959c63e29ce35[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Wed Dec 3 15:33:22 2025 +0100
+
+    Connexion Sytem upgraded - Offline players will be kicked after 5min - we can start play after all the players are ready - v2
+
+[33mcommit bced91a940bb8929d9d199a8b9d94739632a5aa6[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Wed Dec 3 15:32:53 2025 +0100
+
+    Connexion Sytem upgraded - Offline players will be kicked after 5min - we can start play after all the players are ready
+
+[33mcommit dc788f6a53b2f3f679c14d06c5918fb4ed05f76f[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Tue Dec 2 15:59:56 2025 +0100
+
+    isReady Syteme 80% done
+
+[33mcommit 0db85ecfe486f3811d7767dfcf9e786d74038468[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Tue Dec 2 14:34:32 2025 +0100
+
+    Firestore Analytics commented (doesnt apply at anything)
+
+[33mcommit b3aade8ad56e4e9a0f9d40d67673f90d6a572c09[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Dec 1 11:38:04 2025 +0100
+
+    ...
+
+[33mcommit 816992f1bbbc093841ffbff7c55186b3fd484508[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Dec 1 11:28:40 2025 +0100
+
+    Mettre à l'abris des fchiers
+
+[33mcommit 46482b5144b933312dadfae3b1494819e9dd8450[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Dec 1 11:14:31 2025 +0100
+
+    loader et logo svg
+
+[33mcommit b15eaf9cb23f840aec3d00f69c6f1992c9c901d7[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Dec 1 11:12:35 2025 +0100
+
+    BACKEND - creation & connection to room functionning with FIREBASE
+
+[33mcommit 0b33f000bebc4e36c2e896be161eb2612e5cecce[m
+Merge: a02d54a dbd2908
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Dec 1 08:21:50 2025 +0100
+
+    ...
+
+[33mcommit 13ff4aa2c0c81bcb2f9675bd9db555137eafc032[m
+Merge: 552e57c eef6f60
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Fri Nov 28 11:14:03 2025 +0100
+
+    Commit Mohamed's first push
+
+[33mcommit a02d54a9dec7bbe2e5cc8da68c78351f25e7a3ee[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Fri Nov 28 11:10:43 2025 +0100
+
+    Ajout des todo
+
+[33mcommit cfe4ad0dbf6785ad126bf696bf69d40cdbbcd333[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Fri Nov 28 11:09:17 2025 +0100
+
+    maj
+
+[33mcommit eef6f606b10a56d11de1fc3379e6aa52576ff99b[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Fri Nov 28 10:47:04 2025 +0100
+
+    Page d'accueil formulaire + formulaire de création de groupe et salle d'attente des autres joeurs, reste a intègrer la logique backend
+
+[33mcommit 53f72750f68fd8673cf066097a9955c3c3d7e93f[m
+Merge: 20efad0 d011f14
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Fri Nov 28 09:56:25 2025 +0100
+
+    Test Merging first Navbar
+
+[33mcommit 20efad0a066afd9eb177999ebda25b2e8942428d[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Fri Nov 28 09:50:55 2025 +0100
+
+    navbar page et layout vide
+
+[33mcommit 552e57c3b6c8300501e612c2926430aac7f14605[m
+Merge: b06519c dbd2908
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Thu Nov 27 14:29:21 2025 +0100
+
+    Merge remote-tracking branch 'origin/PROD' into Ismail
+
+[33mcommit b06519c909f482e0d4f1681e5e40f4b1e231bc5a[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Thu Nov 27 14:29:09 2025 +0100
+
+    node module in gitignore Ismail
+
+[33mcommit dbd2908cbf55cfd1ab5e5cf1cd89ab5994698d9e[m
+Author: Alexandre Teppaz <alexandre.teppaz@etu.univ-grenoble-alpes.fr>
+Date:   Thu Nov 27 14:18:30 2025 +0100
+
+    Edit TestAlexandre.txt
+
+[33mcommit 2764db62beb3df01ca332cd6efaa09d04c5ae9a2[m
+Author: Alexandre Teppaz <alexandre.teppaz@etu.univ-grenoble-alpes.fr>
+Date:   Wed Nov 26 17:55:51 2025 +0100
+
+    Add new file
+
+[33mcommit e913e38ded86e2d9c70586b0334f0a4d0018845a[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:40:53 2025 +0100
+
+    Page de base fonctionne
+
+[33mcommit bbabf55a575fa1b9939c76e4072b90f0c7ae6c5a[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:27:33 2025 +0100
+
+    addded .idea/* in .gitignore
+
+[33mcommit f679b8c5c9204be54d6994fe8845b4117da9d21c[m
+Merge: 19c237c 846bbdc
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:23:19 2025 +0100
+
+    Merge remote-tracking branch 'origin/PROD' into Mohamed
+
+[33mcommit 59dac51171a5e65e5d92f50b8f0172016af333a4[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:23:09 2025 +0100
+
+    Deleted .idea
+
+[33mcommit d011f146db8f5d4c8f990f33a76d7e006f460bf3[m
+Author: Mohamed Bendjeddou <mohamed.bendjeddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:15:37 2025 +0100
+
+    Delete README.md
+
+[33mcommit 6ae6510ed82f7ea89c2f338839cb2ca87d4f036f[m
+Author: Mohamed Bendjeddou <mohamed.bendjeddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:15:24 2025 +0100
+
+    Delete Project_Default.xml
+
+[33mcommit 02c8700ae0582fecf4504387e99e88ae54412c5b[m
+Author: Mohamed Bendjeddou <mohamed.bendjeddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:15:11 2025 +0100
+
+    Delete php.xml
+
+[33mcommit 6a04e0b76465868939f291e51cf062025f0acc89[m
+Author: Mohamed Bendjeddou <mohamed.bendjeddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:15:02 2025 +0100
+
+    Delete vcs.xml
+
+[33mcommit 846bbdc720add739e4ff98311bedfb8ed2f49f00[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:14:58 2025 +0100
+
+    Navbar file added
+
+[33mcommit 19c237c0d207d4e14365c3ba5732fb9219dd5245[m
+Merge: 422cb83 361fc16
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:12:41 2025 +0100
+
+    Merge remote-tracking branch 'origin/PROD' into Mohamed
+
+[33mcommit 422cb83d94003122e1cae313eac6048ff9e10135[m
+Merge: 3304c03 19a25f6
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:10:04 2025 +0100
+
+    test
+
+[33mcommit 3304c0382b768f6230830be0f5f5144203ea3318[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:08:16 2025 +0100
+
+    test
+
+[33mcommit 19a25f68f9f42658cf03ae3c25ea195bccc60626[m
+Author: Mohamed Bendjeddou <mohamed.bendjeddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:04:26 2025 +0100
+
+    Delete workspace.xml
+
+[33mcommit 361fc1653093e012eb5629db5e5b0fe453741755[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 16:03:34 2025 +0100
+
+    Added Organisation Folders - (test with a file)
+
+[33mcommit fd061bedc964e73ed7243bb2d71b99996c8c2cd9[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 15:38:03 2025 +0100
+
+    Dossiers organisations
+
+[33mcommit dce0c124f7eabd05f001de5ced7c76d9ce786930[m
+Merge: 1bd340e 735a750
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 15:11:28 2025 +0100
+
+    Merge branch 'Ismail' into Mohamed
+
+[33mcommit 1bd340eb3a94b3da7ba9be7f04477fc5e980ea50[m
+Author: Moha3 <mohamed.bendjddou@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 15:09:57 2025 +0100
+
+    projet vide
+
+[33mcommit 735a750ef5f28e5a921c73b7d4fbc8d22a78505b[m[33m ([m[1;32mIsmail[m[33m)[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Mon Nov 24 14:55:53 2025 +0100
+
+    Project Creation - Ismail
+
+[33mcommit 22bc93e03b9d0ff7d7d0b6dc5534925213bc9d06[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Tue Oct 7 14:45:45 2025 +0200
+
+    Starter React - test
+
+[33mcommit ad02acf682a0cf6767e7df4750ac5268f67ea7ce[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Tue Oct 7 14:41:24 2025 +0200
+
+    Starter React - test
+
+[33mcommit b9b021f03a7e9eb8d137657217bb800b01882b89[m
+Author: halouani <ismail.halouani@etu.univ-grenoble-alpes.fr>
+Date:   Tue Oct 7 14:26:06 2025 +0200
+
+    Project Starter
+
+[33mcommit 2b5800d7b24416c2d9e8a12a0cd30031fb8ae40a[m[33m ([m[1;31morigin/main[m[33m)[m
+Author: Fabien Romanens <fabien.romanens@univ-grenoble-alpes.fr>
+Date:   Thu Sep 25 13:05:54 2025 +0200
+
+    Initial commit
