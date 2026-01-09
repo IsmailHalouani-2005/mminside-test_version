@@ -15,6 +15,7 @@ import ImposteurGame from '@/components/03_TestsDeNolan/QuiEstLimposteur/Imposte
 import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
 import ShooterGame from '@/components/04_Hacking/JacquotsBots/ShooterGame';
 import DateContainer from '@/components/05_PireDateLestideau/DateContainer';
+import EquipeContainer from '@/components/06_API_TEST/Equipe/EquipeContainer'
 
 function GameContent() {
     const { currentStep, goToNextStep } = useGameState();

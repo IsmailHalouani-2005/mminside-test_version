@@ -49,11 +49,10 @@ class Equipe extends BDHandler {
     // Associer un joueur à une équipe (Table EquipeJoueurs)
     public function addJoueurToEquipe($res) {
         if (isset($_POST["id_e"]) && isset($_POST["id_j"]) && isset($_POST["ordre"])) {
-            $req = "INSERT INTO EquipeJoueurs (id_e, id_j, ordre) VALUES (:id_e, :id_j, :ordre)";
+            $req = "INSERT INTO EquipeJoueurs (id_e, id_j) VALUES (:id_e, :id_j)";
             $params = [
                 ':id_e' => $_POST['id_e'],
                 ':id_j' => $_POST['id_j'],
-                ':ordre' => $_POST['ordre']
             ];
             try {
                 $resultat = $this->instruct($req, $params);
@@ -70,7 +69,7 @@ class Equipe extends BDHandler {
     public function selectJoueursEquipe($res) {
         if (isset($_GET['id_e']))  {
             $req = "SELECT * FROM Joueur LEFT JOIN EquipeJoueurs ON Joueur.id = EquipeJoueurs.id_j WHERE EquipeJoeurs.id_e = :id_e";
-            $params = [':id_e' => $_GET['id_e']];
+            $params = [':id_e' => $_GET['equipe']];
             $resultat = $this->select($req, $params);
             stop(true, $res, $resultat, "Liste des joueurs de l'équipe");
         } else {

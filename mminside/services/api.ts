@@ -1,0 +1,123 @@
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+// 1. On définit la forme de la réponse que renvoie ton PHP
+export interface ApiResponse<T = any> {
+    status: boolean;
+    data: T;
+    msg: string;
+}
+
+// 2. On définit la forme d'un Jeu (Optionnel mais pratique)
+export interface Jeu {
+    id: number;
+    nom: string;
+}
+
+export interface Equipe {
+    id: number;
+    nom: string;
+    gamemaster: number;
+}
+
+export interface Joueur {
+    id: number;
+    nom: string;
+}
+
+/**
+ * Fonction générique pour appeler l'API
+ * endpoint: string -> car c'est une url
+ * options: RequestInit -> c'est le type standard de TS pour les options de fetch
+ */
+async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
+    const res = await fetch(`${API_URL}/${endpoint}`, {
+        ...options,
+        cache: 'no-store',
+    });
+
+    if (!res.ok) {
+        throw new Error(`Erreur API: ${res.status}`);
+    }
+    return res.json();
+}
+
+// --- NOS FONCTIONS ---
+
+// GET : Récupérer les jeux
+export async function getJeux() {
+    // On dit à TS que fetchAPI va renvoyer un tableau de Jeu
+    const json = await fetchAPI<Jeu[]>('jeu/list');
+    return json.data;
+}
+
+export async function getEquipe() {
+    // On dit à TS que fetchAPI va renvoyer un tableau de Jeu
+    const json = await fetchAPI<Equipe[]>('equipe/list');
+    return json.data;
+}
+
+export async function getPlayersEquipe(equipe:number) {
+    const json = await fetchAPI<Joueur[]>(`equipe/listPlayers?equipe=${equipe}`);
+    return json.data
+}
+
+export async function getPlayers() {
+    const json = await fetchAPI<Joueur[]>('joueur/list')
+    return json.data
+}
+
+
+// POST : Créer un joueur
+// nom: string -> car un nom est du texte
+export async function createJoueur(nom: string) {
+    const formData = new FormData();
+    formData.append('nom', nom);
+
+    // Ici on attend un ID (number) en retour dans data
+    const json = await fetchAPI<number>('joueur/add', {
+        method: 'POST',
+        body: formData,
+    });
+
+    return json;
+}
+
+export async function addNewJoueurEquipe(nom:string, equipe: number) {
+    const formData = new FormData();
+    formData.append("id_e", equipe.toString());
+    const addedPlayer = await createJoueur(nom)
+    formData.append("id_j", addedPlayer.data.toString())
+    const json = await fetchAPI('equipe/addPlayer', {
+        method: 'POST',
+        body: formData,
+    })
+
+    return json;
+}
+
+export async function addExistantJoueurEquipe(joueur:number, equipe: number) {
+    const formData = new FormData();
+    formData.append("id_e", equipe.toString());
+    formData.append("id_j", joueur.toString())
+    const json = await fetchAPI('equipe/addPlayer', {
+        method: 'POST',
+        body: formData,
+    })
+
+    return json;
+}
+
+// POST : Progression
+// Les IDs sont des nombres (int dans la BDD) -> number
+export async function saveProgression(idE: number, idJ: number, idLvl: number) {
+    const formData = new FormData();
+    // On convertit les nombres en string pour FormData
+    formData.append('id_e', idE.toString());
+    formData.append('id_j', idJ.toString());
+    formData.append('id_lvl', idLvl.toString());
+
+    return await fetchAPI('gameplay/progress', {
+        method: 'POST',
+        body: formData,
+    });
+}

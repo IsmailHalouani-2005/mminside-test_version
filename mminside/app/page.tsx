@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from '@/components/shared/Button';
+import EquipeContainer from '@/components/06_API_TEST/Equipe/EquipeContainer'
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
               🐛 Accès Debug Direct
             </Button>
           </Link>
+            <EquipeContainer/>
         </div>
       </main>
       
