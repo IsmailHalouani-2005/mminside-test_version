@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 // Types
 interface Question {
@@ -145,6 +145,31 @@ export default function DateContainer() {
     const [feedback, setFeedback] = useState<{ text: string; type: 'green' | 'red' | null }>({ text: '', type: null });
     const [isAnswering, setIsAnswering] = useState(false);
     const [hoveredButton, setHoveredButton] = useState<number | null>(null);
+    const audioRef = useRef<HTMLAudioElement | null>(null);
+
+    // Jouer la musique automatiquement quand on arrive à la question musicale
+    useEffect(() => {
+        const currentQuestion = questions[currentStep];
+        if (gameState === 'playing' && currentQuestion?.isMusicStep) {
+            if (!audioRef.current) {
+                audioRef.current = new Audio('/DJ Hamida Ft. Cheb Rayan & RJ - NBrik NBrik (Son Officiel).mp3');
+            }
+            audioRef.current.play().catch(err => console.log('Autoplay bloqué:', err));
+        } else {
+            // Arrêter la musique si on passe à une autre question
+            if (audioRef.current) {
+                audioRef.current.pause();
+                audioRef.current.currentTime = 0;
+            }
+        }
+
+        // Cleanup: arrêter la musique si le composant est démonté
+        return () => {
+            if (audioRef.current) {
+                audioRef.current.pause();
+            }
+        };
+    }, [currentStep, gameState]);
 
     const startGame = () => {
         setGameState('playing');
