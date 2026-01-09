@@ -1,0 +1,340 @@
+<?php
+session_start();
+// Configuration des erreurs pour le débug
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+// Headers CORS
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Gestion des pré-requêtes OPTIONS
+if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
+    http_response_code(200);
+    exit();
+}
+
+// Inclusion de ta connexion DB (Puisque tu as dit que BDHandler est bon)
+require_once $_SERVER['DOCUMENT_ROOT'] . '/backend/config/connect.php';
+
+// ----------------------------------------------------------------
+// 1. CLASSE EQUIPE (Gère tables: Equipe, EquipeJoueurs)
+// ----------------------------------------------------------------
+class Equipe extends BDHandler {
+
+    // Récupérer les équipes (avec leurs joueurs si besoin)
+    public function selectEquipes($res) {
+        $req = "SELECT * FROM Equipe";
+        $resultat = $this->select($req, []);
+        stop(true, $res, $resultat, "Liste des équipes");
+    }
+
+    // Créer une équipe
+    public function insertEquipe($res) {
+        if (isset($_POST["nom"]) && isset($_POST["gamemaster"])) {
+            $req = "INSERT INTO Equipe (nom, gamemaster) VALUES (:nom, :gamemaster)";
+            $params = [
+                ':nom' => $_POST['nom'],
+                ':gamemaster' => $_POST['gamemaster']
+            ];
+            $resultat = $this->instruct($req, $params);
+            stop(true, $res, $resultat, "Équipe créée avec succès");
+        } else {
+            stop(false, $res, "Erreur", "Paramètres 'nom' ou 'gamemaster' manquants");
+        }
+    }
+
+    // Associer un joueur à une équipe (Table EquipeJoueurs)
+    public function addJoueurToEquipe($res) {
+        if (isset($_POST["id_e"]) && isset($_POST["id_j"]) && isset($_POST["ordre"])) {
+            $req = "INSERT INTO EquipeJoueurs (id_e, id_j, ordre) VALUES (:id_e, :id_j, :ordre)";
+            $params = [
+                ':id_e' => $_POST['id_e'],
+                ':id_j' => $_POST['id_j'],
+                ':ordre' => $_POST['ordre']
+            ];
+            try {
+                $resultat = $this->instruct($req, $params);
+                stop(true, $res, $resultat, "Joueur ajouté à l'équipe");
+            } catch (PDOException $e) {
+                stop(false, $res, "Erreur SQL", "Impossible de lier le joueur : " . $e->getMessage());
+            }
+        } else {
+            stop(false, $res, "Erreur", "Paramètres manquants (id_e, id_j, ordre)");
+        }
+    }
+
+    // Selectionner tous les joueurs d'une équipe
+    public function selectJoueursEquipe($res) {
+        if (isset($_GET['id_e']))  {
+            $req = "SELECT * FROM Joueur LEFT JOIN EquipeJoueurs ON Joueur.id = EquipeJoueurs.id_j WHERE EquipeJoeurs.id_e = :id_e";
+            $params = [':id_e' => $_GET['id_e']];
+            $resultat = $this->select($req, $params);
+            stop(true, $res, $resultat, "Liste des joueurs de l'équipe");
+        } else {
+            stop(false, $res, "Erreur", "id_e manquant");
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// 2. CLASSE JOUEUR (Gère table: Joueur)
+// ----------------------------------------------------------------
+class Joueur extends BDHandler {
+
+    public function selectAllJoueurs($res) {
+        $req = "SELECT * FROM Joueur";
+        $resultat = $this->select($req, []);
+        stop(true, $res, $resultat, "Liste des joueurs");
+    }
+
+    public function selectJoueur($res) {
+        if (isset($_GET['id'])) {
+            $req = "SELECT * FROM Joueur WHERE id = :id";
+            $resultat = $this->select($req, [ ':id' => $_GET['id'] ]);
+            stop(true, $res, $resultat, "Joueur trouvé");
+        } else {
+            stop(false, $res, "Erreur", "id du joueur manquant");
+        }
+    }
+
+    public function insertJoueur($res) {
+        if (isset($_POST["nom"])) {
+            $req = "INSERT INTO Joueur (nom) VALUES (:nom)";
+            $resultat = $this->instruct($req, [':nom' => $_POST['nom']]);
+            stop(true, $res, $resultat, "Joueur créé");
+        } else {
+            stop(false, $res, "Erreur", "Nom du joueur manquant");
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// 3. CLASSE JEU (Gère tables: Jeu, Dialogue)
+// ----------------------------------------------------------------
+class Jeu extends BDHandler {
+
+    public function selectJeux($res) {
+        $req = "SELECT * FROM Jeu";
+        $resultat = $this->select($req, []);
+        stop(true, $res, $resultat, "Liste des jeux");
+    }
+
+    // Récupérer les dialogues d'un jeu spécifique
+    public function selectDialogues($res) {
+        if (isset($_GET['id_jeu'])) {
+            $req = "SELECT * FROM Dialogue WHERE id_jeu = :id_jeu ORDER BY step ASC";
+            $resultat = $this->select($req, [':id_jeu' => $_GET['id_jeu']]);
+            stop(true, $res, $resultat, "Dialogues du jeu " . $_GET['id_jeu']);
+        } else {
+            stop(false, $res, "Erreur", "id_jeu manquant");
+        }
+    }
+}
+
+// ----------------------------------------------------------------
+// 4. CLASSE ETAPE (Gère table: EtapeLvl)
+// ----------------------------------------------------------------
+class Etape extends BDHandler {
+
+    public function selectEtapes($res) {
+        $params = [];
+        $req = "SELECT * FROM EtapeLvl";
+
+        // Possibilité de filtrer par jeu
+        if (isset($_GET['id_jeu'])) {
+            $req .= " WHERE id_jeu = :id_jeu";
+            $params[':id_jeu'] = $_GET['id_jeu'];
+        }
+
+        $resultat = $this->select($req, $params);
+        stop(true, $res, $resultat, "Liste des étapes");
+    }
+}
+
+// ----------------------------------------------------------------
+// 5. CLASSE GAMEPLAY (Gère tables: Progression, validate)
+// ----------------------------------------------------------------
+class Gameplay extends BDHandler {
+
+    // Mettre à jour la progression d'une équipe
+    public function updateProgression($res) {
+        // Selon ton schéma : id_e, id_j (Jeu ou Joueur?), id_lvl
+        if (isset($_POST["id_e"]) && isset($_POST["id_j"]) && isset($_POST["id_lvl"])) {
+
+            // On vérifie si une progression existe déjà pour update, sinon insert
+            // NOTE : Cela suppose que (id_e, id_j) est unique.
+            $checkReq = "SELECT * FROM Progression WHERE id_e = :id_e AND id_j = :id_j";
+            $check = $this->select($checkReq, [':id_e' => $_POST['id_e'], ':id_j' => $_POST['id_j']]);
+
+            if (empty($check)) {
+                $req = "INSERT INTO Progression (id_e, id_j, id_lvl) VALUES (:id_e, :id_j, :id_lvl)";
+            } else {
+                $req = "UPDATE Progression SET id_lvl = :id_lvl WHERE id_e = :id_e AND id_j = :id_j";
+            }
+
+            $params = [
+                ':id_e' => $_POST['id_e'],
+                ':id_j' => $_POST['id_j'],
+                ':id_lvl' => $_POST['id_lvl']
+            ];
+
+            $resultat = $this->instruct($req, $params);
+            stop(true, $res, $resultat, "Progression sauvegardée");
+        } else {
+            stop(false, $res, "Erreur", "Données de progression manquantes");
+        }
+    }
+
+    // Valider une étape (Score) - Table 'validate'
+    public function validateStep($res) {
+        if (isset($_POST["id_j"]) && isset($_POST["id_etape"]) && isset($_POST["score"])) {
+            $req = "INSERT INTO validate (id_j, id_etape, score) VALUES (:id_j, :id_etape, :score)";
+            $params = [
+                ':id_j' => $_POST['id_j'],         // id du joueur
+                ':id_etape' => $_POST['id_etape'], // id de l'étape
+                ':score' => $_POST['score']
+            ];
+            $resultat = $this->instruct($req, $params);
+            stop(true, $res, $resultat, "Étape validée et score enregistré");
+        } else {
+            stop(false, $res, "Erreur", "Données de validation manquantes");
+        }
+    }
+
+    // Obtenir le score
+    public function getScores($res) {
+        $req = "SELECT v.*, j.nom as nom_joueur, e.nom as nom_etape 
+                 FROM validate v 
+                 JOIN Joueur j ON v.id_j = j.id 
+                 JOIN EtapeLvl e ON v.id_etape = e.id";
+        $resultat = $this->select($req, []);
+        stop(true, $res, $resultat, "Liste des scores");
+    }
+}
+
+// ----------------------------------------------------------------
+// FONCTIONS UTILITAIRES & ROUTEUR
+// ----------------------------------------------------------------
+
+function stop($status, $res, $data, $msg) {
+    $res['status'] = $status;
+    $res['data'] = $data;
+    $res['msg'] = $msg;
+    echo json_encode($res);
+    exit();
+}
+
+// Analyse de l'URL
+if (!isset($_SERVER['REQUEST_URI'])) { $_SERVER['REQUEST_URI'] = '/api/'; }
+// Nettoyage de l'URL pour récupérer les segments
+$rest = explode('/', explode('?',$_SERVER['REQUEST_URI'])[0]);
+// la profondeur de ton dossier (ex: localhost/backend/api/ -> 3)
+$rest = array_slice($rest, 3);
+
+$resource = $rest[0] ?? null;
+$method = $rest[1] ?? null;
+
+$args = $_GET;
+header('Content-type: application/json; charset=utf-8');
+$res = array(
+    'status' => false,
+    'rest' => $rest,
+    'args' => $args,
+    'msg' => 'Nothing happened.',
+    'data' => 'nothing'
+);
+
+if (!$resource || !$method) {
+    stop(false, $res, 'nothing', 'Arguments manquants dans l\'URL');
+}
+
+// Instanciation des classes
+$equipeObj = new Equipe();
+$joueurObj = new Joueur();
+$jeuObj = new Jeu();
+$etapeObj = new Etape();
+$gameplayObj = new Gameplay();
+
+// ROUTEUR (Switch)
+switch ($resource) {
+    case 'equipe':
+        switch ($method) {
+            case 'list':
+                $equipeObj->selectEquipes($res);
+                break;
+            case 'add':
+                $equipeObj->insertEquipe($res);
+                break;
+            case 'addPlayer': // Pour lier un joueur via EquipeJoueurs
+                $equipeObj->addJoueurToEquipe($res);
+                break;
+            case 'listPlayers':
+                $equipeObj->selectJoueursEquipe($res);
+                break;
+            default:
+                stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour equipe.");
+        }
+        break;
+
+    case 'joueur':
+        switch ($method) {
+            case 'list':
+                $joueurObj->selectAllJoueurs($res);
+                break;
+            case 'add':
+                $joueurObj->insertJoueur($res);
+                break;
+            case 'select':
+                $joueurObj->selectJoueur($res);
+                break;
+            default:
+                stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour joueur.");
+        }
+        break;
+
+    case 'jeu':
+        switch ($method) {
+            case 'list':
+                $jeuObj->selectJeux($res);
+                break;
+            case 'dialogues': // Récupère les dialogues (besoin de ?id_jeu=X)
+                $jeuObj->selectDialogues($res);
+                break;
+            default:
+                stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour jeu.");
+        }
+        break;
+
+    case 'etape':
+        switch ($method) {
+            case 'list':
+                $etapeObj->selectEtapes($res); // Peut filtrer avec ?id_jeu=X
+                break;
+            default:
+                stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour etape.");
+        }
+        break;
+
+    case 'gameplay':
+        switch ($method) {
+            case 'progress': // Met à jour la table Progression
+                $gameplayObj->updateProgression($res);
+                break;
+            case 'validate': // Insert dans la table validate
+                $gameplayObj->validateStep($res);
+                break;
+            case 'scores':
+                $gameplayObj->getScores($res);
+                break;
+            default:
+                stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour gameplay.");
+        }
+        break;
+
+    default:
+        stop(false, $res, 'Erreur', "La ressource '{$resource}' n'existe pas.");
+}
+?>

@@ -1,0 +1,6 @@
+
+
+#Variable d'environnement
+SetEnv DBHOST "23.gremmi.fr"
+SetEnv DBNAME "bs5d"
+SetEnv DBPASS "eeL4Eithohningoo3eez"
