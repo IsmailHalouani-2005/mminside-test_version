@@ -1,7 +1,7 @@
 // app/page.tsx
 import './globals.css'
 import Loader from './Components/Loader'  // Ajustez le chemin si nécessaire
-import Navbar from './Components/Layouts/Navbar'
+import Navbar from './Components/Layouts/--Navbar'
 import GroupeForm from './Components/GroupeForm'
 import {TempsRestant} from './Components/TempsRestant'
 export default function HomePage() {

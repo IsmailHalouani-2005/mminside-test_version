@@ -63,11 +63,6 @@
         font-weight: bold;
     }
 
-    .text-action {
-        font-size: var(--text-action);
-        font-weight: bold;
-    }
-
     .text-content-main {
         font-size: var(--text-main);
         font-weight: 400;

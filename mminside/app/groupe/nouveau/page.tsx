@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Navbar from "@/app/Components/Layouts/Navbar";
+import Navbar from "@/app/Components/Layouts/--Navbar";
 import { createRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";

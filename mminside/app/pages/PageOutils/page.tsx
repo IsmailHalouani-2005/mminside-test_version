@@ -1,21 +1,17 @@
 import '@/app/globals.css'
 import {ActionCard} from "@/app/Components/Section_Actions";
-import {StatusRow} from "@/app/Components/MissionHistory/MissionHistoryStatusRow";
 import ListMissionHistory from "@/app/Components/MissionHistory/ListMissionHistory";
 import {TempsRestant} from "@/app/Components/TempsRestant";
 import {UI_Section} from "@/app/Components/UI_Section";
+import {SimpleNav} from "@/app/Components/Layouts/Navbar";
 
 
 
 export function PageOutils() {
     return (
-        <div className="h-screen max-w-80 mx-auto p-4  flex flex-col gap-6 bg-gray-100 shadow-custom">
+        <div className="h-dvh w-screen mx-auto p-4  flex flex-col gap-6 bg-gray-100 shadow-custom">
             <header className="flex flex-row justify-between">
                 <h1>MMInside</h1>
-                <div className="flex flex-row gap-6">
-                    <p>A</p>
-                    <p>A</p>
-                </div>
             </header>
 
             <TempsRestant />
@@ -29,7 +25,7 @@ export function PageOutils() {
                 <ListMissionHistory />
             </UI_Section>
 
-            {/*<ListMissionHistory/>*/}
+            <SimpleNav />
         </div>
     )
 }

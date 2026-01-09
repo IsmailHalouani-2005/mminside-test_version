@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Navbar from "@/app/Components/Layouts/Navbar";
+import Navbar from "@/app/Components/Layouts/--Navbar";
 import { rtdb } from "@/app/lib/firebase";
 import { ref, onValue } from "firebase/database";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
