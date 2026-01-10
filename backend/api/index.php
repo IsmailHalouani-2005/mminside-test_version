@@ -68,10 +68,20 @@ class Equipe extends BDHandler {
     // Selectionner tous les joueurs d'une équipe
     public function selectJoueursEquipe($res) {
         if (isset($_GET['id_e']))  {
-            $req = "SELECT * FROM Joueur LEFT JOIN EquipeJoueurs ON Joueur.id = EquipeJoueurs.id_j WHERE EquipeJoeurs.id_e = :id_e";
-            $params = [':id_e' => $_GET['equipe']];
+            $req = "SELECT * FROM Joueur LEFT JOIN EquipeJoueurs ON Joueur.id = EquipeJoueurs.id_j WHERE EquipeJoueurs.id_e = :id_e";
+            $params = [':id_e' => $_GET['id_e']];
             $resultat = $this->select($req, $params);
             stop(true, $res, $resultat, "Liste des joueurs de l'équipe");
+        } else {
+            stop(false, $res, "Erreur", "id_e manquant");
+        }
+    }
+    public function selectGamemaster($res) {
+        if (isset($_GET['id_e']))  {
+            $req = "SELECT * FROM Joueur LEFT JOIN EquipeJoueurs ON Joueur.id = EquipeJoueurs.id_j WHERE EquipeJoueurs.id_e = :id_e AND (SELECT gamemaster FROM Equipe WHERE id = :id_e) = Joueur.id";
+            $params = [':id_e' => $_GET['id_e']];
+            $resultat = $this->select($req, $params);
+            stop(true, $res, $resultat, "Gamemaster de l'équipe");
         } else {
             stop(false, $res, "Erreur", "id_e manquant");
         }
@@ -273,6 +283,8 @@ switch ($resource) {
             case 'listPlayers':
                 $equipeObj->selectJoueursEquipe($res);
                 break;
+            case 'gamemaster':
+                $equipeObj->selectGamemaster($res);
             default:
                 stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour equipe.");
         }

@@ -1,12 +1,12 @@
 
 import React from 'react';
 import { DebugWrapper } from '@/components/shared/DebugWrapper';
-import {getEquipe, Equipe, getPlayersEquipe, Joueur, getPlayers} from "@/services/api";
+import {getEquipe, Equipe, getPlayersEquipe, Joueur, getPlayers, getGamemaster} from "@/services/api";
 import PlayerForm from "@/components/06_API_TEST/Equipe/PlayerForm";
+import GamemasterGetter from '@/components/06_API_TEST/Equipe/GamemasterGetter'
 
 export default async function RebusContainer() {
     const equipes:Equipe[] = await getEquipe()
-    const players:Joueur[] = await getPlayersEquipe(1)
     const joueursAlone:Joueur[] = await getPlayers()
 
     return (
@@ -22,13 +22,8 @@ export default async function RebusContainer() {
                             {equipes.map((e) => (
                                 <li key={e.id} className="flex items-center justify-between bg-blue-50 p-3 rounded text-blue-800">
                                     <span className="font-medium">{e.nom}</span>
-                                    <span className="font-medium">{players.map((j) => (<span>{j.nom}</span>))}</span>
+                                    <span className="font-medium"><GamemasterGetter teamID={e.id} /></span>
                                     <span className="text-xs bg-blue-200 px-2 py-1 rounded-full text-blue-800">ID: {e.id}</span>
-                                    <ol>
-                                        {/*{joueurs.map(j => (*/}
-                                        {/*    <li><span>{j.nom} {(j.id == e.gamemaster) ? "(gamemaster)" : ""}</span></li>*/}
-                                        {/*))}*/}
-                                    </ol>
                                 </li>
                             ))}
                         </ul>

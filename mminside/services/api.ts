@@ -57,7 +57,12 @@ export async function getEquipe() {
 }
 
 export async function getPlayersEquipe(equipe:number) {
-    const json = await fetchAPI<Joueur[]>(`equipe/listPlayers?equipe=${equipe}`);
+    const json = await fetchAPI<Joueur[]>(`equipe/listPlayers?id_e=${equipe}`);
+    return json.data
+}
+
+export async function getGamemaster(equipe:number) {
+    const json = await fetchAPI<Joueur>(`equipe/gamemaster?id_e=${equipe}`);
     return json.data
 }
 
