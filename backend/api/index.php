@@ -169,7 +169,7 @@ class Etape extends BDHandler {
 class Gameplay extends BDHandler {
 
     // Mettre à jour la progression d'une équipe
-    public function updateProgression($res) {
+    public function updatePlayerProgress($res) {
         // Selon ton schéma : id_e, id_j (Jeu ou Joueur?), id_lvl
         if (isset($_POST["id_e"]) && isset($_POST["id_j"]) && isset($_POST["id_lvl"])) {
 
@@ -196,14 +196,90 @@ class Gameplay extends BDHandler {
             stop(false, $res, "Erreur", "Données de progression manquantes");
         }
     }
+    public function getPlayerProgress($res) {
+        if (isset($_GET["id_e"]) && isset($_GET["id_j"])) {
+            $req = "SELECT p.*, e.nom as nom_etape 
+                    FROM Progression p
+                    JOIN EtapeLvl e ON p.id_lvl = e.id
+                    WHERE p.id_e = :id_e AND p.id_j = :id_j";
+
+            $resultat = $this->select($req, [':id_e' => $_GET['id_e'], ':id_j' => $_GET['id_j']]);
+
+            // Si l'équipe n'a pas encore commencé
+            if (empty($resultat)) {
+                stop(false, $res, null, "Aucune progression trouvée pour cette équipe");
+            }
+
+            stop(true, $res, $resultat[0], "Niveau actuel de l'équipe");
+        } else {
+            stop(false, $res, "Erreur", "id_e manquant ou id_j manquant");
+        }
+    }
+
+
+    // Progression d'équipe
+    public function saveTeamProgress($res) {
+        // On a besoin de l'ID équipe et l'ID du niveau/étape
+        if (isset($_POST["id_e"]) && isset($_POST["id_lvl"])) {
+
+            // 1. Vérifier si l'équipe a déjà une sauvegarde
+            $checkReq = "SELECT id FROM TeamProgression WHERE id_e = :id_e";
+            $check = $this->select($checkReq, [':id_e' => $_POST['id_e']]);
+
+            if (empty($check)) {
+                // Création : L'équipe commence le jeu
+                $req = "INSERT INTO TeamProgression (id_e, id_lvl) VALUES (:id_e, :id_lvl)";
+            } else {
+                // Mise à jour : L'équipe change de niveau
+                $req = "UPDATE TeamProgression SET id_lvl = :id_lvl WHERE id_e = :id_e";
+            }
+
+            $params = [
+                ':id_e'   => $_POST['id_e'],
+                ':id_lvl' => $_POST['id_lvl']
+            ];
+
+            try {
+                $resultat = $this->instruct($req, $params);
+                stop(true, $res, $resultat, "Progression de l'équipe sauvegardée");
+            } catch (PDOException $e) {
+                stop(false, $res, "Erreur SQL", $e->getMessage());
+            }
+
+        } else {
+            stop(false, $res, "Erreur", "Paramètres manquants (id_e, id_lvl)");
+        }
+    }
+
+    // Récupérer le niveau actuel de l'équipe
+    public function getTeamProgress($res) {
+        if (isset($_GET["id_e"])) {
+            $req = "SELECT tp.*, e.nom as nom_etape 
+                    FROM TeamProgression tp
+                    JOIN EtapeLvl e ON tp.id_lvl = e.id
+                    WHERE tp.id_e = :id_e";
+
+            $resultat = $this->select($req, [':id_e' => $_GET['id_e']]);
+
+            // Si l'équipe n'a pas encore commencé
+            if (empty($resultat)) {
+                stop(false, $res, null, "Aucune progression trouvée pour cette équipe");
+            }
+
+            stop(true, $res, $resultat[0], "Niveau actuel de l'équipe");
+        } else {
+            stop(false, $res, "Erreur", "id_e manquant");
+        }
+    }
 
     // Valider une étape (Score) - Table 'validate'
     public function validateStep($res) {
-        if (isset($_POST["id_j"]) && isset($_POST["id_etape"]) && isset($_POST["score"])) {
-            $req = "INSERT INTO validate (id_j, id_etape, score) VALUES (:id_j, :id_etape, :score)";
+        if (isset($_POST["id_j"]) && isset($_POST["id_lvl"]) && isset($_POST["score"]) && isset($_POST["step"])) {
+            $req = "INSERT INTO validate (id_j, id_etape, step, score) VALUES (:id_j, :id_etape,:step, :score)";
             $params = [
                 ':id_j' => $_POST['id_j'],         // id du joueur
-                ':id_etape' => $_POST['id_etape'], // id de l'étape
+                ':id_lvl' => $_POST['id_lvl'],// id de level
+                ':step' => $_POST['step'],
                 ':score' => $_POST['score']
             ];
             $resultat = $this->instruct($req, $params);
@@ -212,6 +288,7 @@ class Gameplay extends BDHandler {
             stop(false, $res, "Erreur", "Données de validation manquantes");
         }
     }
+
 
     // Obtenir le score
     public function getScores($res) {
@@ -222,6 +299,7 @@ class Gameplay extends BDHandler {
         $resultat = $this->select($req, []);
         stop(true, $res, $resultat, "Liste des scores");
     }
+
 }
 
 // ----------------------------------------------------------------
@@ -331,9 +409,18 @@ switch ($resource) {
 
     case 'gameplay':
         switch ($method) {
-            case 'progress': // Met à jour la table Progression
-                $gameplayObj->updateProgression($res);
+            case 'playerProgress': // Récupère la progress': // Met à jour la table Progression
+                $gameplayObj->getPlayerProgress($res);
                 break;
+            case 'updatePlayerProgress':
+                $gameplayObj->updatePlayerProgress($res);
+                break;
+            case 'teamProgress': // Récupère la progress': // Met à jour la table Progression
+                $gameplayObj->getTeamProgress($res);
+                break;
+            case 'updateTeamProgress':
+                $gameplayObj->saveTeamProgress($res);
+                break;    
             case 'validate': // Insert dans la table validate
                 $gameplayObj->validateStep($res);
                 break;
