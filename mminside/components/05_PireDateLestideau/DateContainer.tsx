@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
+import { DebugWrapper } from '@/components/shared/DebugWrapper';
+import { Button } from '@/components/shared/Button';
 
 // Types
 interface Question {
@@ -41,102 +43,6 @@ const questions: Question[] = [
     }
 ];
 
-// Styles en objet
-const styles = {
-    container: {
-        fontFamily: "'Arial', sans-serif",
-        backgroundColor: '#121212',
-        color: 'white',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        minHeight: '100vh',
-        margin: 0,
-        overflow: 'hidden' as const,
-    },
-    gameContainer: {
-        width: '90%',
-        maxWidth: '600px',
-        background: '#1e1e1e',
-        padding: '20px',
-        borderRadius: '20px',
-        border: '3px solid #333',
-        textAlign: 'center' as const,
-        boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-    },
-    avatarContainer: {
-        fontSize: '80px',
-        marginBottom: '10px',
-        transition: 'all 0.3s ease',
-    },
-    feedbackBadge: {
-        display: 'inline-block',
-        padding: '5px 15px',
-        borderRadius: '20px',
-        fontWeight: 'bold' as const,
-        marginBottom: '15px',
-    },
-    greenFlag: {
-        background: '#2ecc71',
-        color: 'white',
-    },
-    redFlag: {
-        background: '#e74c3c',
-        color: 'white',
-    },
-    questionBox: {
-        fontSize: '1.2rem',
-        marginBottom: '25px',
-        minHeight: '60px',
-        display: 'flex',
-        flexDirection: 'column' as const,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    qImage: {
-        width: '100%',
-        height: '140px',
-        objectFit: 'cover' as const,
-        borderRadius: '10px',
-        border: '2px solid #333',
-    },
-    optionsGrid: {
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: '15px',
-    },
-    button: {
-        padding: '15px',
-        border: '2px solid #3498db',
-        background: 'transparent',
-        color: 'white',
-        borderRadius: '10px',
-        cursor: 'pointer',
-        fontSize: '1rem',
-        transition: '0.2s',
-    },
-    buttonHover: {
-        background: '#3498db',
-        transform: 'translateY(-2px)',
-    },
-    scoreDisplay: {
-        marginTop: '20px',
-        color: '#888',
-    },
-    startButton: {
-        fontSize: '1.5rem',
-        padding: '20px 40px',
-        border: '2px solid #3498db',
-        background: 'transparent',
-        color: 'white',
-        borderRadius: '10px',
-        cursor: 'pointer',
-    },
-    resultScore: {
-        fontSize: '3rem',
-    },
-};
-
 export default function DateContainer() {
     const [gameState, setGameState] = useState<'start' | 'playing' | 'end'>('start');
     const [score, setScore] = useState(100);
@@ -144,7 +50,6 @@ export default function DateContainer() {
     const [avatar, setAvatar] = useState('😐');
     const [feedback, setFeedback] = useState<{ text: string; type: 'green' | 'red' | null }>({ text: '', type: null });
     const [isAnswering, setIsAnswering] = useState(false);
-    const [hoveredButton, setHoveredButton] = useState<number | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     // Jouer la musique automatiquement quand on arrive à la question musicale
@@ -193,6 +98,11 @@ export default function DateContainer() {
         setTimeout(() => {
             if (currentStep + 1 >= questions.length) {
                 setGameState('end');
+                // Ensure music stops at end
+                if (audioRef.current) {
+                    audioRef.current.pause();
+                    audioRef.current.currentTime = 0;
+                }
             } else {
                 setCurrentStep(prev => prev + 1);
             }
@@ -218,75 +128,69 @@ export default function DateContainer() {
     };
 
     return (
-        <div style={styles.container}>
-            <div style={styles.gameContainer}>
+        <DebugWrapper title="05. Le Pire Date de Lestideau" nextStep="06_DevinPoids">
+            <div className="flex flex-col items-center w-full max-w-md mx-auto">
                 {/* Écran de démarrage */}
                 {gameState === 'start' && (
-                    <div>
-                        <h1>Prêt pour le Date ?</h1>
-                        <p>Lestidaux t&apos;attend...</p>
-                        <button
-                            style={styles.startButton}
-                            onClick={startGame}
-                        >
+                    <div className="flex flex-col items-center gap-6 text-center">
+                        <div className="text-6xl">🌹</div>
+                        <h2 className="text-xl font-bold">Prêt pour le Date ?</h2>
+                        <p className="text-gray-500">Lestidaux t&apos;attend... Ne le déçois pas.</p>
+                        <Button onClick={startGame}>
                             Commencer le Date
-                        </button>
+                        </Button>
                     </div>
                 )}
 
                 {/* Interface de jeu */}
                 {gameState === 'playing' && (
-                    <div>
-                        <div style={styles.scoreDisplay}>
-                            Score : <span>{score}</span>/100
-                        </div>
-                        <div style={styles.avatarContainer}>{avatar}</div>
-                        {feedback.type && (
-                            <div style={{
-                                ...styles.feedbackBadge,
-                                ...(feedback.type === 'green' ? styles.greenFlag : styles.redFlag)
-                            }}>
-                                {feedback.text}
+                    <div className="w-full flex flex-col gap-4">
+                        {/* Status Bar */}
+                        <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-200">
+                            <div className="flex items-center gap-2">
+                                <span className="text-2xl">{avatar}</span>
+                                <span className={`font-bold ${feedback.type === 'green' ? 'text-green-500' : 'text-red-500'}`}>
+                                    {feedback.text}
+                                </span>
                             </div>
-                        )}
+                            <div className="flex flex-col items-end">
+                                <span className="text-xs text-gray-500">Barre d'amour</span>
+                                <div className="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div
+                                        className={`h-full transition-all duration-300 ${score > 50 ? 'bg-pink-500' : 'bg-red-500'}`}
+                                        style={{ width: `${score}%` }}
+                                    />
+                                </div>
+                            </div>
+                        </div>
 
-                        <div style={styles.questionBox}>
-                            <div style={{ marginBottom: '15px' }}>{questions[currentStep].q}</div>
+                        {/* Question */}
+                        <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm text-center">
+                            <p className="text-lg font-medium mb-4">{questions[currentStep].q}</p>
 
-                            {/* Afficher les images si elles existent */}
+                            {/* Images Grid if any */}
                             {questions[currentStep].images && questions[currentStep].images!.length > 0 && (
-                                <div style={{
-                                    display: 'grid',
-                                    gridTemplateColumns: questions[currentStep].images!.length > 1 ? '1fr 1fr' : '1fr',
-                                    gap: '10px',
-                                    width: '100%',
-                                }}>
+                                <div className={`grid gap-2 mb-4 ${questions[currentStep].images!.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                                     {questions[currentStep].images!.map((imgUrl, idx) => (
-                                        <img
-                                            key={idx}
-                                            src={imgUrl}
-                                            alt={`Option ${idx + 1}`}
-                                            style={styles.qImage}
-                                        />
+                                        <div key={idx} className="aspect-square relative rounded-lg overflow-hidden border border-gray-200">
+                                            <img
+                                                src={imgUrl}
+                                                alt={`Option ${idx + 1}`}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
                                     ))}
                                 </div>
                             )}
                         </div>
 
-                        <div style={{
-                            ...styles.optionsGrid,
-                            pointerEvents: isAnswering ? 'none' : 'auto'
-                        }}>
+                        {/* Options */}
+                        <div className={`grid gap-3 ${isAnswering ? 'opacity-50 pointer-events-none' : ''}`}>
                             {questions[currentStep].options.map((opt, index) => (
                                 <button
                                     key={index}
-                                    style={{
-                                        ...styles.button,
-                                        ...(hoveredButton === index ? styles.buttonHover : {})
-                                    }}
-                                    onMouseEnter={() => setHoveredButton(index)}
-                                    onMouseLeave={() => setHoveredButton(null)}
                                     onClick={() => checkAnswer(index)}
+                                    className="w-full p-4 rounded-xl border-2 border-gray-100 hover:border-pink-300 hover:bg-pink-50 text-left transition-all active:scale-[0.98] text-sm sm:text-base font-medium text-gray-700"
                                 >
                                     {opt}
                                 </button>
@@ -297,19 +201,16 @@ export default function DateContainer() {
 
                 {/* Écran final */}
                 {gameState === 'end' && (
-                    <div>
-                        <h1>Bilan du Date</h1>
-                        <p>{getFinalComment()}</p>
-                        <h2 style={styles.resultScore}>{score}/100</h2>
-                        <button
-                            style={styles.button}
-                            onClick={restartGame}
-                        >
+                    <div className="flex flex-col items-center gap-6 text-center">
+                        <div className="text-6xl">{score > 50 ? '❤️' : '💔'}</div>
+                        <h2 className="text-2xl font-bold">{score}/100</h2>
+                        <p className="text-gray-600 font-medium px-4">{getFinalComment()}</p>
+                        <Button onClick={restartGame} variant="secondary">
                             Recommencer
-                        </button>
+                        </Button>
                     </div>
                 )}
             </div>
-        </div>
+        </DebugWrapper>
     );
 }

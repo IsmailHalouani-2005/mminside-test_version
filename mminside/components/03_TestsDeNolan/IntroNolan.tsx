@@ -7,13 +7,18 @@ export default function IntroNolan() {
     const { goToNextStep } = useGameState();
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-indigo-900 text-white p-4">
-            <h1 className="text-3xl font-bold mb-8">Les Tests de Nolan</h1>
-            <div className="space-y-4">
-                <Button onClick={() => goToNextStep('03_TestsDeNolan_MMIExplorer')} className="w-full">
-                    Commencer MMI Explorer
+        <DebugWrapper title="03. Tests de Nolan" nextStep="03_TestsDeNolan_MMIExplorer">
+            <div className="flex flex-col items-center justify-center gap-6 h-full text-center">
+                <p className="text-gray-600 text-lg">
+                    Vous allez devoir prouver votre valeur à travers une série d'épreuves physiques et mentales.
+                </p>
+                <div className="p-4 bg-orange-100 rounded-full mb-4">
+                    <span className="text-4xl">🏋️</span>
+                </div>
+                <Button onClick={() => goToNextStep('03_TestsDeNolan_MMIExplorer')} className="w-full max-w-xs">
+                    Commencer les épreuves
                 </Button>
             </div>
-        </div>
+        </DebugWrapper>
     );
 }

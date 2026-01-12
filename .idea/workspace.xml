@@ -5,9 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupInfoCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupInfoCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/jeu/etape4/jackoBot/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/jeu/etape4/jackoBot/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/pages/PageOutils/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/pages/PageOutils/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/MissionHistory/ListMissionHistory.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/MissionHistory/ListMissionHistory.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/pages/PageMission/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/pages/PageMission/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/theme/ThemeProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/theme/ThemeProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/01_RebusSecretariat/RebusContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/01_RebusSecretariat/RebusContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/02_Geoguesseur/GeoguesseurContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/02_Geoguesseur/GeoguesseurContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/IntroNolan.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/IntroNolan.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/MMIExplorer/ShakeGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/MMIExplorer/ShakeGame.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/04_Hacking/Absurdia/MazeGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/04_Hacking/Absurdia/MazeGame.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/04_Hacking/JacquotsBots/ShooterGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/04_Hacking/JacquotsBots/ShooterGame.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/05_PireDateLestideau/DateContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/05_PireDateLestideau/DateContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/06_DevinPoids/DevinPoidsContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/06_DevinPoids/DevinPoidsContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/shared/Button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/shared/Button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/shared/DebugWrapper.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/shared/DebugWrapper.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

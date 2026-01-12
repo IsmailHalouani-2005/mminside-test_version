@@ -15,6 +15,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "theme";
 
 function getInitialTheme(): Theme {
+    if (typeof window === "undefined") return "light";
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved === "dark" ? "dark" : "light";
 }
