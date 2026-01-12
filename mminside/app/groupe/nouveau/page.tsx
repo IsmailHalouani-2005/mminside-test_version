@@ -7,7 +7,7 @@ import { createRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
 import { TempsRestant } from "@/app/Components/TempsRestant";
-import {createEquipe, createJoueur, getEquipe} from "@/services/api";
+import {addExistantJoueurEquipe, createEquipe, createJoueur, Equipe, getEquipe, selectEquipe} from "@/services/api";
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
@@ -21,10 +21,26 @@ export default function NouveauGroupePage() {
         try {
             const gamemasterID = await createJoueur(prenom);
             const newEquipeID = await createEquipe(prenom, gamemasterID);
-            const newEquipe = await getEquipe(newEquipeID);
+            await addExistantJoueurEquipe(gamemasterID, newEquipeID)
+            const newEquipe:Equipe = await selectEquipe(newEquipeID);
+            
+            // Handle case where API might return an array
+            let code = "";
+            if (Array.isArray(newEquipe)) {
+                if (newEquipe.length > 0) {
+                    code = newEquipe[0].code;
+                }
+            } else if (newEquipe) {
+                code = newEquipe.code;
+            }
 
-            if ("code" in newEquipe) {
-                router.push(`/groupe/salle-attente?code=${newEquipe.code}&prenom=${encodeURIComponent(prenom)}`);
+            console.log("Code récupéré:", code);
+            
+            if (code) {
+                router.push(`/groupe/salle-attente?code=${encodeURIComponent(code)}&prenom=${encodeURIComponent(prenom)}`);
+            } else {
+                console.error("Impossible de récupérer le code de l'équipe", newEquipe);
+                alert("Erreur: Impossible de récupérer le code de l'équipe.");
             }
         } catch (error) {
             console.error("Erreur création:", error);

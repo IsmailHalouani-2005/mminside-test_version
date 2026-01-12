@@ -30,14 +30,35 @@ class Equipe extends BDHandler {
         $resultat = $this->select($req, []);
         stop(true, $res, $resultat, "Liste des équipes");
     }
+    public function selectOneEquipe($res) {
+        if (isset($_GET['id'])) {
+            $req = "SELECT * FROM Equipe WHERE id = :id";
+            $resultat = $this->select($req, [':id' => $_GET['id']]);
+            stop(true, $res, $resultat, "Les donnés de l'équipe");
+        } else {
+            stop(false, $res, "Erreur", "id de l'équipe manquant");
+        }
+    }
+
+    public function findEquipe($res) {
+        if (isset($_GET['code'])) {
+            $req = "SELECT * FROM Equipe WHERE code = :code";
+            $resultat = $this->select($req, [':code' => $_GET['code']]);
+            stop(true, $res, $resultat, "Les donnés de l'équipe");
+
+        } else {
+            stop(false, $res, "Erreur", "code de l'équipe manquant");
+        }
+    }
 
     // Créer une équipe
     public function insertEquipe($res) {
         if (isset($_POST["nom"]) && isset($_POST["gamemaster"])) {
-            $req = "INSERT INTO Equipe (nom, gamemaster) VALUES (:nom, :gamemaster)";
+            $req = "INSERT INTO Equipe (nom, gamemaster, code) VALUES (:nom, :gamemaster, :code)";
             $params = [
                 ':nom' => $_POST['nom'],
-                ':gamemaster' => $_POST['gamemaster']
+                ':gamemaster' => $_POST['gamemaster'],
+                ':code' => $_POST['code']
             ];
             $resultat = $this->instruct($req, $params);
             stop(true, $res, $resultat, "Équipe créée avec succès");
@@ -48,11 +69,16 @@ class Equipe extends BDHandler {
 
     // Associer un joueur à une équipe (Table EquipeJoueurs)
     public function addJoueurToEquipe($res) {
-        if (isset($_POST["id_e"]) && isset($_POST["id_j"]) && isset($_POST["ordre"])) {
-            $req = "INSERT INTO EquipeJoueurs (id_e, id_j) VALUES (:id_e, :id_j)";
+        if (isset($_POST["id_e"]) && isset($_POST["id_j"])) {
+            $checkReq = "SELECT COUNT(ordre) FROM EquipeJoueurs WHERE id_e = :id_e";
+            $check = $this->select($checkReq, [':id_e' => $_POST['id_e']]);
+            $ordre = $check[0]['COUNT(ordre)'] + 1;
+
+            $req = "INSERT INTO EquipeJoueurs (id_e, id_j, ordre) VALUES (:id_e, :id_j, :ordre)";
             $params = [
                 ':id_e' => $_POST['id_e'],
                 ':id_j' => $_POST['id_j'],
+                ':ordre' => $ordre
             ];
             try {
                 $resultat = $this->instruct($req, $params);
@@ -352,6 +378,12 @@ switch ($resource) {
             case 'list':
                 $equipeObj->selectEquipes($res);
                 break;
+            case 'select':
+                $equipeObj->selectOneEquipe($res);
+                break;
+            case 'find':
+                $equipeObj->findEquipe($res);
+                break;
             case 'add':
                 $equipeObj->insertEquipe($res);
                 break;
@@ -363,6 +395,7 @@ switch ($resource) {
                 break;
             case 'gamemaster':
                 $equipeObj->selectGamemaster($res);
+                break;
             default:
                 stop(false, $res, 'Erreur', "La méthode '{$method}' n'existe pas pour equipe.");
         }

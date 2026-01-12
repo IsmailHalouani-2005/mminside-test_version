@@ -60,13 +60,14 @@ export async function getJeux() {
 }
 
 export async function getEquipe(id?:number) {
-    // On dit à TS que fetchAPI va renvoyer un tableau de Jeu
-    if (typeof id === 'number') {
-        const json = await fetchAPI<Equipe>(`equipe/list?id=${id}`);
-        return json.data;
-    }
+    // On dit à TS que fetchAPI va renvoyer un tableau de Equipe
+
     const json = await fetchAPI<Equipe[]>('equipe/list');
     return json.data;
+}
+export async function selectEquipe(id:number) {
+        const json = await fetchAPI<Equipe>(`equipe/select?id=${id}`);
+        return json.data;
 }
 
 export async function createEquipe(nom: string, gamemaster: number) {
@@ -83,6 +84,11 @@ export async function createEquipe(nom: string, gamemaster: number) {
     });
 
     return json.data;
+}
+
+export async function findEquipeCode(code:string) {
+    const json = await fetchAPI<Equipe>(`equipe/find?code=${code}`);
+    return json.data
 }
 
 export async function getPlayersEquipe(equipe:number) {
