@@ -32,7 +32,7 @@ export const ActionCard = ({ text, iconType, bgColor = "black", fontColor = "whi
 
     return (
         <div
-            className="relative w-full h-full min-h-38 rounded-custom overflow-hidden shadow-[var(--shadow-custom)] flex items-center justify-center transition-all duration-300"
+            className="relative w-full h-full min-h-[25dvh] rounded-custom overflow-hidden shadow-[var(--shadow-custom)] flex items-center justify-center transition-all duration-300"
             style={{ backgroundColor: bgColor }}
         >
             {/* ÉTAT INITIAL */}

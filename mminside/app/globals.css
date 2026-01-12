@@ -90,12 +90,6 @@
     }
 }
 
-/* @media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-} */
 
 ::-webkit-scrollbar {
     width: 2px;
@@ -114,7 +108,6 @@
 body {
     background: var(--color-background);
     color: var(--foreground);
-    /* Utilisation de Geist Sans par défaut pour le corps, ou Arial en fallback */
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 

@@ -1,11 +1,16 @@
 import "./globals.css";
-import { ThemeProvider } from "./theme/ThemeProvider";
+import {ThemeProvider} from "./theme/ThemeProvider";
+import {TransitionProvider} from "@/app/Components/Transition/TransitionProvider";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({children}: { children: React.ReactNode }) {
     return (
         <html lang="fr">
-        <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <body className="h-dvh">
+            <ThemeProvider>
+                <TransitionProvider>
+                    {children}
+                </TransitionProvider>
+            </ThemeProvider>
         </body>
         </html>
     );
