@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="" />
+    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/lib/game.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/lib/game.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/pages/PageOutils/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/pages/PageOutils/page.tsx" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -51,7 +56,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\Moha3\\Desktop\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib",
+    "ts.external.directory.path": "C:\\Users\\maxen\\WebstormProjects\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>

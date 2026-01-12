@@ -52,7 +52,7 @@ export default function SalleAttentePage() {
                 const data = snapshot.val();
 
                 if (data.status === "INGAME" && data.currentStep > 0) {
-                    router.push(`/pages/PageOutils`);
+                    router.push(`/pages/PageOutils?code=${code}`);
                     return;
                 }
 
