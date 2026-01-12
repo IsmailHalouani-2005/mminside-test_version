@@ -93,7 +93,7 @@ export function GroupInfoCard({ code }: { code: string }) {
                     onChange={(e) => setTeamName(e.target.value)}
                     onBlur={handleTeamNameBlur}
                     placeholder="Nom de l'équipe"
-                    className="flex-1 rounded-[15px] bg-input_bg px-4 py-2 text-center text-xs font-bold text-foreground shadow-sm outline-none placeholder:text-placeholder_color disabled:opacity-100"
+                    className="flex-1 rounded-[15px] bg-white px-4 py-2 text-center text-xs font-bold text-foreground shadow-sm outline-none placeholder:text-placeholder_color disabled:opacity-100"
                 />
 
                 <div className="flex w-20 items-center justify-center rounded-[15px] bg-main px-2 py-2 text-[10px] font-bold tracking-wider text-foreground shadow-sm">
@@ -102,11 +102,11 @@ export function GroupInfoCard({ code }: { code: string }) {
             </div>
 
             {/* Liste des Joueurs */}
-            <div className="w-full rounded-[20px] bg-input_bg px-4 py-3 shadow-sm">
+            <div className="w-full rounded-[20px] bg-white px-4 py-3 shadow-sm">
                 <div className="mb-2 flex items-center justify-between">
-                    <p className="text-[10px] font-semibold text-placeholder_color">Équipe</p>
+                    <p className="text-[10px] font-semibold text-black">Équipe</p>
                     <p className="text-[10px] text-placeholder_color">
-                        {playersList.length} membres
+                        {playersList.length} membre(s)
                     </p>
                 </div>
 

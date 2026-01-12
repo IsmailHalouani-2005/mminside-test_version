@@ -49,7 +49,7 @@ export default function PageOutils() {
                     <ActionCard text={"Scanner un code"} iconType={"camera"} bgColor={"white"} fontColor={"black"} />
                 </div>
 
-                <div className="flex-1 min-h-[200px]">
+                <div className="flex-1 min-h-[300px]">
                     <UI_Section>
                         <ListMissionHistory />
                     </UI_Section>
