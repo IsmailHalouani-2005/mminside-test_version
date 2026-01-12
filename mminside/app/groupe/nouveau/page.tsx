@@ -2,10 +2,12 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Navbar from "@/app/Components/Layouts/Navbar";
+import Navbar from "@/app/Components/Layouts/--Navbar";
 import { createRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
+import { TempsRestant } from "@/app/Components/TempsRestant";
+import {createEquipe, createJoueur, getEquipe} from "@/services/api";
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
@@ -17,8 +19,13 @@ export default function NouveauGroupePage() {
         setLoading(true);
 
         try {
-            const { code } = await createRoom(prenom);
-            router.push(`/groupe/salle-attente?code=${code}&prenom=${encodeURIComponent(prenom)}`);
+            const gamemasterID = await createJoueur(prenom);
+            const newEquipeID = await createEquipe(prenom, gamemasterID);
+            const newEquipe = await getEquipe(newEquipeID);
+
+            if ("code" in newEquipe) {
+                router.push(`/groupe/salle-attente?code=${newEquipe.code}&prenom=${encodeURIComponent(prenom)}`);
+            }
         } catch (error) {
             console.error("Erreur création:", error);
             alert("Une erreur est survenue lors de la création du groupe.");
@@ -28,12 +35,16 @@ export default function NouveauGroupePage() {
     };
 
     return (
-        <main className="flex min-h-screen flex-col bg-[#F3F3F3] text-black">
+        <main className="flex min-h-screen flex-col bg-background text-foreground">
             <Navbar showHome={false} showPlay={false} showChat={false} />
+            <TempsRestant show mode="debut" startDate="2026-01-20T13:30:00+01:00" />
 
             <section className="flex flex-1 items-center justify-center px-6">
-                <form onSubmit={handleSubmit} className="mx-auto flex w-full max-w-xs flex-col items-center gap-6">
-                    <h1 className="text-xl font-bold text-center mb-12">
+                <form
+                    onSubmit={handleSubmit}
+                    className="mx-auto flex w-full max-w-xs flex-col items-center gap-6"
+                >
+                    <h1 className="mb-12 text-center text-xl font-bold text-foreground">
                         Création d&apos;un groupe
                     </h1>
 
@@ -44,7 +55,7 @@ export default function NouveauGroupePage() {
                         value={prenom}
                         onChange={(e) => setPrenom(e.target.value)}
                         required
-                        className="w-full rounded-[15px] bg-white px-6 py-4 text-sm shadow-md placeholder-gray-400 focus:outline-none disabled:opacity-50 text-black"
+                        className="w-full rounded-[15px] bg-input_bg px-6 py-4 text-sm text-foreground shadow-md placeholder:text-placeholder_color focus:outline-none disabled:opacity-50"
                     />
 
                     <Button

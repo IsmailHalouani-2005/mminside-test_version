@@ -17,13 +17,22 @@ export interface Equipe {
     id: number;
     nom: string;
     gamemaster: number;
+    code: string;
 }
 
 export interface Joueur {
     id: number;
     nom: string;
 }
-
+/* Fonctions optionnels */
+export function generateGroupCode(length = 4) {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let result = "";
+    for (let i = 0; i < length; i++) {
+        result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return result;
+}
 /**
  * Fonction générique pour appeler l'API
  * endpoint: string -> car c'est une url
@@ -50,9 +59,29 @@ export async function getJeux() {
     return json.data;
 }
 
-export async function getEquipe() {
+export async function getEquipe(id?:number) {
     // On dit à TS que fetchAPI va renvoyer un tableau de Jeu
+    if (typeof id === 'number') {
+        const json = await fetchAPI<Equipe>(`equipe/list?id=${id}`);
+        return json.data;
+    }
     const json = await fetchAPI<Equipe[]>('equipe/list');
+    return json.data;
+}
+
+export async function createEquipe(nom: string, gamemaster: number) {
+    const formData = new FormData();
+    formData.append('nom', nom);
+    formData.append('gamemaster', gamemaster.toString());
+    formData.append('code', generateGroupCode())
+
+
+    // Ici on attend un ID (number) en retour dans data
+    const json = await fetchAPI<number>('equipe/add', {
+        method: 'POST',
+        body: formData,
+    });
+
     return json.data;
 }
 
@@ -84,20 +113,20 @@ export async function createJoueur(nom: string) {
         body: formData,
     });
 
-    return json;
+    return json.data;
 }
 
 export async function addNewJoueurEquipe(nom:string, equipe: number) {
     const formData = new FormData();
     formData.append("id_e", equipe.toString());
     const addedPlayer = await createJoueur(nom)
-    formData.append("id_j", addedPlayer.data.toString())
+    formData.append("id_j", addedPlayer.toString())
     const json = await fetchAPI('equipe/addPlayer', {
         method: 'POST',
         body: formData,
     })
 
-    return json;
+    return json.data;
 }
 
 export async function addExistantJoueurEquipe(joueur:number, equipe: number) {
@@ -109,7 +138,7 @@ export async function addExistantJoueurEquipe(joueur:number, equipe: number) {
         body: formData,
     })
 
-    return json;
+    return json.data;
 }
 
 // POST : Progression
@@ -121,8 +150,10 @@ export async function saveProgression(idE: number, idJ: number, idLvl: number) {
     formData.append('id_j', idJ.toString());
     formData.append('id_lvl', idLvl.toString());
 
-    return await fetchAPI('gameplay/progress', {
+    const json = await fetchAPI('gameplay/progress', {
         method: 'POST',
         body: formData,
     });
+
+    return json.data
 }

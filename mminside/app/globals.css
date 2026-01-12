@@ -1,19 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/geist@1.0.0/dist/fonts/geist-sans/style.css');
+@import url('https://cdn.jsdelivr.net/npm/geist@1.0.0/dist/fonts/geist-mono/style.css');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #353535;
+    --foreground: #171717;
+
+    --font-raleway: 'Raleway', sans-serif;
+    --font-poppins: 'Poppins', sans-serif;
+    --font-geist-sans: 'Geist Sans', sans-serif;
+    --font-geist-mono: 'Geist Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
+:root[data-theme="dark"] {
+    --background: #1d1d1d;
     --foreground: #ededed;
-  }
+
+    --color-input_bg: #14141a;
+    --color-input_bg_2: #2a2a33;
+    --color-placeholder_color: #8a8a96;
+    --color-countdown_color: #ededed;
+
+    --shadow-custom: 0 4px 14px 0 rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+    /*--color-background: var(--background);*/
+    --color-foreground: var(--foreground);
+
+    /* Colors */
+    --color-main: #FFCCCC;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-input_bg: #F5F5F5;
+    --color-input_bg_2: #BEBEBE;
+    --color-newGreen: #6db363;
+    --color-newOrange: #feb35e;
+    --color-newRed: #FE5F5E;
+    --color-placeholder_color: #B4B4B4;
+    --color-countdown_color: #1E1E1E;
+
+    /* Shadows */
+    --shadow-custom: 0 4px 4px 0 rgba(0, 0, 0, 0.1);
+
+    /* Font Sizes */
+    --text-title1: 18px;
+    --text-action: 14px;
+    --text-main: 14px;
+    --text-placeholder: 16px;
+    --text-subtitle: 12px;
+    --text-TitleCountdown: 16px;
+
+    --rounded-custom: 24px;
+}
+
+/* Custom utilities */
+@layer utilities {
+    .text-title1 {
+        font-size: var(--text-title1);
+        font-weight: bold;
+    }
+
+    .text-content-main {
+        font-size: var(--text-main);
+        font-weight: 400;
+    }
+
+    .text-placeholder {
+        font-size: var(--text-placeholder);
+        font-weight: 300;
+        font-style: italic;
+    }
+
+    .text-subtitle {
+        font-size: var(--text-subtitle);
+        font-weight: 300;
+        font-style: italic;
+    }
+
+    .text-TitleCountdown {
+        font-size: var(--text-TitleCountdown);
+        font-weight: 400;
+    }
+
+    .rounded-custom {
+        border-radius: var(--rounded-custom);
+    }
+}
+
+
+::-webkit-scrollbar {
+    width: 2px;
+}
+
+::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-main);
+    border-radius: 10px;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--color-background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes pulse-brace {
+    to {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+}
+
+.animate-pulse-brace-1 {
+    animation: pulse-brace 0.4s alternate infinite ease-in-out;
+}
+
+.animate-pulse-brace-2 {
+    animation: pulse-brace 0.4s alternate infinite ease-in-out;
+    animation-delay: 0.4s;
 }

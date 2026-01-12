@@ -48,7 +48,7 @@ export const cleanInactivePlayers = async (code: string) => {
 
     const players = snapshot.val();
     const now = Date.now();
-    const TIMEOUT = 5 * 60 * 1000; // 5 minutes pour suppression définitive
+    const TIMEOUT = 10 * 1000; // 10 secondes pour suppression définitive
 
     for (const [uid, player] of Object.entries(players) as [string, any][]) {
         if (player.isOnline === false && player.lastSeen) {
