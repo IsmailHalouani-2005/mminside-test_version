@@ -52,7 +52,7 @@ export default function SalleAttentePage() {
                 const data = snapshot.val();
 
                 if (data.status === "INGAME" && data.currentStep > 0) {
-                    router.push(`/game/${code}`);
+                    router.push(`/pages/PageOutils`);
                     return;
                 }
 
@@ -162,15 +162,15 @@ export default function SalleAttentePage() {
                                                     : "bg-input_bg_2 border-input_bg_2 text-placeholder_color",
                                             ].join(" ")}
                                         >
-                      <span className="w-full truncate px-1">
-                        {joueur.pseudo}
-                          {joueur.uid === currentUserUid && " (Moi)"}
-                      </span>
+                                            <span className="w-full truncate px-1">
+                                                {joueur.pseudo}
+                                                {joueur.uid === currentUserUid && " (Moi)"}
+                                            </span>
 
                                             {joueur.uid === hostId && (
                                                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-input_bg bg-yellow-400 text-[8px] shadow-sm">
-                          👑
-                        </span>
+                                                    👑
+                                                </span>
                                             )}
                                         </div>
                                     ))}
