@@ -13,7 +13,10 @@ import IntroNolan from '@/components/03_TestsDeNolan/IntroNolan';
 import ShakeGame from '@/components/03_TestsDeNolan/MMIExplorer/ShakeGame';
 import ImposteurGame from '@/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame';
 import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
+
+// --- CHANGEMENT ICI : On importe le nouveau jeu ---
 import ShooterGame from '@/components/04_Hacking/JacquotsBots/ShooterGame';
+
 import DateContainer from '@/components/05_PireDateLestideau/DateContainer';
 import DevinPoidsContainer from '@/components/06_DevinPoids/DevinPoidsContainer';
 
@@ -40,8 +43,16 @@ function GameContent() {
                 return <ImposteurGame />;
             case '04_Hacking_Absurdia':
                 return <MazeGame />;
+
             case '04_Hacking_JacquotsBots':
-                return <ShooterGame />;
+                return (
+                    // Test : h-[80vh] force une hauteur de 80% de l'écran.
+                    // w-full force la largeur max.
+                    <div className="w-full h-[80vh] relative bg-gray-800 rounded-xl overflow-hidden shadow-2xl border-2 border-white/20">
+                        <ShooterGame />
+                    </div>
+                );
+
             case '05_PireDateLestideau':
                 return <DateContainer />;
             case '06_DevinPoids':
@@ -59,8 +70,11 @@ function GameContent() {
     };
 
     return (
-        <div className="relative min-h-screen pb-24">
-            {renderStep()}
+        <div className="relative min-h-screen pb-24 bg-gray-900">
+            {/* Ajout d'un padding-top ou centrage si nécessaire pour les autres jeux */}
+            <div className="flex flex-col items-center justify-center w-full h-full pt-4 px-2">
+                {renderStep()}
+            </div>
 
             <TeamSyncButton />
 
@@ -77,8 +91,8 @@ function GameContent() {
                             className={`
                                 flex-shrink-0 px-3 py-2 rounded-lg text-xs font-medium transition-all
                                 ${currentStep === step
-                                    ? 'bg-blue-600 text-white shadow-lg scale-105'
-                                    : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'}
+                                ? 'bg-blue-600 text-white shadow-lg scale-105'
+                                : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'}
                             `}
                         >
                             {step.replace('0', '').replace('_', ' ')}
