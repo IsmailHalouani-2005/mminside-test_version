@@ -25,10 +25,10 @@ const POPUP_MSG = [
 ];
 
 const POPUP_BG = [
-    "#6ec1e4",
-    "#e74c3c",
-    "#6ec17e",
-    "#f5f5f5",
+    "var(--color-main)",
+    "var(--color-newRed)",
+    "var(--color-newGreen)",
+    "var(--color-input_bg)",
 ];
 
 function makeCaptcha(seed: number) {
@@ -87,25 +87,25 @@ export default function MazeGame() {
 
     return (
         <DebugWrapper title="04.1 Absurdia Protocol" nextStep="04_Hacking_JacquotsBots">
-            <div className="relative w-full min-h-[600px] overflow-hidden bg-gray-900 text-white rounded-custom">
+            <main className="relative min-h-[500px] overflow-hidden bg-background text-white rounded-custom" style={{ backgroundColor: "var(--background)" }}>
                 {/* Fond simple */}
                 <div className="pointer-events-none absolute inset-0 opacity-25 mix-blend-overlay">
-                    <div className="absolute -top-10 left-6 h-56 w-56 bg-red-500 blur-3xl" />
-                    <div className="absolute bottom-10 left-1/3 h-64 w-64 bg-green-500 blur-3xl" />
+                    <div className="absolute -top-10 left-6 h-56 w-56 bg-newRed blur-3xl" style={{ backgroundColor: "var(--color-newRed)" }} />
+                    <div className="absolute bottom-10 left-1/3 h-64 w-64 bg-newGreen blur-3xl" style={{ backgroundColor: "var(--color-newGreen)" }} />
                 </div>
 
                 <section className="relative mt-3 px-3 pb-24 z-10">
                     {/* Header */}
                     <div className="pt-2 px-4">
                         <div className="flex items-start justify-between gap-2">
-                            <h1 className="text-xl font-bold leading-none text-newGreen">
+                            <h1 className="text-xl font-bold leading-none" style={{ color: "var(--color-main)" }}>
                                 ABSURDIA
                             </h1>
-                            <div className="text-[10px] opacity-70 mt-1 text-newGreen">
+                            <div className="text-[10px] opacity-70 mt-1" style={{ color: "var(--color-newGreen)" }}>
                                 "La pire interface"
                             </div>
                         </div>
-                        <div className="text-[15px] opacity-70 mt-1 text-newRed">
+                        <div className="text-[15px] opacity-70 mt-1" style={{ color: "var(--color-newRed)" }}>
                             Objectif: réussir une action simple : sortir d'ici.
                         </div>
                     </div>
@@ -114,10 +114,10 @@ export default function MazeGame() {
                     <div
                         className="mt-3 border p-3 rounded-custom"
                         style={{
-                            backgroundColor: "#f5f5f5",
-                            color: "#e74c3c",
-                            borderColor: "#6ec1e4",
-                            boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+                            backgroundColor: "var(--color-input_bg)",
+                            color: "var(--color-newRed)",
+                            borderColor: "var(--color-main)",
+                            boxShadow: "var(--shadow-custom)",
                         }}
                     >
                         <div className="grid grid-cols-2 gap-2">
@@ -125,7 +125,8 @@ export default function MazeGame() {
                                 <label className="block text-[11px] opacity-80 mb-1">Mot de passe</label>
                                 <input
                                     placeholder="8+ chars"
-                                    className="w-full rounded-xl px-3 py-2 text-sm outline-none bg-white text-black"
+                                    className="w-full rounded-xl px-3 py-2 text-sm outline-none"
+                                    style={{ backgroundColor: "var(--color-white)", color: "var(--color-black)" }}
                                 />
                             </div>
 
@@ -133,7 +134,8 @@ export default function MazeGame() {
                                 <label className="block text-[11px] opacity-80 mb-1">Email</label>
                                 <input
                                     defaultValue="exemple@exemple.com"
-                                    className="w-full rounded-xl px-3 py-2 text-sm outline-none bg-white text-black"
+                                    className="w-full rounded-xl px-3 py-2 text-sm outline-none"
+                                    style={{ backgroundColor: "var(--color-white)", color: "var(--color-black)" }}
                                 />
                             </div>
                         </div>
@@ -141,8 +143,12 @@ export default function MazeGame() {
                         <div className="mt-2 grid grid-cols-2 gap-2">
                             <button
                                 onClick={() => setCaptchaOpen(true)}
-                                className="rounded-xl px-3 py-2 text-sm border bg-white text-black"
-                                style={{ borderColor: "#6ec1e4" }}
+                                className="rounded-xl px-3 py-2 text-sm border"
+                                style={{
+                                    backgroundColor: "var(--color-white)",
+                                    borderColor: "var(--color-main)",
+                                    color: "var(--color-black)",
+                                }}
                                 title="Recommencer une étape inutile"
                             >
                                 Re-vérifier
@@ -150,10 +156,11 @@ export default function MazeGame() {
 
                             <button
                                 onClick={() => setAgree((v) => !v)}
-                                className="rounded-xl px-3 py-2 text-sm border text-black"
+                                className="rounded-xl px-3 py-2 text-sm border"
                                 style={{
-                                    backgroundColor: agree ? "#e74c3c" : "#6ec17e",
-                                    borderColor: "#6ec1e4",
+                                    backgroundColor: agree ? "var(--color-newRed)" : "var(--color-newGreen)",
+                                    borderColor: "var(--color-main)",
+                                    color: "var(--color-black)",
                                 }}
                             >
                                 {agree ? "J'accepte" : "Je refuse"}
@@ -165,19 +172,19 @@ export default function MazeGame() {
                     <div
                         className="mt-3 rounded-custom border p-3"
                         style={{
-                            backgroundColor: "#e74c3c",
-                            borderColor: "#6ec1e4",
-                            color: "#000",
-                            boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+                            backgroundColor: "var(--color-newRed)",
+                            borderColor: "var(--color-main)",
+                            color: "var(--color-black)",
+                            boxShadow: "var(--shadow-custom)",
                         }}
                     >
                         <div className="text-[11px] opacity-80">Lis le règlement</div>
                         <div
                             className="mt-2 h-28 overflow-y-scroll rounded-xl border p-2 text-[11px] leading-5"
                             style={{
-                                backgroundColor: "#6ec1e4",
-                                borderColor: "#6ec17e",
-                                color: "#000",
+                                backgroundColor: "var(--color-main)",
+                                borderColor: "var(--color-newGreen)",
+                                color: "var(--color-black)",
                             }}
                         >
                             {Array.from({ length: RULE_COUNT }).map((_, i) => (
@@ -199,17 +206,21 @@ export default function MazeGame() {
                                     left: "50%",
                                     width: "min(20rem, calc(100vw - 24px))",
                                     backgroundColor: p.bg,
-                                    borderColor: "#000",
-                                    color: "#000",
-                                    boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+                                    borderColor: "var(--color-black)",
+                                    color: "var(--color-black)",
+                                    boxShadow: "var(--shadow-custom)",
                                     transform: `translateX(-50%) translateX(${p.jitterX}px) rotate(${p.rotate}deg)`,
                                 }}
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <div className="font-semibold">Alerte inutile</div>
                                     <button
-                                        className="h-6 w-6 border text-[10px] bg-white"
-                                        style={{ borderColor: "#000", color: "#000" }}
+                                        className="h-6 w-6 border text-[10px]"
+                                        style={{
+                                            backgroundColor: "var(--color-white)",
+                                            borderColor: "var(--color-black)",
+                                            color: "var(--color-black)",
+                                        }}
                                         onClick={() => setPopups((prev) => prev.filter((x) => x.id !== p.id))}
                                         aria-label="Fermer popup"
                                         title="Fermer"
@@ -223,9 +234,9 @@ export default function MazeGame() {
                                 <button
                                     className="mt-2 rounded-xl border px-3 py-1 text-[11px]"
                                     style={{
-                                        backgroundColor: "#6ec17e",
-                                        borderColor: "#000",
-                                        color: "#000",
+                                        backgroundColor: "var(--color-newGreen)",
+                                        borderColor: "var(--color-black)",
+                                        color: "var(--color-black)",
                                     }}
                                     onClick={() => alert("Action effectuée: rien n'a changé.")}
                                 >
@@ -238,8 +249,12 @@ export default function MazeGame() {
                     {/* Aide */}
                     <button
                         onClick={() => setCookieOpen(true)}
-                        className="absolute top-2 right-3 z-20 border px-3 py-2 text-[11px] bg-white text-black"
-                        style={{ borderColor: "#6ec1e4" }}
+                        className="absolute top-2 right-3 z-20 border px-3 py-2 text-[11px]"
+                        style={{
+                            backgroundColor: "var(--color-white)",
+                            borderColor: "var(--color-main)",
+                            color: "var(--color-black)",
+                        }}
                     >
                         Aide
                     </button>
@@ -251,10 +266,10 @@ export default function MazeGame() {
                         <div
                             className="relative rounded-custom border p-3 backdrop-blur"
                             style={{
-                                backgroundColor: "#fff",
-                                borderColor: "#e74c3c",
-                                color: "#000",
-                                boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+                                backgroundColor: "var(--color-white)",
+                                borderColor: "var(--color-newRed)",
+                                color: "var(--color-black)",
+                                boxShadow: "var(--shadow-custom)",
                             }}
                         >
                             <div className="text-sm font-semibold">Cookies indispensables</div>
@@ -263,7 +278,7 @@ export default function MazeGame() {
                                 Refuser = accepter. Accepter = refuser. Appuyer sur{" "}
                                 <button
                                     onClick={() => goToNextStep('04_Hacking_JacquotsBots')}
-                                    style={{ color: "#000", textDecoration: "underline" }}
+                                    style={{ color: "var(--color-black)", textDecoration: "underline" }}
                                 >
                                     CONTINUER
                                 </button>
@@ -274,9 +289,9 @@ export default function MazeGame() {
                                 onClick={() => setCookieOpen(false)}
                                 className="absolute top-2 right-2 h-6 w-6 border text-[10px]"
                                 style={{
-                                    backgroundColor: "#6ec1e4",
-                                    borderColor: "#000",
-                                    color: "#000",
+                                    backgroundColor: "var(--color-main)",
+                                    borderColor: "var(--color-black)",
+                                    color: "var(--color-black)",
                                 }}
                                 aria-label="Fermer"
                                 title="Fermer"
@@ -290,8 +305,8 @@ export default function MazeGame() {
                                         setCookieOpen(false);
                                         setCaptchaOpen(true);
                                     }}
-                                    className="rounded-xl border px-3 py-2 text-sm bg-white text-black"
-                                    style={{ borderColor: "#000" }}
+                                    className="rounded-xl border px-3 py-2 text-sm"
+                                    style={{ backgroundColor: "var(--color-white)", borderColor: "var(--color-black)", color: "var(--color-black)" }}
                                 >
                                     Refuser
                                 </button>
@@ -300,8 +315,8 @@ export default function MazeGame() {
                                         setCookieOpen(false);
                                         setCaptchaOpen(true);
                                     }}
-                                    className="rounded-xl border px-3 py-2 text-sm text-black"
-                                    style={{ backgroundColor: "#e74c3c", borderColor: "#000" }}
+                                    className="rounded-xl border px-3 py-2 text-sm"
+                                    style={{ backgroundColor: "var(--color-newRed)", borderColor: "var(--color-black)", color: "var(--color-black)" }}
                                 >
                                     Accepter
                                 </button>
@@ -316,13 +331,13 @@ export default function MazeGame() {
                         <div
                             className="relative w-full max-w-sm rounded-custom border p-3 backdrop-blur"
                             style={{
-                                backgroundColor: "#6ec1e4",
-                                borderColor: "#6ec17e",
-                                color: "#000",
-                                boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
+                                backgroundColor: "var(--color-main)",
+                                borderColor: "var(--color-newGreen)",
+                                color: "var(--color-black)",
+                                boxShadow: "var(--shadow-custom)",
                             }}
                         >
-                            <div className="text-sm font-semibold text-red-600">
+                            <div className="text-sm font-semibold" style={{ color: "var(--color-newRed)" }}>
                                 Vérification de sécurité
                             </div>
 
@@ -336,14 +351,18 @@ export default function MazeGame() {
                                     placeholder="Code"
                                     className="flex-1 rounded-xl border px-3 py-2 text-sm outline-none"
                                     style={{
-                                        backgroundColor: "#e74c3c",
-                                        borderColor: "#000",
-                                        color: "#000",
+                                        backgroundColor: "var(--color-newRed)",
+                                        borderColor: "var(--color-black)",
+                                        color: "var(--color-black)",
                                     }}
                                 />
                                 <button
-                                    className="rounded-xl border px-3 py-2 text-sm bg-white text-black"
-                                    style={{ borderColor: "#000" }}
+                                    className="rounded-xl border px-3 py-2 text-sm"
+                                    style={{
+                                        backgroundColor: "var(--color-white)",
+                                        borderColor: "var(--color-black)",
+                                        color: "var(--color-black)",
+                                    }}
                                     onClick={() => setCaptchaSeed((s) => s + 1)}
                                     title="Rafraîchir tout de suite"
                                 >
@@ -352,10 +371,11 @@ export default function MazeGame() {
                             </div>
 
                             <button
-                                className="mt-3 w-full rounded-xl border px-3 py-2 text-sm disabled:opacity-40 text-black"
+                                className="mt-3 w-full rounded-xl border px-3 py-2 text-sm disabled:opacity-40"
                                 style={{
-                                    backgroundColor: agree ? "#e74c3c" : "#6ec17e",
-                                    borderColor: "#000",
+                                    backgroundColor: agree ? "var(--color-newRed)" : "var(--color-newGreen)",
+                                    borderColor: "var(--color-black)",
+                                    color: "var(--color-black)",
                                 }}
                                 disabled={!agree}
                                 onClick={() => setCaptchaOpen(false)}
@@ -369,8 +389,8 @@ export default function MazeGame() {
                                     setCaptchaOpen(false);
                                     setCookieOpen(true);
                                 }}
-                                className="absolute -top-3 -right-2 h-10 w-10 border text-xs bg-white text-black"
-                                style={{ borderColor: "#000" }}
+                                className="absolute -top-3 -right-2 h-10 w-10 border text-xs"
+                                style={{ backgroundColor: "var(--color-white)", borderColor: "var(--color-black)", color: "var(--color-black)" }}
                                 aria-label="Fermer"
                                 title="Fermer"
                             >
@@ -379,7 +399,7 @@ export default function MazeGame() {
                         </div>
                     </div>
                 )}
-            </div>
-        </DebugWrapper >
+            </main>
+        </DebugWrapper>
     );
 }
