@@ -13,8 +13,8 @@ import GeoguesseurContainer from '@/components/02_Geoguesseur/GeoguesseurContain
 import IntroNolan from '@/components/03_TestsDeNolan/IntroNolan';
 import ShakeGame from '@/components/03_TestsDeNolan/MMIExplorer/ShakeGame';
 import ImposteurGame from '@/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame';
-import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
 import ShooterGame from '@/components/04_Hacking/JacquotsBots/ShooterGame';
+import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
 import DateContainer from '@/components/05_PireDateLestideau/DateContainer';
 import DevinPoidsContainer from '@/components/06_DevinPoids/DevinPoidsContainer';
 
