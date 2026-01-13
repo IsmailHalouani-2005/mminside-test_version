@@ -1,4 +1,3 @@
-import './globals.css'
 import Loader from "@/app/Components/Loader";
 import Navbar from "@/app/Components/Layouts/Navbar";
 

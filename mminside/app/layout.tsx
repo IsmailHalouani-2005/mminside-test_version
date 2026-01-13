@@ -1,21 +1,17 @@
-import type { Metadata } from "next";
 import "./globals.css";
+import {ThemeProvider} from "./theme/ThemeProvider";
+import {TransitionProvider} from "@/app/Components/Transition/TransitionProvider";
 
-export const metadata: Metadata = {
-  title: "Escape Game MMI",
-  description: "Experience interactive V1",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="fr">
-      <body className="antialiased bg-black text-white">
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({children}: { children: React.ReactNode }) {
+    return (
+        <html lang="fr">
+        <body className="h-dvh">
+            <ThemeProvider>
+                <TransitionProvider>
+                    {children}
+                </TransitionProvider>
+            </ThemeProvider>
+        </body>
+        </html>
+    );
 }

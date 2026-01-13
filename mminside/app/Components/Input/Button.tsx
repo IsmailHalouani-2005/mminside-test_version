@@ -14,11 +14,12 @@ export function Button({
                            ...props
                        }: Props) {
     const base =
-        "rounded-[15px] px-6 py-4 text-xs font-semibold uppercase shadow-md transition active:scale-95 flex items-center justify-center";
+        "rounded-[15px] px-6 py-4 text-xs font-semibold uppercase shadow-md transition active:scale-95 flex items-center justify-center disabled:opacity-50";
+
     const variants = {
-        primary: "bg-[#FFB8B8] text-black hover:bg-[#ffacac] disabled:opacity-50",
+        primary: "bg-main text-black hover:bg-main/90",
         secondary:
-            "bg-white border-2 border-[#F0F0F0] text-gray-500 hover:bg-gray-50 shadow-sm disabled:opacity-50",
+            "bg-white border-2 border-input_bg_2 text-placeholder_color hover:bg-input_bg shadow-sm",
     };
 
     return (
