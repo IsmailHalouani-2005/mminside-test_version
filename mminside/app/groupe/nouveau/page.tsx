@@ -8,6 +8,7 @@ import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
 import { TempsRestant } from "@/app/Components/TempsRestant";
 import { addExistantJoueurEquipe, createEquipe, createJoueur, Equipe, getEquipe, selectEquipe } from "@/services/api";
+import { saveSession } from "@/lib/session";
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
@@ -37,6 +38,13 @@ export default function NouveauGroupePage() {
             console.log("Code récupéré:", code);
 
             if (code) {
+                // Save session for recovery on refresh
+                saveSession({
+                    groupCode: code,
+                    playerUid: gamemasterID.toString(),
+                    playerName: prenom
+                });
+
                 router.push(`/groupe/salle-attente?code=${encodeURIComponent(code)}&prenom=${encodeURIComponent(prenom)}&uid=${gamemasterID}`);
             } else {
                 console.error("Impossible de récupérer le code de l'équipe", newEquipe);

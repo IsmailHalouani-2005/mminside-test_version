@@ -15,6 +15,7 @@ import {
     saveTeamProgress,
     getGamemaster
 } from "@/services/api";
+import { getSession } from "@/lib/session";
 
 type Player = {
     uid: string; // Use string for consistency, though API returns number ID
@@ -45,6 +46,19 @@ function SalleAttenteContent() {
     const [statusMessage, setStatusMessage] = useState("");
 
     const MAX_PLAYERS = 4;
+
+    // Session Recovery: If URL params are missing, try to restore from localStorage
+    useEffect(() => {
+        const session = getSession();
+
+        // If we have a session but missing URL params, redirect with full params
+        if (session && (!code || !uidParam)) {
+            console.log("[SalleAttente] Recovering session from localStorage");
+            router.replace(
+                `/groupe/salle-attente?code=${session.groupCode}&prenom=${encodeURIComponent(session.playerName)}&uid=${session.playerUid}`
+            );
+        }
+    }, [code, uidParam, router]);
 
     // 1. Initial Load: Get Equipe ID from Code
     useEffect(() => {

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { StepId } from "@/types/game";
+import { getSession } from "@/lib/session";
 
 interface GameContextType {
     currentStep: StepId;
@@ -21,14 +22,14 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
     // Initialisation : Récupérer l'état depuis le serveur
     useEffect(() => {
         const initGame = async () => {
-            // 1. Récupérer le code stocké
-            const code = localStorage.getItem("groupCode");
-            if (!code) return;
+            // 1. Récupérer la session
+            const session = getSession();
+            if (!session?.groupCode) return;
 
             try {
                 // 2. Trouver l'ID équipe
-                const { findEquipeCode, getTeamProgress } = await import("@/services/api"); // Import dynamique pour éviter les cycles si besoin
-                const equipeData = await findEquipeCode(code);
+                const { findEquipeCode, getTeamProgress } = await import("@/services/api");
+                const equipeData = await findEquipeCode(session.groupCode);
 
                 let eqId: number | null = null;
                 if (Array.isArray(equipeData) && equipeData.length > 0) eqId = equipeData[0].id;

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
 import { addNewJoueurEquipe, findEquipeCode } from "@/services/api";
+import { saveSession } from "@/lib/session";
 
 export default function GroupeForm() {
     const router = useRouter();
@@ -32,6 +33,13 @@ export default function GroupeForm() {
             const newJoueur = await addNewJoueurEquipe(prenom, equipeiD)
 
             if (newJoueur) {
+                // Save session for recovery on refresh
+                saveSession({
+                    groupCode: cleanCode,
+                    playerUid: newJoueur.toString(),
+                    playerName: prenom
+                });
+
                 router.push(
                     `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}&uid=${newJoueur}`
                 );

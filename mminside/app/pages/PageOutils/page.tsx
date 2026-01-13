@@ -12,6 +12,7 @@ import { GroupInfoCard } from "@/app/Components/GroupInfoCard";
 
 import { StepId } from "@/types/game";
 import { findEquipeCode, getTeamProgress } from "@/services/api";
+import { getSession } from "@/lib/session";
 
 function PageOutilsContent() {
     const searchParams = useSearchParams();
@@ -20,18 +21,19 @@ function PageOutilsContent() {
 
     // Initialisation Code + Polling
     useEffect(() => {
-        // 1. Get Code
+        // 1. Get Code from URL or session
         const urlCode = searchParams.get("code");
         let effectiveCode = "";
+
         if (urlCode) {
-            setCode(urlCode);
-            localStorage.setItem("groupCode", urlCode);
             effectiveCode = urlCode;
+            setCode(urlCode);
         } else {
-            const storedCode = localStorage.getItem("groupCode");
-            if (storedCode) {
-                setCode(storedCode);
-                effectiveCode = storedCode;
+            // Try to recover from session
+            const session = getSession();
+            if (session?.groupCode) {
+                effectiveCode = session.groupCode;
+                setCode(session.groupCode);
             }
         }
 
