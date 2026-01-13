@@ -244,26 +244,44 @@ class Gameplay extends BDHandler {
 
 
     // Progression d'équipe
+    // Progression d'équipe
     public function saveTeamProgress($res) {
-        // On a besoin de l'ID équipe et l'ID du niveau/étape
-        if (isset($_POST["id_e"]) && isset($_POST["id_lvl"])) {
+        // On a besoin au minimum de l'ID équipe
+        if (isset($_POST["id_e"])) {
+            $id_e = $_POST['id_e'];
+            $id_lvl = $_POST['id_lvl'] ?? null;
+            $current_step = $_POST['current_step'] ?? null;
 
             // 1. Vérifier si l'équipe a déjà une sauvegarde
             $checkReq = "SELECT id FROM TeamProgression WHERE id_e = :id_e";
-            $check = $this->select($checkReq, [':id_e' => $_POST['id_e']]);
+            $check = $this->select($checkReq, [':id_e' => $id_e]);
 
             if (empty($check)) {
                 // Création : L'équipe commence le jeu
-                $req = "INSERT INTO TeamProgression (id_e, id_lvl) VALUES (:id_e, :id_lvl)";
+                $lvl = $id_lvl ?: 1;
+                $step = $current_step ?: '01_RebusSecretariat';
+                $req = "INSERT INTO TeamProgression (id_e, id_lvl, current_step) VALUES (:id_e, :lvl, :step)";
+                $params = [':id_e' => $id_e, ':lvl' => $lvl, ':step' => $step];
             } else {
-                // Mise à jour : L'équipe change de niveau
-                $req = "UPDATE TeamProgression SET id_lvl = :id_lvl WHERE id_e = :id_e";
-            }
+                // Mise à jour partielle
+                $updates = [];
+                $params = [':id_e' => $id_e];
 
-            $params = [
-                ':id_e'   => $_POST['id_e'],
-                ':id_lvl' => $_POST['id_lvl']
-            ];
+                if ($id_lvl !== null) {
+                    $updates[] = "id_lvl = :id_lvl";
+                    $params[':id_lvl'] = $id_lvl;
+                }
+                if ($current_step !== null) {
+                    $updates[] = "current_step = :current_step";
+                    $params[':current_step'] = $current_step;
+                }
+
+                if (empty($updates)) {
+                    stop(true, $res, null, "Aucune modification demandée");
+                }
+
+                $req = "UPDATE TeamProgression SET " . implode(', ', $updates) . " WHERE id_e = :id_e";
+            }
 
             try {
                 $resultat = $this->instruct($req, $params);
@@ -273,7 +291,7 @@ class Gameplay extends BDHandler {
             }
 
         } else {
-            stop(false, $res, "Erreur", "Paramètres manquants (id_e, id_lvl)");
+            stop(false, $res, "Erreur", "Paramètre id_e manquant");
         }
     }
 
@@ -343,9 +361,18 @@ function stop($status, $res, $data, $msg) {
 // Analyse de l'URL
 if (!isset($_SERVER['REQUEST_URI'])) { $_SERVER['REQUEST_URI'] = '/api/'; }
 // Nettoyage de l'URL pour récupérer les segments
-$rest = explode('/', explode('?',$_SERVER['REQUEST_URI'])[0]);
-// la profondeur de ton dossier (ex: localhost/backend/api/ -> 3)
-$rest = array_slice($rest, 3);
+// Nettoyage de l'URL pour récupérer les segments
+$request_uri = explode('?', $_SERVER['REQUEST_URI'], 2)[0];
+$segments = explode('/', trim($request_uri, '/'));
+
+// Recherche de l'index de "api" pour savoir où commence la ressource
+$apiIndex = array_search('api', $segments);
+
+if ($apiIndex !== false && isset($segments[$apiIndex + 1])) {
+    $rest = array_slice($segments, $apiIndex + 1);
+} else {
+    $rest = [];
+}
 
 $resource = $rest[0] ?? null;
 $method = $rest[1] ?? null;

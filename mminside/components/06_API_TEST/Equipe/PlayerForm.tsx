@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import {createJoueur, ApiResponse, addNewJoueurEquipe} from '@/services/api';
+import { createJoueur, ApiResponse, addNewJoueurEquipe } from '@/services/api';
 
 export default function PlayerForm() {
     // On type le state (même si TS le devine souvent tout seul)
@@ -15,17 +15,16 @@ export default function PlayerForm() {
         if (!nom.trim()) return;
 
         try {
-            // On sait que createJoueur renvoie une ApiResponse<number>
-            // const resultat: ApiResponse<number> = await addNewJoueurEquipe(nom, 1);
-            const resultat: ApiResponse<number> = await createJoueur(nom);
+            // createJoueur retourne directement l'ID (number) ou "Erreur" si échec côté logique
+            const idJoueur = await createJoueur(nom);
 
-            if (resultat.status) {
+            if (typeof idJoueur === 'number') {
                 setIsSuccess(true);
-                setMessage(`✅ Joueur créé avec succès ! ID: ${resultat.data}`);
+                setMessage(`✅ Joueur créé avec succès ! ID: ${idJoueur}`);
                 setNom(''); // Reset du champ
             } else {
                 setIsSuccess(false);
-                setMessage(`❌ Erreur API : ${resultat.msg}`);
+                setMessage(`❌ Erreur API : ID non reçu`);
             }
         } catch (error) {
             setIsSuccess(false);

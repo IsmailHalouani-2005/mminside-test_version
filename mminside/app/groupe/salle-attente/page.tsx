@@ -1,116 +1,157 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Navbar from "@/app/Components/Layouts/--Navbar";
-import { rtdb } from "@/app/lib/firebase";
-import { ref, onValue } from "firebase/database";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { cleanInactivePlayers, keepAlive, startGame, updateTeamName } from "@/app/lib/game";
+import GameNavbar from "@/app/Components/Layouts/GameNavbar";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
 import { TempsRestant } from "@/app/Components/TempsRestant";
+import {
+    Equipe,
+    Joueur,
+    findEquipeCode,
+    getPlayersEquipe,
+    getTeamProgress,
+    saveTeamProgress,
+    getGamemaster
+} from "@/services/api";
 
 type Player = {
-    uid: string;
+    uid: string; // Use string for consistency, though API returns number ID
     pseudo: string;
     isReady: boolean;
     isOnline: boolean;
 };
 
-export default function SalleAttentePage() {
+// Polling interval in milliseconds
+const POLLING_INTERVAL = 3000;
+
+function SalleAttenteContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
 
     const code = searchParams.get("code") ?? "";
     const prenomUrl = searchParams.get("prenom") ?? "";
+    // We expect 'uid' to be passed in the URL, which is the player ID
+    const uidParam = searchParams.get("uid");
 
-    const auth = getAuth();
-
+    // State
     const [playersList, setPlayersList] = useState<Player[]>([]);
     const [hostId, setHostId] = useState<string | null>(null);
     const [teamName, setTeamName] = useState("");
     const [loading, setLoading] = useState(true);
-    const [currentUserUid, setCurrentUserUid] = useState<string | null>(null);
+    const [currentUserId, setCurrentUserId] = useState<string | null>(uidParam);
+    const [equipeId, setEquipeId] = useState<number | null>(null);
+    const [statusMessage, setStatusMessage] = useState("");
 
     const MAX_PLAYERS = 4;
 
-    useEffect(() => {
-        const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
-            if (user) setCurrentUserUid(user.uid);
-        });
-        return () => unsubscribeAuth();
-    }, [auth]);
-
+    // 1. Initial Load: Get Equipe ID from Code
     useEffect(() => {
         if (!code) return;
 
-        const roomRef = ref(rtdb, `rooms/${code}`);
+        const initLobby = async () => {
+            try {
+                const equipeData = await findEquipeCode(code);
 
-        const unsubscribeRoom = onValue(roomRef, (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.val();
-
-                if (data.status === "INGAME" && data.currentStep > 0) {
-                    router.push(`/pages/PageOutils?code=${code}`);
-                    return;
+                let eq: Equipe | null = null;
+                if (Array.isArray(equipeData)) {
+                    if (equipeData.length > 0) eq = equipeData[0];
+                } else if (equipeData) {
+                    eq = equipeData as Equipe;
                 }
 
-                setHostId(data.hostId);
-                if (data.teamName && data.teamName !== teamName) {
-                    setTeamName(data.teamName);
+                if (eq) {
+                    setEquipeId(eq.id);
+                    setTeamName(eq.nom);
+                    setHostId(eq.gamemaster.toString());
+                } else {
+                    setStatusMessage("Équipe introuvable.");
                 }
-
-                const playersData = data.players || {};
-                const playersArray: Player[] = Object.entries(playersData).map(
-                    ([key, value]: [string, any]) => ({
-                        uid: key,
-                        pseudo: value.pseudo,
-                        isReady: true,
-                        isOnline: value.isOnline,
-                    })
-                );
-
-                setPlayersList(playersArray);
-            } else {
-                setPlayersList([]);
+            } catch (e) {
+                console.error("Erreur initLobby", e);
+                setStatusMessage("Erreur lors du chargement du lobby.");
             }
-            setLoading(false);
-        });
+        };
 
-        return () => unsubscribeRoom();
-    }, [code, router]);
+        initLobby();
+    }, [code]);
 
+    // 2. Polling Loop
     useEffect(() => {
-        if (code && currentUserUid) keepAlive(code);
-    }, [code, currentUserUid]);
+        if (!equipeId) return;
 
-    useEffect(() => {
-        if (!code || !hostId || currentUserUid !== hostId) return;
-        const interval = setInterval(() => cleanInactivePlayers(code), 60 * 1000);
+        const pollData = async () => {
+            try {
+                // A. Get Players
+                const players = await getPlayersEquipe(equipeId);
+                const mappedPlayers: Player[] = players.map((p: any) => ({
+                    uid: p.id.toString(),
+                    pseudo: p.nom,
+                    isReady: true, // Assuming everyone joined is "ready" for MVP
+                    isOnline: true // Assuming if they are in DB they are "online"
+                }));
+                setPlayersList(mappedPlayers);
+                setLoading(false);
+
+                // B. Check Game Status (Level)
+                try {
+                    const progress = await getTeamProgress(equipeId);
+                    if (progress && progress.id_lvl >= 1) {
+                        // Game started!
+                        router.push(`/pages/PageOutils?code=${code}`);
+                        return; // Stop polling
+                    }
+                } catch (e) {
+                    // Ignore error if progress not found (game not started)
+                }
+
+                // C. Check Host (in case checks failed initially)
+                // C. Check Host (in case checks failed initially)
+                const hostData = await getGamemaster(equipeId);
+                let hostPoints: any = hostData;
+                if (Array.isArray(hostData)) {
+                    if (hostData.length > 0) hostPoints = hostData[0];
+                    else hostPoints = null;
+                }
+
+                if (hostPoints && hostPoints.id) {
+                    setHostId(hostPoints.id.toString());
+                }
+
+            } catch (e) {
+                console.error("Polling error", e);
+            }
+        };
+
+        // Poll immediately
+        pollData();
+
+        const interval = setInterval(pollData, POLLING_INTERVAL);
         return () => clearInterval(interval);
-    }, [code, hostId, currentUserUid]);
+    }, [equipeId, code, router]);
+
 
     const handleStartGame = async () => {
-        if (currentUserUid !== hostId) return;
+        if (!equipeId) return;
         try {
-            await startGame(code);
+            // Set level to 1 to signal game start
+            // Note: backend expects id_e and id_lvl
+            await saveTeamProgress(equipeId, 1);
+            router.push(`/pages/PageOutils?code=${code}`);
         } catch (e) {
             console.error("Erreur start game", e);
+            alert("Erreur lors du lancement de la partie.");
         }
-    };
-
-    const handleTeamNameBlur = () => {
-        if (code) updateTeamName(code, teamName);
     };
 
     const playersCount = playersList.length;
     const placesRestantes = Math.max(0, MAX_PLAYERS - playersCount);
-    const isHost = currentUserUid === hostId;
+    const isHost = currentUserId && hostId && currentUserId === hostId;
 
     return (
         <main className="flex min-h-screen flex-col bg-background text-foreground">
-            <Navbar prenom={prenomUrl} showHome={false} showPlay={true} showChat={false} />
+            <GameNavbar prenom={prenomUrl} showHome={false} showPlay={true} showChat={false} />
             <TempsRestant show mode="debut" startDate="2026-01-20T13:30:00+01:00" />
 
             <section className="flex flex-1 items-center justify-center px-6">
@@ -118,11 +159,10 @@ export default function SalleAttentePage() {
                     {/* Nom d'équipe + Code */}
                     <div className="flex w-full items-stretch gap-3">
                         <InputText
-                            disabled={!isHost}
+                            disabled={true} // Team name fixed for now as backend update requires new endpoint
                             type="text"
                             value={teamName}
-                            onChange={(e) => setTeamName(e.target.value)}
-                            onBlur={handleTeamNameBlur}
+                            readOnly
                             placeholder="Nom de l'équipe"
                             className="flex-1 rounded-[25px] bg-input_bg px-6 py-4 text-center text-sm text-foreground shadow-md outline-none placeholder:text-placeholder_color"
                         />
@@ -131,6 +171,10 @@ export default function SalleAttentePage() {
                             {code || "..."}
                         </div>
                     </div>
+
+                    {statusMessage && (
+                        <div className="text-red-500 text-sm font-bold">{statusMessage}</div>
+                    )}
 
                     {/* Liste des Joueurs */}
                     <div className="w-full rounded-[25px] bg-input_bg px-5 py-4 shadow-md">
@@ -148,7 +192,7 @@ export default function SalleAttentePage() {
                                 </div>
                             ) : playersList.length === 0 ? (
                                 <div className="col-span-2 py-8 text-center text-xs italic text-placeholder_color">
-                                    La room semble vide...
+                                    En attente de joueurs...
                                 </div>
                             ) : (
                                 <>
@@ -164,7 +208,7 @@ export default function SalleAttentePage() {
                                         >
                                             <span className="w-full truncate px-1">
                                                 {joueur.pseudo}
-                                                {joueur.uid === currentUserUid && " (Moi)"}
+                                                {joueur.uid === currentUserId && " (Moi)"}
                                             </span>
 
                                             {joueur.uid === hostId && (
@@ -206,5 +250,13 @@ export default function SalleAttentePage() {
                 </div>
             </section>
         </main>
+    );
+}
+
+export default function SalleAttentePage() {
+    return (
+        <Suspense fallback={<div>Chargement de la salle...</div>}>
+            <SalleAttenteContent />
+        </Suspense>
     );
 }

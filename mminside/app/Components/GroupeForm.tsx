@@ -2,10 +2,9 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { joinRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
-import {addNewJoueurEquipe, findEquipeCode} from "@/services/api";
+import { addNewJoueurEquipe, findEquipeCode } from "@/services/api";
 
 export default function GroupeForm() {
     const router = useRouter();
@@ -21,7 +20,7 @@ export default function GroupeForm() {
 
         try {
             const theEquipe = await findEquipeCode(cleanCode)
-            let equipeiD ;
+            let equipeiD;
             if (Array.isArray(theEquipe)) {
                 if (theEquipe.length > 0) {
                     equipeiD = theEquipe[0].id;
@@ -30,11 +29,11 @@ export default function GroupeForm() {
                 equipeiD = theEquipe.id;
             }
             console.log(equipeiD)
-            const newJoueur = await addNewJoueurEquipe("prenom", equipeiD)
+            const newJoueur = await addNewJoueurEquipe(prenom, equipeiD)
 
             if (newJoueur) {
                 router.push(
-                    `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}`
+                    `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}&uid=${newJoueur}`
                 );
             }
         } catch (error) {

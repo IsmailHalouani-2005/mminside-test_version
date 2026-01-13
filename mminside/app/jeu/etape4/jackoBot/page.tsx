@@ -1,5 +1,5 @@
 import Loader from "@/app/Components/Loader";
-import Navbar from "@/app/Components/Layouts/Navbar";
+import GameNavbar from "@/app/Components/Layouts/GameNavbar";
 
 
 export default function JackoBot() {
@@ -7,7 +7,7 @@ export default function JackoBot() {
         <>
             <Loader />
             <main className="w-screen h-screen max-w-[480px] mx-auto flex flex-col">
-                <Navbar showHome={false} showPlay={false} />
+                <GameNavbar showHome={false} showPlay={false} />
                 <section className="flex-1 flex items-center justify-center">
 
                 </section>

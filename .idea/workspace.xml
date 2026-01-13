@@ -6,21 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/MissionHistory/ListMissionHistory.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/MissionHistory/ListMissionHistory.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/api/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/api/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/config/connect.php" beforeDir="false" afterPath="$PROJECT_DIR$/backend/config/connect.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupInfoCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupInfoCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/GroupeForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/Components/Layouts/--Navbar.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/dashboard/[uid]/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/nouveau/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/groupe/salle-attente/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/jeu/etape4/jackoBot/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/jeu/etape4/jackoBot/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/pages/PageMission/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/pages/PageMission/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/theme/ThemeProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/theme/ThemeProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/01_RebusSecretariat/RebusContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/01_RebusSecretariat/RebusContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/02_Geoguesseur/GeoguesseurContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/02_Geoguesseur/GeoguesseurContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/IntroNolan.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/IntroNolan.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/MMIExplorer/ShakeGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/MMIExplorer/ShakeGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/04_Hacking/Absurdia/MazeGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/04_Hacking/Absurdia/MazeGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/04_Hacking/JacquotsBots/ShooterGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/04_Hacking/JacquotsBots/ShooterGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/05_PireDateLestideau/DateContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/05_PireDateLestideau/DateContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/06_DevinPoids/DevinPoidsContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/06_DevinPoids/DevinPoidsContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/shared/Button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/shared/Button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/shared/DebugWrapper.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/shared/DebugWrapper.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/pages/PageOutils/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/pages/PageOutils/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/components/06_API_TEST/Equipe/PlayerForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/06_API_TEST/Equipe/PlayerForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/services/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/services/api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/bs5d.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql/bs5d.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,24 +53,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "max",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/Users/Moha3/Desktop/sae501-groupe2",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\maxen\\WebstormProjects\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;max&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Moha3/Desktop/sae501-groupe2&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\maxen\\WebstormProjects\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Moha3\Desktop\sae501-groupe2\mminside\public" />

@@ -1,7 +1,7 @@
 "use client";
 
 import '@/app/globals.css'
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { ActionCard } from "@/app/Components/Section_Actions";
 import ListMissionHistory from "@/app/Components/MissionHistory/ListMissionHistory";
@@ -10,21 +10,57 @@ import { UI_Section } from "@/app/Components/UI_Section";
 import { SimpleNav } from "@/app/Components/Layouts/Navbar";
 import { GroupInfoCard } from "@/app/Components/GroupInfoCard";
 
-export default function PageOutils() {
+import { StepId } from "@/types/game";
+import { findEquipeCode, getTeamProgress } from "@/services/api";
+
+function PageOutilsContent() {
     const searchParams = useSearchParams();
     const [code, setCode] = useState("");
+    const [currentStep, setCurrentStep] = useState<StepId>('01_RebusSecretariat');
 
+    // Initialisation Code + Polling
     useEffect(() => {
+        // 1. Get Code
         const urlCode = searchParams.get("code");
+        let effectiveCode = "";
         if (urlCode) {
             setCode(urlCode);
             localStorage.setItem("groupCode", urlCode);
+            effectiveCode = urlCode;
         } else {
             const storedCode = localStorage.getItem("groupCode");
             if (storedCode) {
                 setCode(storedCode);
+                effectiveCode = storedCode;
             }
         }
+
+        if (!effectiveCode) return;
+
+        // 2. Poll Step logic
+        const fetchStep = async () => {
+            try {
+                // Resolve ID
+                const equipeData = await findEquipeCode(effectiveCode);
+                let eqId: number | null = null;
+                if (Array.isArray(equipeData) && equipeData.length > 0) eqId = equipeData[0].id; // Safe cast check
+                else if (equipeData && 'id' in equipeData) eqId = (equipeData as any).id;
+
+                if (eqId) {
+                    const progress = await getTeamProgress(eqId);
+                    if (progress && progress.current_step) {
+                        setCurrentStep(progress.current_step as StepId);
+                    }
+                }
+            } catch (e) {
+                console.error("Polling PageOutils step error", e);
+            }
+        };
+
+        fetchStep(); // Immediate
+        const interval = setInterval(fetchStep, 3000); // Poll every 3s
+        return () => clearInterval(interval);
+
     }, [searchParams]);
 
     return (
@@ -51,7 +87,7 @@ export default function PageOutils() {
 
                 <div className="flex-1 min-h-[300px]">
                     <UI_Section>
-                        <ListMissionHistory />
+                        <ListMissionHistory currentStep={currentStep} />
                     </UI_Section>
                 </div>
             </div>
@@ -61,4 +97,12 @@ export default function PageOutils() {
             </div>
         </div>
     )
+}
+
+export default function PageOutils() {
+    return (
+        <Suspense fallback={<div>Chargement...</div>}>
+            <PageOutilsContent />
+        </Suspense>
+    );
 }

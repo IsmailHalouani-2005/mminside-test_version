@@ -2,12 +2,12 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Navbar from "@/app/Components/Layouts/--Navbar";
+import GameNavbar from "@/app/Components/Layouts/GameNavbar";
 import { createRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
 import { TempsRestant } from "@/app/Components/TempsRestant";
-import {addExistantJoueurEquipe, createEquipe, createJoueur, Equipe, getEquipe, selectEquipe} from "@/services/api";
+import { addExistantJoueurEquipe, createEquipe, createJoueur, Equipe, getEquipe, selectEquipe } from "@/services/api";
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
@@ -22,8 +22,8 @@ export default function NouveauGroupePage() {
             const gamemasterID = await createJoueur(prenom);
             const newEquipeID = await createEquipe(prenom, gamemasterID);
             await addExistantJoueurEquipe(gamemasterID, newEquipeID)
-            const newEquipe:Equipe = await selectEquipe(newEquipeID);
-            
+            const newEquipe: Equipe = await selectEquipe(newEquipeID);
+
             // Handle case where API might return an array
             let code = "";
             if (Array.isArray(newEquipe)) {
@@ -35,9 +35,9 @@ export default function NouveauGroupePage() {
             }
 
             console.log("Code récupéré:", code);
-            
+
             if (code) {
-                router.push(`/groupe/salle-attente?code=${encodeURIComponent(code)}&prenom=${encodeURIComponent(prenom)}`);
+                router.push(`/groupe/salle-attente?code=${encodeURIComponent(code)}&prenom=${encodeURIComponent(prenom)}&uid=${gamemasterID}`);
             } else {
                 console.error("Impossible de récupérer le code de l'équipe", newEquipe);
                 alert("Erreur: Impossible de récupérer le code de l'équipe.");
@@ -52,7 +52,7 @@ export default function NouveauGroupePage() {
 
     return (
         <main className="flex min-h-screen flex-col bg-background text-foreground">
-            <Navbar showHome={false} showPlay={false} showChat={false} />
+            <GameNavbar showHome={false} showPlay={false} showChat={false} />
             <TempsRestant show mode="debut" startDate="2026-01-20T13:30:00+01:00" />
 
             <section className="flex flex-1 items-center justify-center px-6">
