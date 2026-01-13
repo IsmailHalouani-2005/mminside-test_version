@@ -3,10 +3,11 @@ class BDHandler
 {
 
     // Par défaut, on met les infos LOCALE (XAMPP/WAMP)
-    public $DB_HOST = '23.gremmi.fr';
+    // Par défaut, on met les infos LOCALE (XAMPP/WAMP)
+    public $DB_HOST = 'localhost';
     public $DB_NAME = 'bs5d';
-    public $DB_USER = 'bs5d';
-    public $DB_PASS = 'eeL4Eithohningoo3eez';
+    public $DB_USER = 'root';
+    public $DB_PASS = '';
 
     public $conn;
 
