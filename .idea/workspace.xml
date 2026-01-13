@@ -4,23 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="">
+    <list default="true" id="150a318c-7bc3-460c-a354-713853667196" name="Changes" comment="ajout de texte dans la barre de temps restant">
+      <change afterPath="$PROJECT_DIR$/mminside/app/jeu/etape4/absurdia/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/Components/MissionHistory/ListMissionHistory.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/Components/MissionHistory/ListMissionHistory.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/pages/PageMission/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/pages/PageMission/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/app/theme/ThemeProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/theme/ThemeProvider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/01_RebusSecretariat/RebusContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/01_RebusSecretariat/RebusContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/02_Geoguesseur/GeoguesseurContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/02_Geoguesseur/GeoguesseurContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/IntroNolan.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/IntroNolan.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/MMIExplorer/ShakeGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/MMIExplorer/ShakeGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/04_Hacking/Absurdia/MazeGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/04_Hacking/Absurdia/MazeGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/04_Hacking/JacquotsBots/ShooterGame.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/04_Hacking/JacquotsBots/ShooterGame.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/05_PireDateLestideau/DateContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/05_PireDateLestideau/DateContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/06_DevinPoids/DevinPoidsContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/06_DevinPoids/DevinPoidsContainer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/shared/Button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/shared/Button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mminside/components/shared/DebugWrapper.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/components/shared/DebugWrapper.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mminside/app/jeu/etape4/jackoBot/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/mminside/app/jeu/etape4/jackoBot/page.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,6 +36,9 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitLabDefaultAccount">
+    <option name="defaultAccountId" value="0a51f0fc-b7e8-4f24-9ad7-e8e960495d31" />
+  </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -54,24 +48,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "max",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/Users/Moha3/Desktop/sae501-groupe2",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\maxen\\WebstormProjects\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;architec&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Moha3/Desktop/sae501-groupe2&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Moha3\\Desktop\\sae501-groupe2\\mminside\\node_modules\\typescript\\lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Moha3\Desktop\sae501-groupe2\mminside\public" />
@@ -99,7 +93,17 @@
       <workItem from="1765187461092" duration="595000" />
       <workItem from="1765309922242" duration="41000" />
       <workItem from="1767619522937" duration="7261000" />
+      <workItem from="1768233863836" duration="7348000" />
     </task>
+    <task id="LOCAL-00001" summary="ajout de texte dans la barre de temps restant">
+      <option name="closed" value="true" />
+      <created>1768234452133</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1768234452133</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -115,5 +119,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="ajout de texte dans la barre de temps restant" />
+    <option name="LAST_COMMIT_MESSAGE" value="ajout de texte dans la barre de temps restant" />
   </component>
 </project>
