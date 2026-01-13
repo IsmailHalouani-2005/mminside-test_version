@@ -138,7 +138,7 @@ export default function DevinPoidsContainer() {
     };
 
     return (
-        <DebugWrapper title="06. Le Juste Poids" nextStep="FIN">
+        <DebugWrapper title="03.3 Le Juste Poids" nextStep="04_Hacking_Absurdia">
             <div className="flex flex-col items-center w-full max-w-sm h-full gap-4 relative">
 
                 {gameState === 'playing' && (
