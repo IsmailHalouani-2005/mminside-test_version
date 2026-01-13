@@ -158,7 +158,18 @@ export default function DateContainer() {
     const [currentQuestion, setCurrentQuestion] = useState('Q1');
     const [message, setMessage] = useState('"Entrez. Ne restez pas sur le pas de la porte."');
     const [avatar, setAvatar] = useState('👨‍🏫');
+    const [flagAnimation, setFlagAnimation] = useState<'green' | 'red' | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const greenFlagSoundRef = useRef<HTMLAudioElement | null>(null);
+    const redFlagSoundRef = useRef<HTMLAudioElement | null>(null);
+
+    // Initialiser les sons au montage
+    useEffect(() => {
+        greenFlagSoundRef.current = new Audio('/sounds/greenflag.mp3');
+        greenFlagSoundRef.current.volume = 0.6;
+        redFlagSoundRef.current = new Audio('/sounds/redflag.mp3');
+        redFlagSoundRef.current.volume = 0.6;
+    }, []);
 
     // Jouer la musique quand on arrive à Q8
     useEffect(() => {
@@ -198,6 +209,26 @@ export default function DateContainer() {
         setAvatar('👨‍🏫');
     };
 
+    // Obtenir l'emoji en fonction du score
+    const getAvatarByScore = (currentScore: number) => {
+        const percentage = Math.min(currentScore, 100);
+        if (percentage >= 80) return '😍'; // Amoureux
+        if (percentage >= 60) return '😊'; // Content
+        if (percentage >= 40) return '😐'; // Neutre
+        if (percentage >= 20) return '😟'; // Inquiet
+        return '💔'; // Coeur brisé
+    };
+
+    // Obtenir la couleur de la barre selon le score
+    const getProgressColor = (currentScore: number) => {
+        const percentage = Math.min(currentScore, 100);
+        if (percentage >= 80) return 'bg-green-500';
+        if (percentage >= 60) return 'bg-lime-500';
+        if (percentage >= 40) return 'bg-yellow-500';
+        if (percentage >= 20) return 'bg-orange-500';
+        return 'bg-red-500';
+    };
+
     // Gérer le choix d'une réponse
     const handleChoice = (option: Option) => {
         const newScore = score + option.pts;
@@ -205,12 +236,19 @@ export default function DateContainer() {
         setMessage(`"${option.msg}"`);
 
         // Mettre à jour l'avatar selon le score
-        if (newScore > 80) {
-            setAvatar('😏');
-        } else if (newScore > 50) {
-            setAvatar('🙂');
-        } else {
-            setAvatar('😐');
+        setAvatar(getAvatarByScore(newScore));
+
+        // Déclencher l'animation de flag selon les points de la réponse
+        if (option.pts >= 12) {
+            // Green Flag pour les bonnes réponses (12+ points)
+            setFlagAnimation('green');
+            greenFlagSoundRef.current?.play().catch(err => console.log('Son bloqué:', err));
+            setTimeout(() => setFlagAnimation(null), 800);
+        } else if (option.pts <= 5) {
+            // Red Flag pour les mauvaises réponses (5 points ou moins)
+            setFlagAnimation('red');
+            redFlagSoundRef.current?.play().catch(err => console.log('Son bloqué:', err));
+            setTimeout(() => setFlagAnimation(null), 800);
         }
 
         if (option.next === 'END') {
@@ -266,12 +304,42 @@ export default function DateContainer() {
                 {/* Interface de jeu */}
                 {gameState === 'playing' && currentQ && (
                     <>
-                        {/* Header avec avatar et score */}
-                        <div className="w-full flex justify-between items-center border-b pb-3 border-gray-300">
-                            <div className="text-5xl">{avatar}</div>
-                            <div className="text-right">
-                                <span className="text-gray-500 text-sm">Score</span>
-                                <div className="text-2xl font-bold text-blue-600">{Math.min(score, 100)}/100</div>
+                        {/* Animation Green/Red Flag */}
+                        {flagAnimation && (
+                            <div className="absolute top-2 left-1/2 -translate-x-1/2 z-50 pointer-events-none animate-pulse">
+                                <div className={`
+                                    px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg
+                                    ${flagAnimation === 'green'
+                                        ? 'bg-green-500 text-white'
+                                        : 'bg-red-500 text-white'}
+                                `}>
+                                    {flagAnimation === 'green' ? '✅ Green Flag' : '� Red Flag'}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Header avec avatar et barre de progression */}
+                        <div className="w-full flex flex-col gap-3 border-b pb-4 border-gray-300">
+                            {/* Avatar et indicateur */}
+                            <div className="flex justify-between items-center">
+                                <div className="text-5xl transition-all duration-300">{avatar}</div>
+                                <div className="text-right">
+                                    <span className="text-gray-500 text-sm">Affinité</span>
+                                    <div className="text-lg font-bold text-gray-700">
+                                        {Math.min(score, 100) >= 80 ? '🔥 Parfait !' :
+                                            Math.min(score, 100) >= 60 ? '✨ Bien !' :
+                                                Math.min(score, 100) >= 40 ? '👍 Correct' :
+                                                    Math.min(score, 100) >= 20 ? '😬 Moyen...' : '💨 Critique'}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Barre de progression */}
+                            <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden shadow-inner">
+                                <div
+                                    className={`h-full rounded-full transition-all duration-500 ease-out ${getProgressColor(score)}`}
+                                    style={{ width: `${Math.min(score, 100)}%` }}
+                                />
                             </div>
                         </div>
 
