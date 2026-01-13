@@ -138,15 +138,23 @@ export default function DevinPoidsContainer() {
     };
 
     return (
-        <DebugWrapper title="06. Le Juste Poids" nextStep="FIN">
+        <DebugWrapper title="03.3 Le Juste Poids" nextStep="04_Hacking_Absurdia">
             <div className="flex flex-col items-center w-full max-w-sm h-full gap-4 relative">
 
                 {gameState === 'playing' && (
                     <>
                         {/* Header Stats */}
-                        <div className="w-full flex justify-between items-end border-b pb-2 border-gray-700">
+                        <div className="w-full flex justify-between items-end border-b pb-2 border-gray-700 mb-4">
                             <span className="text-3xl font-bold text-red-500 dropping-shadow">{formatTime(tempsRestant)}</span>
                             <span className="text-orange-400 font-bold">Image {imageActuelle} / 3</span>
+                        </div>
+
+                        {/* Nolan's Intro */}
+                        <div className="bg-white/10 p-4 rounded-xl border border-white/20 mb-4 w-full">
+                            <p className="text-sm text-gray-300 italic">
+                                <span className="font-bold text-newGreen not-italic block mb-1">Nolan :</span>
+                                "Un bon MMI doit savoir optimiser ses assets. Voyons si vous avez le compas dans l'œil... Devinez le poids de ces fichiers pour tester votre intuition."
+                            </p>
                         </div>
 
                         {/* Image Container */}
