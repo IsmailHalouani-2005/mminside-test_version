@@ -10,6 +10,7 @@ export const ALL_STEPS = [
     '04_Hacking_Absurdia',         // 4.1
     '04_Hacking_JacquotsBots',     // 4.2
     '05_PireDateLestideau',
+    '06_DevinPoids',
     'FIN'
 ] as const; // "as const" verrouille le tableau en lecture seule pour TypeScript
 
