@@ -16,8 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
     exit();
 }
 
-// Inclusion de ta connexion DB (Puisque tu as dit que BDHandler est bon)
-require_once $_SERVER['DOCUMENT_ROOT'] . '/backend/config/connect.php';
+// Inclusion de ta connexion DB
+require_once __DIR__ . '/../config/connect.php';
 
 // ----------------------------------------------------------------
 // 1. CLASSE EQUIPE (Gère tables: Equipe, EquipeJoueurs)
@@ -319,10 +319,10 @@ class Gameplay extends BDHandler {
     // Valider une étape (Score) - Table 'validate'
     public function validateStep($res) {
         if (isset($_POST["id_j"]) && isset($_POST["id_lvl"]) && isset($_POST["score"]) && isset($_POST["step"])) {
-            $req = "INSERT INTO validate (id_j, id_etape, step, score) VALUES (:id_j, :id_etape,:step, :score)";
+            $req = "INSERT INTO validate (id_j, id_lvl, step, score) VALUES (:id_j, :id_lvl, :step, :score)";
             $params = [
-                ':id_j' => $_POST['id_j'],         // id du joueur
-                ':id_lvl' => $_POST['id_lvl'],// id de level
+                ':id_j' => $_POST['id_j'],
+                ':id_lvl' => $_POST['id_lvl'],
                 ':step' => $_POST['step'],
                 ':score' => $_POST['score']
             ];
@@ -339,7 +339,7 @@ class Gameplay extends BDHandler {
         $req = "SELECT v.*, j.nom as nom_joueur, e.nom as nom_etape 
                  FROM validate v 
                  JOIN Joueur j ON v.id_j = j.id 
-                 JOIN EtapeLvl e ON v.id_etape = e.id";
+                 JOIN EtapeLvl e ON v.id_lvl = e.id";
         $resultat = $this->select($req, []);
         stop(true, $res, $resultat, "Liste des scores");
     }

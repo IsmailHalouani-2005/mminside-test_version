@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
 // 1. On définit la forme de la réponse que renvoie ton PHP
 export interface ApiResponse<T = any> {
@@ -39,7 +39,10 @@ export function generateGroupCode(length = 4) {
  * options: RequestInit -> c'est le type standard de TS pour les options de fetch
  */
 async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
-    const res = await fetch(`${API_URL}/${endpoint}`, {
+    const url = `${API_URL}/${endpoint}`;
+    console.log(`[API Call] ${url}`); // DEBUG
+
+    const res = await fetch(url, {
         ...options,
         cache: 'no-store',
     });

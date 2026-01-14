@@ -10,9 +10,10 @@ Pour tester le projet sur ton ordinateur, tu as besoin de lancer le **Backend** 
 Le backend se trouve dans le dossier `/backend`.
 Si tu as PHP installé, tu peux lancer un serveur local depuis la racine du projet :
 ```powershell
-php -S localhost:8000 -t backend/
+php -S localhost:8000 -t backend/ backend/router.php
 ```
-> **Note :** Vérifie que ton serveur SQL (XAMPP/WAMP) est allumé et qu'une base de données `bs5d` existe avec les tables (voir `/sql/bs5d.sql`).
+> **Note :** Le fichier `router.php` est essentiel pour que l'API fonctionne en local (car il remplace le .htaccess du serveur).
+> **Note :** Ton MySQL étant sur le port **3307**, le code a été configuré pour s'y connecter automatiquement en local. Si tu as un souci avec **phpMyAdmin**, modifie le fichier `config.inc.php` de XAMPP pour utiliser `127.0.0.1:3307` comme hôte. Verifie que ton serveur SQL (XAMPP/WAMP) est allumé et qu'une base de données `bs5d` existe avec les tables (voir `/sql/bs5d.sql`).
 
 ### 2. Configurer le Frontend
 Le fichier `mminside/.env.local` contient l'URL de ton API locale :
