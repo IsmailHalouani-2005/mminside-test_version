@@ -32,7 +32,7 @@ class BDHandler
             // Création de la chaîne de connexion (DSN)
             $host = $this->DB_HOST;
             if ($host === 'localhost') {
-                $host .= ":3307";
+                $host .= ":3306";
             }
             $dsn = "mysql:host=" . $host . ";dbname=" . $this->DB_NAME . ";charset=utf8";
 
