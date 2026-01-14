@@ -87,14 +87,14 @@ function PageOutilsContent() {
                     <ActionCard text={"Scanner un code"} iconType={"camera"} bgColor={"white"} fontColor={"black"} />
                 </div>
 
-                <div className="flex-1 min-h-[300px]">
+                <div className="flex-1 h-full overflow-y-auto pb-4">
                     <UI_Section>
                         <ListMissionHistory currentStep={currentStep} />
                     </UI_Section>
                 </div>
             </div>
 
-            <div className="mt-auto pt-4">
+            <div className="mt-auto">
                 <SimpleNav />
             </div>
         </div>

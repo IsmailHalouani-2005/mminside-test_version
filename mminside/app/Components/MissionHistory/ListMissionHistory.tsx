@@ -79,7 +79,7 @@ export default function ListMissionHistory({ currentStep = '01_RebusSecretariat'
     };
 
     return (
-        <div className="flex flex-col h-full overflow-hidden">
+        <div className="flex flex-col w-full h-full overflow-hidden">
             <h1 className="text-title1 p-4 border-b border-gray-200">Historique des missions</h1>
             <div className="flex flex-col gap-1 flex-1 overflow-y-auto">
                 {MISSIONS.map((mission) => (

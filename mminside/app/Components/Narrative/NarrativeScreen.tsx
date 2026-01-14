@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { UI_Section } from '@/app/Components/UI_Section';
 import { useGameState } from '@/hooks/useGameState';
 import { StepId } from '@/types/game';
@@ -8,13 +9,14 @@ import { NARRATIVE_DATA, Speaker } from '@/app/data/narrativeData';
 
 interface NarrativeScreenProps {
     narrativeKey: string;
-    nextStep: StepId;
+    nextStep?: StepId;
+    onComplete?: () => void;
 }
 
-export default function NarrativeScreen({ narrativeKey, nextStep }: NarrativeScreenProps) {
+export default function NarrativeScreen({ narrativeKey, nextStep, onComplete }: NarrativeScreenProps) {
     const { goToNextStep } = useGameState();
+    const router = useRouter();
     const [currentIndex, setCurrentIndex] = useState(0);
-
     const sequence = NARRATIVE_DATA[narrativeKey];
 
     if (!sequence || sequence.length === 0) {
@@ -23,10 +25,13 @@ export default function NarrativeScreen({ narrativeKey, nextStep }: NarrativeScr
                 <div className="flex flex-col items-center justify-center h-full gap-4">
                     <p className="text-red-500 font-bold">Erreur : Narration introuvable ({narrativeKey})</p>
                     <button
-                        onClick={() => goToNextStep(nextStep)}
+                        onClick={() => {
+                            if (onComplete) onComplete();
+                            else if (nextStep) goToNextStep(nextStep);
+                        }}
                         className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
                     >
-                        Suivant
+                        Passer
                     </button>
                 </div>
             </UI_Section>
@@ -35,47 +40,76 @@ export default function NarrativeScreen({ narrativeKey, nextStep }: NarrativeScr
 
     const currentSegment = sequence[currentIndex];
     const isLast = currentIndex === sequence.length - 1;
+    const isScannerAction = currentSegment.action === 'scanner';
 
     const handleNext = () => {
+        if (isScannerAction) {
+            // Redirection vers l'accueil pour scanner
+            router.push('/pages/PageOutils');
+            return;
+        }
+
         if (isLast) {
-            goToNextStep(nextStep);
+            if (onComplete) {
+                onComplete();
+            } else if (nextStep) {
+                goToNextStep(nextStep);
+            }
         } else {
             setCurrentIndex((prev) => prev + 1);
         }
     };
 
-    const getSpeakerColor = (speaker: Speaker) => {
+    const getSpeakerImage = (speaker: Speaker): string | null => {
         switch (speaker) {
-            case 'Secrétaire': return 'bg-pink-200 text-pink-800';
-            case 'M. Lestideau': return 'bg-blue-200 text-blue-800';
-            case 'Bastien': return 'bg-green-200 text-green-800';
-            case 'Narrateur': return 'bg-gray-200 text-gray-800';
-            default: return 'bg-gray-100 text-gray-500';
+            case 'Secrétaire': return '/secretaire.png';
+            case 'M. Lestideau': return '/lestideau.png';
+            case 'Bastien': return '/bastien.png';
+            case 'Narrateur': return '/narrateur.png';
+            default: return null; // 'none' ou inconnu
         }
     };
+
+    const speakerImage = getSpeakerImage(currentSegment.speaker);
 
     return (
         <div className="w-full h-full">
             <UI_Section>
-                <div className="flex flex-col items-center justify-center h-full gap-8 text-center p-2">
+                <div className="flex flex-col items-center justify-between h-full gap-12 p-2">
                     
-                    <div className={`w-[100px] h-[100px] rounded-full flex items-center justify-center shadow-md shrink-0 ${getSpeakerColor(currentSegment.speaker)}`}>
-                        <span className="text-xs font-bold px-2">
-                            {currentSegment.speaker !== 'none' ? currentSegment.speaker : ''}
-                        </span>
+                    {/* Image du Speaker */}
+                    <div className="shrink-0 flex flex-col items-center justify-center w-full gap-4 mt-4">
+                        {speakerImage ? (
+                            <div className="w-[120px] h-[120px] rounded-full overflow-hidden shadow-md border-4 border-white bg-gray-100">
+                                <img 
+                                    src={speakerImage} 
+                                    alt={currentSegment.speaker} 
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                        ) : (
+                            <div className="w-[120px] h-[120px]" />
+                        )}
+                        <p className="text-title1">{currentSegment.speaker}</p>
                     </div>
 
-                    <div className="flex-1 flex items-center justify-center overflow-y-auto">
-                        <p className="text-lg font-medium text-gray-800 leading-relaxed">
+                    {/* Zone de texte */}
+                    <div className="flex-1 w-full overflow-y-auto flex items-center p-4">
+                        <p className="font-poppins text-[18px] text-start text-gray-800 leading-relaxed w-full italic">
                             {currentSegment.text}
                         </p>
                     </div>
 
+                    {/* Bouton Suivant / Action */}
                     <button
                         onClick={handleNext}
-                        className="w-full py-4 bg-black text-white rounded-lg font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors shadow-lg"
+                        className={`w-full py-4 text-white rounded-lg font-bold uppercase tracking-wider transition-colors shadow-lg shrink-0 ${
+                            isScannerAction 
+                                ? 'bg-red-400 text-black hover:opacity-90' 
+                                : 'bg-black hover:bg-gray-800'
+                        }`}
                     >
-                        {isLast ? "Commencer la mission" : "Suivant"}
+                        {isScannerAction ? "Accueil" : (isLast ? "Continuer" : "Suivant")}
                     </button>
                 </div>
             </UI_Section>
