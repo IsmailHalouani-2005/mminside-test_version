@@ -3,6 +3,7 @@ class BDHandler
 {
 
     // Par défaut, on met les infos LOCALE (XAMPP/WAMP)
+    // Par défaut, on met les infos LOCALE (XAMPP/WAMP)
     public $DB_HOST = 'localhost';
     public $DB_NAME = 'bs5d';
     public $DB_USER = 'root';
@@ -29,7 +30,11 @@ class BDHandler
         $this->disconnect();
         try {
             // Création de la chaîne de connexion (DSN)
-            $dsn = "mysql:host=" . $this->DB_HOST . ";dbname=" . $this->DB_NAME . ";charset=utf8";
+            $host = $this->DB_HOST;
+            if ($host === 'localhost') {
+                $host .= ":3307";
+            }
+            $dsn = "mysql:host=" . $host . ";dbname=" . $this->DB_NAME . ";charset=utf8";
 
             $this->conn = new PDO($dsn, $this->DB_USER, $this->DB_PASS);
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

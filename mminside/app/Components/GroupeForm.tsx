@@ -2,9 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { joinRoom } from "@/app/lib/game";
 import { Button } from "@/app/Components/Input/Button";
 import { InputText } from "@/app/Components/Input/InputText";
+import { addNewJoueurEquipe, findEquipeCode } from "@/services/api";
+import { saveSession } from "@/lib/session";
 
 export default function GroupeForm() {
     const router = useRouter();
@@ -19,10 +20,30 @@ export default function GroupeForm() {
         const cleanCode = code.trim().toUpperCase();
 
         try {
-            await joinRoom(cleanCode, prenom);
-            router.push(
-                `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}`
-            );
+            const theEquipe = await findEquipeCode(cleanCode)
+            let equipeiD;
+            if (Array.isArray(theEquipe)) {
+                if (theEquipe.length > 0) {
+                    equipeiD = theEquipe[0].id;
+                }
+            } else if (theEquipe) {
+                equipeiD = theEquipe.id;
+            }
+            console.log(equipeiD)
+            const newJoueur = await addNewJoueurEquipe(prenom, equipeiD)
+
+            if (newJoueur) {
+                // Save session for recovery on refresh
+                saveSession({
+                    groupCode: cleanCode,
+                    playerUid: newJoueur.toString(),
+                    playerName: prenom
+                });
+
+                router.push(
+                    `/groupe/salle-attente?code=${cleanCode}&prenom=${encodeURIComponent(prenom)}&uid=${newJoueur}`
+                );
+            }
         } catch (error) {
             console.error(error);
             alert("Impossible de rejoindre : Code invalide ou erreur de connexion.");

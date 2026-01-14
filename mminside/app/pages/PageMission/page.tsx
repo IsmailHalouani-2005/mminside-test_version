@@ -12,6 +12,7 @@ import GeoguesseurContainer from "@/components/02_Geoguesseur/GeoguesseurContain
 import IntroNolan from "@/components/03_TestsDeNolan/IntroNolan";
 import ShakeGame from "@/components/03_TestsDeNolan/MMIExplorer/ShakeGame";
 import ImposteurGame from "@/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame";
+import PoidsTransition from "@/components/03_TestsDeNolan/PoidsTransition";
 import MazeGame from "@/components/04_Hacking/Absurdia/MazeGame";
 import ShooterGame from "@/components/04_Hacking/JacquotsBots/ShooterGame";
 import DateContainer from "@/components/05_PireDateLestideau/DateContainer";
@@ -33,7 +34,7 @@ function PageMissionContent() {
             case '03_TestsDeNolan_Imposteur':
                 return <ImposteurGame />;
             case '03_TestsDeNolan_Poids':
-                return <ImposteurGame />;
+                return <PoidsTransition />;
             case '04_Hacking_Absurdia':
                 return <MazeGame />;
             case '04_Hacking_JacquotsBots':

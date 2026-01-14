@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ref, onValue } from "firebase/database";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { rtdb } from "@/app/lib/firebase";
-import { updateTeamName, cleanInactivePlayers, keepAlive } from "@/app/lib/game";
+import { findEquipeCode, getGamemaster, getPlayersEquipe, Equipe } from "@/services/api";
 
 type Player = {
     uid: string;
@@ -12,86 +9,103 @@ type Player = {
     isOnline: boolean;
 };
 
+// Polling interval in milliseconds
+const POLLING_INTERVAL = 3000;
+
 export function GroupInfoCard({ code }: { code: string }) {
     const [teamName, setTeamName] = useState("");
     const [playersList, setPlayersList] = useState<Player[]>([]);
     const [hostId, setHostId] = useState<string | null>(null);
-    const [currentUserUid, setCurrentUserUid] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
+    const [equipeId, setEquipeId] = useState<number | null>(null);
 
-    useEffect(() => {
-        const auth = getAuth();
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user) setCurrentUserUid(user.uid);
-        });
-        return () => unsubscribe();
-    }, []);
-
-    // MAINTIEN DE LA CONNEXION (Présence)
-    useEffect(() => {
-        if (code && currentUserUid) {
-            keepAlive(code);
-        }
-    }, [code, currentUserUid]);
-
+    // 1. Initial Load: Get Equipe ID from Code
     useEffect(() => {
         if (!code) return;
 
-        const roomRef = ref(rtdb, `rooms/${code}`);
-        const unsubscribe = onValue(roomRef, (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.val();
-                // On met à jour le nom seulement si on n'est pas en train de l'éditer (focus)
-                // Mais pour faire simple, on accepte les mises à jour distantes. 
-                // Idéalement il faudrait gérer le conflit local/distant, 
-                // mais ici on va simplement sync le state si c'est différent et qu'on est pas l'host actif ?
-                // Pour l'instant on sync tout le temps pour voir les changements des autres.
-                if (data.teamName) setTeamName(data.teamName);
+        const initLobby = async () => {
+            try {
+                const equipeData = await findEquipeCode(code);
 
-                setHostId(data.hostId);
+                let eq: Equipe | null = null;
+                if (Array.isArray(equipeData)) {
+                    if (equipeData.length > 0) eq = equipeData[0];
+                } else if (equipeData) {
+                    eq = equipeData as Equipe;
+                }
 
-                const playersData = data.players || {};
-                const playersArray: Player[] = Object.entries(playersData).map(
-                    ([key, value]: [string, any]) => ({
-                        uid: key,
-                        pseudo: value.pseudo,
-                        isOnline: value.isOnline,
-                    })
-                );
-                setPlayersList(playersArray);
+                if (eq) {
+                    setEquipeId(eq.id);
+                    setTeamName(eq.nom);
+                    // Initial host check
+                    const hostData = await getGamemaster(eq.id);
+                    let hostPoints: any = hostData;
+                    if (Array.isArray(hostData)) {
+                        if (hostData.length > 0) hostPoints = hostData[0];
+                        else hostPoints = null;
+                    }
+                    if (hostPoints && hostPoints.id) {
+                        setHostId(hostPoints.id.toString());
+                    }
+                }
+            } catch (e) {
+                console.error("Erreur init GroupInfoCard", e);
             }
-            setLoading(false);
-        });
+        };
 
-        return () => unsubscribe();
+        initLobby();
     }, [code]);
 
-    const handleTeamNameBlur = () => {
-        if (code && isHost) {
-            updateTeamName(code, teamName);
-        }
-    };
-
+    // 2. Polling Loop
     useEffect(() => {
-        if (!code || !hostId || currentUserUid !== hostId) return;
-        const interval = setInterval(() => cleanInactivePlayers(code), 5000);
+        if (!equipeId) return;
+
+        const pollData = async () => {
+            try {
+                // A. Get Players
+                const players = await getPlayersEquipe(equipeId);
+                const mappedPlayers: Player[] = players.map((p: any) => ({
+                    uid: p.id.toString(),
+                    pseudo: p.nom,
+                    isOnline: true // Assuming if in DB, they are 'online' contextually for this view
+                }));
+                setPlayersList(mappedPlayers);
+                setLoading(false);
+
+                // B. Update Host
+                const hostData = await getGamemaster(equipeId);
+                let hostPoints: any = hostData;
+                if (Array.isArray(hostData)) {
+                    if (hostData.length > 0) hostPoints = hostData[0];
+                    else hostPoints = null;
+                }
+                if (hostPoints && hostPoints.id) {
+                    setHostId(hostPoints.id.toString());
+                }
+
+            } catch (e) {
+                console.error("Polling error in GroupInfoCard", e);
+            }
+        };
+
+        // Poll immediately
+        pollData();
+
+        const interval = setInterval(pollData, POLLING_INTERVAL);
         return () => clearInterval(interval);
-    }, [code, hostId, currentUserUid]);
+    }, [equipeId]);
 
     if (!code) return null;
-
-    const isHost = currentUserUid === hostId;
 
     return (
         <div className="flex w-full flex-col gap-2">
             {/* Header: Nom d'équipe + Code */}
             <div className="flex w-full items-stretch gap-2">
                 <input
-                    disabled={!isHost}
+                    disabled={true}
                     type="text"
                     value={teamName}
-                    onChange={(e) => setTeamName(e.target.value)}
-                    onBlur={handleTeamNameBlur}
+                    readOnly
                     placeholder="Nom de l'équipe"
                     className="flex-1 rounded-[15px] bg-white px-4 py-2 text-center text-xs font-bold text-foreground shadow-sm outline-none placeholder:text-placeholder_color disabled:opacity-100"
                 />
