@@ -71,7 +71,7 @@ export default function DevinPoidsContainer() {
         if (isNaN(valeur)) return;
 
         if (valeur === poidsJuste) {
-            if (imageActuelle < 3) {
+            if (imageActuelle < 5) {
                 setImageActuelle(prev => prev + 1);
                 initImage();
             } else {
@@ -146,7 +146,7 @@ export default function DevinPoidsContainer() {
                         {/* Header Stats */}
                         <div className="w-full flex justify-between items-end border-b pb-2 border-gray-700 mb-4">
                             <span className="text-3xl font-bold text-red-500 dropping-shadow">{formatTime(tempsRestant)}</span>
-                            <span className="text-orange-400 font-bold">Image {imageActuelle} / 3</span>
+                            <span className="text-orange-400 font-bold">Image {imageActuelle} / 5</span>
                         </div>
 
                         {/* Nolan's Intro */}
