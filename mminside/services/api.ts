@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://bs5d.23.gremmi.fr/backend/api";
 
 // 1. On définit la forme de la réponse que renvoie ton PHP
 export interface ApiResponse<T = any> {
@@ -42,15 +42,22 @@ async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise
     const url = `${API_URL}/${endpoint}`;
     console.log(`[API Call] ${url}`); // DEBUG
 
-    const res = await fetch(url, {
-        ...options,
-        cache: 'no-store',
-    });
+    try {
+        const res = await fetch(url, {
+            ...options,
+            cache: 'no-store',
+        });
 
-    if (!res.ok) {
-        throw new Error(`Erreur API: ${res.status}`);
+        if (!res.ok) {
+            const errorText = await res.text();
+            console.error(`[API Error] ${res.status} ${res.statusText}: ${errorText}`);
+            throw new Error(`Erreur API: ${res.status} ${res.statusText}`);
+        }
+        return res.json();
+    } catch (error) {
+        console.error(`[API Fetch Error] ${url}`, error);
+        throw error;
     }
-    return res.json();
 }
 
 // --- NOS FONCTIONS ---
@@ -90,8 +97,9 @@ export async function createEquipe(nom: string, gamemaster: number) {
 }
 
 export async function findEquipeCode(code: string) {
-    const json = await fetchAPI<Equipe>(`equipe/find?code=${code}`);
-    return json.data
+    const json = await fetchAPI<Equipe[]>(`equipe/find?code=${code}`);
+    // L'API renvoie un tableau, on prend le premier élément s'il existe
+    return json.data && json.data.length > 0 ? json.data[0] : null;
 }
 
 export async function getPlayersEquipe(equipe: number) {
@@ -100,8 +108,9 @@ export async function getPlayersEquipe(equipe: number) {
 }
 
 export async function getGamemaster(equipe: number) {
-    const json = await fetchAPI<Joueur>(`equipe/gamemaster?id_e=${equipe}`);
-    return json.data
+    const json = await fetchAPI<Joueur[]>(`equipe/gamemaster?id_e=${equipe}`);
+    // L'API renvoie un tableau, on prend le premier élément s'il existe
+    return json.data && json.data.length > 0 ? json.data[0] : null;
 }
 
 export async function getPlayers() {
@@ -159,7 +168,7 @@ export async function saveProgression(idE: number, idJ: number, idLvl: number) {
     formData.append('id_j', idJ.toString());
     formData.append('id_lvl', idLvl.toString());
 
-    const json = await fetchAPI('gameplay/progress', {
+    const json = await fetchAPI('gameplay/updatePlayerProgress', {
         method: 'POST',
         body: formData,
     });
