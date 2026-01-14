@@ -29,7 +29,7 @@ class BDHandler
              // Decommentez ou ajustez selon votre usage. 
              // Ici, on force l'usage du tunnel si on est en local pour simplifier la vie
              $this->DB_HOST = '127.0.0.1';
-             $this->DB_PORT = 3306;
+             $this->DB_PORT = 3308;
         }
 
         $this->conn = NULL;

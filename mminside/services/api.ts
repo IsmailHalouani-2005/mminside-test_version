@@ -161,20 +161,7 @@ export async function addExistantJoueurEquipe(joueur: number, equipe: number) {
 
 // POST : Progression
 // Les IDs sont des nombres (int dans la BDD) -> number
-export async function saveProgression(idE: number, idJ: number, idLvl: number) {
-    const formData = new FormData();
-    // On convertit les nombres en string pour FormData
-    formData.append('id_e', idE.toString());
-    formData.append('id_j', idJ.toString());
-    formData.append('id_lvl', idLvl.toString());
 
-    const json = await fetchAPI('gameplay/updatePlayerProgress', {
-        method: 'POST',
-        body: formData,
-    });
-
-    return json.data
-}
 
 export async function getTeamProgress(idE: number) {
     const json = await fetchAPI<any>(`gameplay/teamProgress?id_e=${idE}`);
@@ -194,3 +181,22 @@ export async function saveTeamProgress(idE: number, idLvl?: number, currentStep?
 
     return json.data;
 }
+
+export async function savePlayerProgress(idE: number, idJ: number, currentStep: string, idLvl: number) {
+    const formData = new FormData();
+    formData.append('id_e', idE.toString());
+    formData.append('id_j', idJ.toString());
+    formData.append('current_step', currentStep);
+    formData.append('id_lvl', idLvl.toString());
+
+    const json = await fetchAPI('gameplay/updatePlayerProgress', {
+        method: 'POST',
+        body: formData,
+    });
+
+    return json.data;
+}
+
+
+// GET : Score
+// Get the score of team

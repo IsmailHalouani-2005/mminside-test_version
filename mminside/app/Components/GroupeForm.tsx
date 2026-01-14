@@ -32,6 +32,11 @@ export default function GroupeForm() {
             console.log(equipeiD)
             const newJoueur = await addNewJoueurEquipe(prenom, equipeiD)
 
+            // L'API renvoie un objet avec data contenant l'ID, ou directement l'ID selon l'implémentation
+            // Vérifions le type de retour de addNewJoueurEquipe dans api.ts
+            // Dans api.ts: return addedPlayer; où addedPlayer = await createJoueur(nom) -> return json.data (number)
+            // Donc newJoueur est un number (l'ID du joueur)
+
             if (newJoueur) {
                 // Save session for recovery on refresh
                 saveSession({

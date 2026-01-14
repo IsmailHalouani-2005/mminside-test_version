@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { StepId } from "@/types/game";
+import { StepId, STEP_IDS } from "@/types/game";
 import { getSession } from "@/lib/session";
 
 interface GameContextType {
@@ -22,6 +22,7 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
     const [currentStep, setCurrentStep] = useState<StepId>('01_RebusSecretariat');
     const [teamScore, setTeamScore] = useState(0);
     const [equipeId, setEquipeId] = useState<number | null>(null);
+    const [playerId, setPlayerId] = useState<number | null>(null);
     const [simulatedPlayerId, setSimulatedPlayerId] = useState('p1');
     const [stepProgress, setStepProgress] = useState<Record<string, boolean>>({});
 
@@ -31,6 +32,13 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
             // 1. Récupérer la session
             const session = getSession();
             if (!session?.groupCode) return;
+
+            // Récupérer l'ID du joueur depuis la session s'il existe (à adapter selon comment playerUid est stocké)
+            // Ici on suppose que playerUid est l'ID numérique, sinon il faudrait une conversion
+            if (session.playerUid) {
+                const pId = parseInt(session.playerUid);
+                if (!isNaN(pId)) setPlayerId(pId);
+            }
 
             try {
                 // 2. Trouver l'ID équipe
@@ -70,12 +78,20 @@ export const GameProvider = ({ children }: { children: ReactNode }) => {
 
         // Sauvegarde serveur
         if (equipeId) {
-            console.log(`[GameContext] Saving progress for team ${equipeId}: step ${nextStep}`);
+            const levelId = STEP_IDS[nextStep];
+            console.log(`[GameContext] Saving progress for team ${equipeId}: step ${nextStep} (level ID: ${levelId})`);
             try {
-                const { saveTeamProgress } = await import("@/services/api");
-                // On garde id_lvl à 1 (ou on pourrait le gérer) et on met à jour le current_step
-                const res = await saveTeamProgress(equipeId, undefined, nextStep);
-                console.log(`[GameContext] Save result:`, res);
+                const { saveTeamProgress, savePlayerProgress } = await import("@/services/api");
+                
+                // 1. Sauvegarder la progression de l'équipe
+                await saveTeamProgress(equipeId, levelId, nextStep);
+                
+                // 2. Sauvegarder la progression du joueur courant s'il est identifié
+                if (playerId) {
+                     await savePlayerProgress(equipeId, playerId, nextStep, levelId);
+                     console.log(`[GameContext] Saved player ${playerId} progress to ${nextStep}`);
+                }
+
             } catch (e) {
                 console.error("Erreur sauvegarde progression", e);
             }
