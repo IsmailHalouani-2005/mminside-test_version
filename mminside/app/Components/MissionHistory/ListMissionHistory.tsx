@@ -18,9 +18,9 @@ const MISSIONS = [
     // mais pour l'instant on garde "Tests de Nolan" pour le bloc 03 ? 
     // Le StepId '03_TestsDeNolan_Intro' marque le début de ce bloc.
     // Pour simplifier, on va lister les étapes principales.
-    { id: '04_Hacking_Absurdia', label: "04. Hacking Protocol" },
-    { id: '05_PireDateLestideau', label: "05. Le Date de Lestideau" },
-    { id: '06_DevinPoids', label: "06. Le Juste Poids" },
+    { id: '05_Hacking_Absurdia', label: "04. Hacking Protocol" },
+    { id: '07_PireDateLestideau', label: "05. Le Date de Lestideau" },
+    { id: '08_DevinPoids', label: "06. Le Juste Poids" },
 ];
 
 export default function ListMissionHistory({ currentStep = '01_RebusSecretariat' }: ListMissionHistoryProps) {
@@ -66,8 +66,8 @@ export default function ListMissionHistory({ currentStep = '01_RebusSecretariat'
 
         if (missionStepId.startsWith('04')) {
             if (currentStep.startsWith('04')) return 'orange';
-            const firstHackIndex = ALL_STEPS.indexOf('04_Hacking_Absurdia');
-            const lastHackIndex = ALL_STEPS.indexOf('04_Hacking_JacquotsBots');
+            const firstHackIndex = ALL_STEPS.indexOf('05_Hacking_Absurdia');
+            const lastHackIndex = ALL_STEPS.indexOf('06_Hacking_JacquotsBots');
             if (currentIndex > lastHackIndex) return 'green';
             if (currentIndex < firstHackIndex) return 'red';
         }
@@ -79,7 +79,7 @@ export default function ListMissionHistory({ currentStep = '01_RebusSecretariat'
     };
 
     return (
-        <div className="flex flex-col h-full overflow-hidden">
+        <div className="flex flex-col w-full h-full overflow-hidden">
             <h1 className="text-title1 p-4 border-b border-gray-200">Historique des missions</h1>
             <div className="flex flex-col gap-1 flex-1 overflow-y-auto">
                 {MISSIONS.map((mission) => (

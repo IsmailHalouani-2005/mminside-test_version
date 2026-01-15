@@ -17,8 +17,8 @@ import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
 // --- CHANGEMENT ICI : On importe le nouveau jeu ---
 import ShooterGame from '@/components/04_Hacking/JacquotsBots/ShooterGame';
 
-import DateContainer from '@/components/05_PireDateLestideau/DateContainer';
-import DevinPoidsContainer from '@/components/06_DevinPoids/DevinPoidsContainer';
+import DateContainer from '@/components/07_PireDateLestideau/DateContainer';
+import DevinPoidsContainer from '@/components/08_DevinPoids/DevinPoidsContainer';
 
 function GameContent() {
     const { currentStep, goToNextStep } = useGameState();
@@ -37,14 +37,14 @@ function GameContent() {
                 return <IntroNolan />;
             case '03_TestsDeNolan_MMIExplorer':
                 return <ShakeGame />;
-            case '03_TestsDeNolan_Imposteur':
+            case '04_TestsDeNolan_Imposteur':
                 return <ImposteurGame />;
             case '03_TestsDeNolan_Poids':
                 return <ImposteurGame />;
-            case '04_Hacking_Absurdia':
+            case '05_Hacking_Absurdia':
                 return <MazeGame />;
 
-            case '04_Hacking_JacquotsBots':
+            case '06_Hacking_JacquotsBots':
                 return (
                     // Test : h-[80vh] force une hauteur de 80% de l'écran.
                     // w-full force la largeur max.
@@ -53,9 +53,9 @@ function GameContent() {
                     </div>
                 );
 
-            case '05_PireDateLestideau':
+            case '07_PireDateLestideau':
                 return <DateContainer />;
-            case '06_DevinPoids':
+            case '08_DevinPoids':
                 return <DevinPoidsContainer />;
             case 'FIN':
                 return (

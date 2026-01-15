@@ -42,7 +42,8 @@ export default function GroupeForm() {
                 saveSession({
                     groupCode: cleanCode,
                     playerUid: newJoueur.toString(),
-                    playerName: prenom
+                    playerName: prenom,
+                    equipeId: equipeiD.toString() // Ajout de l'ID équipe
                 });
 
                 router.push(

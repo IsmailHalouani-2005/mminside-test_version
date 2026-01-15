@@ -8,7 +8,7 @@ export const SimpleNav = () => {
     const isActive = (path: string) => pathname === path;
 
     return (
-        <div className="flex items-center justify-center h-fit gap-24">
+        <div className="flex items-center justify-center h-fit gap-24 py-4">
             <TransitionLink href="/pages/PageOutils"
                             className={isActive('/pages/PageOutils') ? 'text-newRed' : 'text-black'}>
                 <svg

@@ -203,6 +203,9 @@ class Gameplay extends BDHandler {
             // NOTE : Cela suppose que (id_e, id_j) est unique.
             $checkReq = "SELECT * FROM Progression WHERE id_e = :id_e AND id_j = :id_j";
             $check = $this->select($checkReq, [':id_e' => $_POST['id_e'], ':id_j' => $_POST['id_j']]);
+            
+            // current_step n'est pas dans la table Progression selon la demande, donc on l'ignore ici
+            // La table Progression a : id, id_e, id_j, id_lvl
 
             if (empty($check)) {
                 $req = "INSERT INTO Progression (id_e, id_j, id_lvl) VALUES (:id_e, :id_j, :id_lvl)";

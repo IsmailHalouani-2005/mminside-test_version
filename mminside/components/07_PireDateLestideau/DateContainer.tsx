@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { DebugWrapper } from '@/components/shared/DebugWrapper';
 import { Button } from '@/components/shared/Button';
+import { useGameState } from '@/hooks/useGameState';
 
 // Types
 interface Question {
@@ -44,6 +45,7 @@ const questions: Question[] = [
 ];
 
 export default function DateContainer() {
+    const { nextStep } = useGameState();
     const [gameState, setGameState] = useState<'start' | 'playing' | 'end'>('start');
     const [score, setScore] = useState(100);
     const [currentStep, setCurrentStep] = useState(0);
@@ -205,9 +207,15 @@ export default function DateContainer() {
                         <div className="text-6xl">{score > 50 ? '❤️' : '💔'}</div>
                         <h2 className="text-2xl font-bold">{score}/100</h2>
                         <p className="text-gray-600 font-medium px-4">{getFinalComment()}</p>
-                        <Button onClick={restartGame} variant="secondary">
-                            Recommencer
-                        </Button>
+                        
+                        <div className="flex flex-col gap-2 w-full">
+                            <Button onClick={() => nextStep()} className="bg-newGreen hover:bg-green-600">
+                                Continuer
+                            </Button>
+                            <Button onClick={restartGame} variant="secondary">
+                                Recommencer
+                            </Button>
+                        </div>
                     </div>
                 )}
             </div>

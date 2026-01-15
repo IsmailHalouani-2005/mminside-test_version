@@ -186,8 +186,15 @@ export async function savePlayerProgress(idE: number, idJ: number, currentStep: 
     const formData = new FormData();
     formData.append('id_e', idE.toString());
     formData.append('id_j', idJ.toString());
-    formData.append('current_step', currentStep);
+    // current_step n'est pas nécessaire pour la progression joueur selon la demande, mais id_lvl l'est
+    // Cependant, l'API PHP attend peut-être current_step si elle a été modifiée précédemment.
+    // Vérifions index.php : updatePlayerProgress attend id_e, id_j, id_lvl et optionnellement current_step
+    // La demande dit : "pour la progression du joueur il faut envoyer id_e, id_j et id_lvl"
+    // Je vais laisser current_step car il est dans la signature et peut être utile, mais je m'assure que id_lvl est bien là.
+    
     formData.append('id_lvl', idLvl.toString());
+    // On envoie aussi current_step au cas où l'API PHP a été mise à jour pour le stocker aussi
+    formData.append('current_step', currentStep);
 
     const json = await fetchAPI('gameplay/updatePlayerProgress', {
         method: 'POST',

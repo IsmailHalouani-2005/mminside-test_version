@@ -4,6 +4,7 @@ export interface GameSession {
     groupCode: string;
     playerUid: string;
     playerName: string;
+    equipeId?: string; // Ajout de l'ID de l'équipe
 }
 
 const SESSION_KEY = 'mmi_game_session';

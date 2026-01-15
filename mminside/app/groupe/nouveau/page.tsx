@@ -42,7 +42,8 @@ export default function NouveauGroupePage() {
                 saveSession({
                     groupCode: code,
                     playerUid: gamemasterID.toString(),
-                    playerName: prenom
+                    playerName: prenom,
+                    equipeId: newEquipeID.toString() // Ajout de l'ID équipe
                 });
 
                 router.push(`/groupe/salle-attente?code=${encodeURIComponent(code)}&prenom=${encodeURIComponent(prenom)}&uid=${gamemasterID}`);

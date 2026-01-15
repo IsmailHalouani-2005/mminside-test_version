@@ -39,7 +39,7 @@ function makeCaptcha(seed: number) {
 }
 
 export default function MazeGame() {
-    const { goToNextStep } = useGameState();
+    const { nextStep } = useGameState();
 
     const [agree, setAgree] = useState(false);
     const [cookieOpen, setCookieOpen] = useState(true);
@@ -277,7 +277,7 @@ export default function MazeGame() {
                             <div className="mt-1 text-[11px] opacity-80">
                                 Refuser = accepter. Accepter = refuser. Appuyer sur{" "}
                                 <button
-                                    onClick={() => goToNextStep('04_Hacking_JacquotsBots')}
+                                    onClick={() => nextStep()}
                                     style={{ color: "var(--color-black)", textDecoration: "underline" }}
                                 >
                                     CONTINUER

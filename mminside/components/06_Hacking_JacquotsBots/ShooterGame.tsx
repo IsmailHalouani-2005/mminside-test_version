@@ -82,7 +82,7 @@ class Enemy {
 }
 
 export default function ShooterGame() {
-    const { goToNextStep } = useGameState();
+    const { nextStep } = useGameState();
 
     // UI State
     const [gameState, setGameState] = useState<'menu' | 'capture' | 'playing' | 'gameover' | 'win'>('menu');
@@ -373,7 +373,7 @@ export default function ShooterGame() {
                     <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
                         <h2 className="text-5xl font-black text-white mb-4">SYSTÈME PIRATÉ !</h2>
                         <p className="text-green-200 text-xl mb-8">Accès Root obtenu. Lestideau est vulnérable.</p>
-                        <Button onClick={() => goToNextStep('05_PireDateLestideau')} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
+                        <Button onClick={() => nextStep()} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
                             Poursuivre la traque ➡️
                         </Button>
                     </div>
