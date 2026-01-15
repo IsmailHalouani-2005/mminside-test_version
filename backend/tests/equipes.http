@@ -1,0 +1,43 @@
+### Liste des équipes
+GET http://localhost:8000/api_v2.php/equipe/list
+Accept: application/json
+
+###
+
+### Voir une équipe spécifique (ID 1)
+GET http://localhost:8000/api_v2.php/equipe/select?id=1
+Accept: application/json
+
+###
+
+### Trouver une équipe par Code
+GET http://localhost:8000/api_v2.php/equipe/find?code=TEST
+Accept: application/json
+
+###
+
+### Créer une équipe
+POST http://localhost:8000/api_v2.php/equipe/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=EquipeHTTP&gamemaster=1&code=HTTP_TEST
+
+###
+
+### Ajouter un joueur à une équipe
+POST http://localhost:8000/api_v2.php/equipe/addPlayer
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_j=1
+
+###
+
+### Liste des joueurs d'une équipe
+GET http://localhost:8000/api_v2.php/equipe/listPlayers?id_e=1
+Accept: application/json
+
+###
+
+### Gamemaster d'une équipe
+GET http://localhost:8000/api_v2.php/equipe/gamemaster?id_e=1
+Accept: application/json

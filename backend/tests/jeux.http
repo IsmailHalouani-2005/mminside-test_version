@@ -1,0 +1,15 @@
+### Liste des jeux
+GET http://localhost:8000/api_v2.php/jeu/list
+Accept: application/json
+
+###
+
+### Dialogues d'un jeu (ID 1)
+GET http://localhost:8000/api_v2.php/jeu/dialogues?id_jeu=1
+Accept: application/json
+
+###
+
+### Liste de toutes les étapes
+GET http://localhost:8000/api_v2.php/etape/list
+Accept: application/json

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testeur API v2</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f0f0f0;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #555;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        pre {
+            background: #333;
+            color: #0f0;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚀 Testeur API v2</h1>
+    <p>Outil simple pour vérifier que l'API fonctionne sans extension payante.</p>
+
+    <!-- Console de sortie -->
+    <div class="card">
+        <h3>Résultat de la requête</h3>
+        <div id="status" class="status">En attente...</div>
+        <pre id="output">Cliquez sur un bouton pour tester...</pre>
+    </div>
+
+    <!-- Tests de base -->
+    <div class="card">
+        <h3>1. Connexion & Joueurs</h3>
+        <button onclick="test('GET', '/test/db')">Test Connexion BDD</button>
+        <button onclick="test('GET', '/joueur/list')">Lister les Joueurs</button>
+    </div>
+
+    <!-- Tests Equipe -->
+    <div class="card">
+        <h3>2. Gestion des Équipes</h3>
+        <button onclick="test('GET', '/equipe/list')">Lister les Équipes</button>
+        <button onclick="test('GET', '/equipe/select?id=1')">Voir Équipe #1</button>
+        <br><br>
+        <button onclick="createEquipe()">+ Créer Equipe Test (POST)</button>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api_v2.php';
+
+        async function test(method, endpoint, data = null) {
+            const output = document.getElementById('output');
+            const statusDiv = document.getElementById('status');
+
+            output.textContent = "Chargement...";
+            statusDiv.textContent = `Envoi requête ${method} vers ${endpoint}...`;
+            statusDiv.className = 'status';
+
+            try {
+                let options = { method: method };
+
+                // Si c'est un POST, on configure le body comme un formulaire
+                if (method === 'POST' && data) {
+                    const formData = new FormData();
+                    for (const key in data) {
+                        formData.append(key, data[key]);
+                    }
+                    options.body = formData;
+                }
+
+                const response = await fetch(API_URL + endpoint, options);
+                const text = await response.text();
+
+                let json;
+                try {
+                    json = JSON.parse(text);
+                } catch (e) {
+                    json = { error: "Réponse non-JSON", raw: text };
+                }
+
+                // Affichage propre
+                statusDiv.textContent = `Status: ${response.status} ${response.statusText}`;
+                statusDiv.className = response.ok ? 'status success' : 'status error';
+                output.textContent = JSON.stringify(json, null, 2);
+
+            } catch (error) {
+                statusDiv.textContent = "Erreur Réseau";
+                statusDiv.className = 'status error';
+                output.textContent = error.toString();
+            }
+        }
+
+        function createEquipe() {
+            const nom = prompt("Nom de l'équipe :", "Team Test " + Math.floor(Math.random() * 100));
+            if (!nom) return;
+
+            test('POST', '/equipe/add', {
+                nom: nom,
+                gamemaster: 1, // Suppose que le joueur 1 existe
+                code: 'CODE' + Math.floor(Math.random() * 1000)
+            });
+        }
+    </script>
+
+</body>
+
+</html>
