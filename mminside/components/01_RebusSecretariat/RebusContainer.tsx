@@ -3,7 +3,7 @@ import { DebugWrapper } from '@/components/shared/DebugWrapper';
 import { useGameState } from '@/hooks/useGameState';
 
 export default function RebusContainer() {
-    const { simulatedPlayerId, goToNextStep } = useGameState();
+    const { simulatedPlayerId, nextStep } = useGameState();
     const [answer, setAnswer] = useState("");
     const [error, setError] = useState(false);
 
@@ -19,7 +19,7 @@ export default function RebusContainer() {
     const handleValidate = () => {
         const normalizedAnswer = answer.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         if (normalizedAnswer === "secretariat") {
-            goToNextStep('02_Geoguesseur');
+            nextStep(); // Utilise la transition automatique vers l'étape suivante de la timeline
         } else {
             setError(true);
             setTimeout(() => setError(false), 2000);

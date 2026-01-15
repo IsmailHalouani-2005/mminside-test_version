@@ -12,7 +12,7 @@ const ROUNDS = [
 ];
 
 export default function ShakeGame() {
-    const { goToNextStep } = useGameState();
+    const { nextStep } = useGameState();
     const [roundIndex, setRoundIndex] = useState(0);
     const [score, setScore] = useState(0);
     const [timeLeft, setTimeLeft] = useState(10);
@@ -102,7 +102,7 @@ export default function ShakeGame() {
                         </p>
                     </div>
 
-                    <Button onClick={() => goToNextStep('03_TestsDeNolan_Imposteur')}>
+                    <Button onClick={() => nextStep()}>
                         Passer à l'épreuve suivante
                     </Button>
                 </div>

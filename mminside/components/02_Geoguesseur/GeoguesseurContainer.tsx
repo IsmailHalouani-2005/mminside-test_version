@@ -5,7 +5,7 @@ import { DebugWrapper } from '@/components/shared/DebugWrapper';
 import { useGameState } from '@/hooks/useGameState';
 
 export default function GeoguesseurContainer() {
-    const { simulatedPlayerId, goToNextStep, stepProgress, validatePlayerStep } = useGameState();
+    const { simulatedPlayerId, nextStep, stepProgress, validatePlayerStep } = useGameState();
     const [code, setCode] = useState("");
     const [error, setError] = useState(false);
     const [showResult, setShowResult] = useState(false);
@@ -74,7 +74,7 @@ export default function GeoguesseurContainer() {
                     </div>
 
                     <button
-                        onClick={() => goToNextStep('03_TestsDeNolan_Intro')}
+                        onClick={() => nextStep()}
                         className="w-full py-4 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:bg-blue-700 transition-colors animate-pulse"
                     >
                         Aller voir Nolan

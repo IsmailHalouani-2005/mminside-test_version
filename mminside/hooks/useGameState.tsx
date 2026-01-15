@@ -1,111 +1,142 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { StepId } from "@/types/game";
-import { getSession } from "@/lib/session";
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { GAME_TIMELINE } from '@/app/data/gameTimeline';
+import { getSession } from '@/lib/session';
 
-interface GameContextType {
-    currentStep: StepId;
-    teamScore: number;
-    goToNextStep: (nextStep: StepId) => void;
-    addScore: (points: number) => void;
+interface GameStateContextType {
+    currentStep: string;
+    goToNextStep: (nextStepId?: string) => void;
+    nextStep: () => void;
+    setStep: (stepId: string) => void;
+    isLoaded: boolean;
     simulatedPlayerId: string;
-    setSimulatedPlayerId: (id: string) => void;
     stepProgress: Record<string, boolean>;
     validatePlayerStep: (playerId: string) => void;
 }
 
-const GameContext = createContext<GameContextType | undefined>(undefined);
+const GameStateContext = createContext<GameStateContextType | undefined>(undefined);
 
-export const GameProvider = ({ children }: { children: ReactNode }) => {
-    // État initial
-    const [currentStep, setCurrentStep] = useState<StepId>('01_RebusSecretariat');
-    const [teamScore, setTeamScore] = useState(0);
-    const [equipeId, setEquipeId] = useState<number | null>(null);
+export function GameProvider({ children }: { children: ReactNode }) {
+    const [currentStep, setCurrentStep] = useState<string>('t0_1');
+    const [isLoaded, setIsLoaded] = useState(false);
+    
+    // Mock/Simple implementation for legacy support (Geoguesseur etc.)
     const [simulatedPlayerId, setSimulatedPlayerId] = useState('p1');
     const [stepProgress, setStepProgress] = useState<Record<string, boolean>>({});
 
-    // Initialisation : Récupérer l'état depuis le serveur
     useEffect(() => {
-        const initGame = async () => {
-            // 1. Récupérer la session
-            const session = getSession();
-            if (!session?.groupCode) return;
+        // 1. Récupérer la session utilisateur (groupe)
+        const session = getSession();
+        const groupCode = session?.groupCode;
 
-            try {
-                // 2. Trouver l'ID équipe
-                const { findEquipeCode, getTeamProgress } = await import("@/services/api");
-                const equipeData = await findEquipeCode(session.groupCode);
+        if (groupCode) {
+            // 2. Utiliser une clé spécifique au groupe pour le localStorage
+            const storageKey = `gameCurrentStep_${groupCode}`;
+            const savedStep = localStorage.getItem(storageKey);
 
-                let eqId: number | null = null;
-                if (Array.isArray(equipeData) && equipeData.length > 0) eqId = equipeData[0].id;
-                else if (equipeData && 'id' in equipeData) eqId = (equipeData as any).id;
-
-                if (eqId) {
-                    setEquipeId(eqId);
-
-                    // 3. Récupérer la progression
-                    try {
-                        const progress = await getTeamProgress(eqId);
-                        if (progress && progress.current_step) {
-                            // Validation basique pour s'assurer que c'est une StepId valide
-                            setCurrentStep(progress.current_step as StepId);
-                        }
-                    } catch (e) {
-                        // Pas de progression ou erreur, on reste sur le défaut
-                        console.log("Pas de progression trouvée, début du jeu.");
-                    }
+            if (savedStep) {
+                // Vérifier si l'étape existe dans la timeline
+                const exists = GAME_TIMELINE.some(s => s.id === savedStep);
+                if (exists) {
+                    setCurrentStep(savedStep);
                 }
-            } catch (e) {
-                console.error("Erreur initGame", e);
-            }
-        };
-        initGame();
-    }, []);
-
-    const goToNextStep = async (nextStep: StepId) => {
-        console.log(`[GameContext] Transitioning from ${currentStep} to ${nextStep}`);
-        setCurrentStep(nextStep);
-        setStepProgress({}); // Reset progress on step change
-
-        // Sauvegarde serveur
-        if (equipeId) {
-            console.log(`[GameContext] Saving progress for team ${equipeId}: step ${nextStep}`);
-            try {
-                const { saveTeamProgress } = await import("@/services/api");
-                // On garde id_lvl à 1 (ou on pourrait le gérer) et on met à jour le current_step
-                const res = await saveTeamProgress(equipeId, undefined, nextStep);
-                console.log(`[GameContext] Save result:`, res);
-            } catch (e) {
-                console.error("Erreur sauvegarde progression", e);
+            } else {
+                // Si pas d'étape sauvegardée pour ce groupe, on commence au début
+                // (C'est implicite car currentStep est initialisé à 't0_1')
+                // On peut éventuellement nettoyer les anciennes clés si nécessaire
             }
         } else {
-            console.error("[GameContext] No equipeId found, cannot save progress!");
+            // Pas de session de groupe, on utilise le comportement par défaut ou on reset
+            // Pour l'instant on garde le comportement par défaut (t0_1)
+        }
+        
+        // Load other states (Legacy support)
+        const savedPlayer = localStorage.getItem('gamePlayerId');
+        if (savedPlayer) setSimulatedPlayerId(savedPlayer);
+        
+        const savedProgress = localStorage.getItem('gameStepProgress');
+        if (savedProgress) setStepProgress(JSON.parse(savedProgress));
+
+        setIsLoaded(true);
+    }, []);
+
+    const goToNextStep = (nextStepId?: string) => {
+        let nextId = nextStepId;
+
+        if (!nextId) {
+            const currentIndex = GAME_TIMELINE.findIndex(s => s.id === currentStep);
+            if (currentIndex !== -1 && currentIndex < GAME_TIMELINE.length - 1) {
+                nextId = GAME_TIMELINE[currentIndex + 1].id;
+            } else {
+                console.log("End of timeline reached");
+                return;
+            }
+        }
+
+        if (nextId) {
+            setCurrentStep(nextId);
+            
+            // Sauvegarder l'étape avec la clé du groupe
+            const session = getSession();
+            if (session?.groupCode) {
+                const storageKey = `gameCurrentStep_${session.groupCode}`;
+                localStorage.setItem(storageKey, nextId);
+            } else {
+                // Fallback si pas de groupe (dev mode sans groupe)
+                localStorage.setItem('gameCurrentStep', nextId);
+            }
         }
     };
 
-    const addScore = (points: number) => {
-        setTeamScore((prev) => prev + points);
+    // Alias for components expecting nextStep()
+    const nextStep = () => goToNextStep();
+
+    const setStep = (stepId: string) => {
+        const exists = GAME_TIMELINE.some(s => s.id === stepId);
+        if (exists) {
+            setCurrentStep(stepId);
+            
+            const session = getSession();
+            if (session?.groupCode) {
+                const storageKey = `gameCurrentStep_${session.groupCode}`;
+                localStorage.setItem(storageKey, stepId);
+            } else {
+                localStorage.setItem('gameCurrentStep', stepId);
+            }
+        }
+    };
+    
+    const validatePlayerStep = (playerId: string) => {
+        setStepProgress(prev => {
+            const newProgress = { ...prev, [playerId]: true };
+            localStorage.setItem('gameStepProgress', JSON.stringify(newProgress));
+            return newProgress;
+        });
     };
 
-    const validatePlayerStep = (playerId: string) => {
-        setStepProgress(prev => ({
-            ...prev,
-            [playerId]: true
-        }));
+    const value = {
+        currentStep,
+        goToNextStep,
+        nextStep,
+        setStep,
+        isLoaded,
+        simulatedPlayerId,
+        stepProgress,
+        validatePlayerStep
     };
 
     return (
-        <GameContext.Provider value={{ currentStep, teamScore, goToNextStep, addScore, simulatedPlayerId, setSimulatedPlayerId, stepProgress, validatePlayerStep }}>
+        <GameStateContext.Provider value={value}>
             {children}
-        </GameContext.Provider>
+        </GameStateContext.Provider>
     );
-};
+}
 
-export const useGameState = () => {
-    const context = useContext(GameContext);
-    if (!context) {
-        throw new Error("useGameState must be used within a GameProvider");
+export function useGameState() {
+    const context = useContext(GameStateContext);
+    if (context === undefined) {
+        throw new Error('useGameState must be used within a GameProvider');
     }
     return context;
-};
+}

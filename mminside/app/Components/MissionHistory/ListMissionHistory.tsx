@@ -18,9 +18,9 @@ const MISSIONS = [
     // mais pour l'instant on garde "Tests de Nolan" pour le bloc 03 ? 
     // Le StepId '03_TestsDeNolan_Intro' marque le début de ce bloc.
     // Pour simplifier, on va lister les étapes principales.
-    { id: '04_Hacking_Absurdia', label: "04. Hacking Protocol" },
-    { id: '05_PireDateLestideau', label: "05. Le Date de Lestideau" },
-    { id: '06_DevinPoids', label: "06. Le Juste Poids" },
+    { id: '05_Hacking_Absurdia', label: "04. Hacking Protocol" },
+    { id: '07_PireDateLestideau', label: "05. Le Date de Lestideau" },
+    { id: '08_DevinPoids', label: "06. Le Juste Poids" },
 ];
 
 export default function ListMissionHistory({ currentStep = '01_RebusSecretariat' }: ListMissionHistoryProps) {
@@ -66,8 +66,8 @@ export default function ListMissionHistory({ currentStep = '01_RebusSecretariat'
 
         if (missionStepId.startsWith('04')) {
             if (currentStep.startsWith('04')) return 'orange';
-            const firstHackIndex = ALL_STEPS.indexOf('04_Hacking_Absurdia');
-            const lastHackIndex = ALL_STEPS.indexOf('04_Hacking_JacquotsBots');
+            const firstHackIndex = ALL_STEPS.indexOf('05_Hacking_Absurdia');
+            const lastHackIndex = ALL_STEPS.indexOf('06_Hacking_JacquotsBots');
             if (currentIndex > lastHackIndex) return 'green';
             if (currentIndex < firstHackIndex) return 'red';
         }

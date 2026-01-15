@@ -40,7 +40,7 @@ const QUESTIONS = [
 ];
 
 export default function ImposteurGame() {
-    const { goToNextStep } = useGameState();
+    const { nextStep } = useGameState();
     const [currentStep, setCurrentStep] = useState(0);
     const [score, setScore] = useState(0);
     const [showError, setShowError] = useState(false);
@@ -86,7 +86,7 @@ export default function ImposteurGame() {
                         </div>
 
                         <Button
-                            onClick={() => goToNextStep('03_TestsDeNolan_Poids')}
+                            onClick={() => nextStep()}
                             className="w-full bg-newGreen hover:bg-[#5aa350] text-white font-bold"
                         >
                             Suite du test

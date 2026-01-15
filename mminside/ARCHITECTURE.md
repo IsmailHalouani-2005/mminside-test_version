@@ -58,7 +58,7 @@ Allez dans `types/game.ts` et ajoutez son ID dans le tableau :
 ```typescript
 export const ALL_STEPS = [
     // ...
-    '05_PireDateLestideau',
+    '07_PireDateLestideau',
     '06_EnigmeFinale', // <--- Ici
     'FIN'
 ] as const;
