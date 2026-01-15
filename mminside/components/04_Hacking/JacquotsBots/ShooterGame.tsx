@@ -81,6 +81,68 @@ class Enemy {
     }
 }
 
+// --- DIALOGUE OVERLAY COMPONENT ---
+interface DialogueOverlayProps {
+    messages: string[];
+    onComplete: () => void;
+}
+
+function DialogueOverlay({ messages, onComplete }: DialogueOverlayProps) {
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [displayedText, setDisplayedText] = useState("");
+    const [isTyping, setIsTyping] = useState(true);
+
+    useEffect(() => {
+        setDisplayedText("");
+        setIsTyping(true);
+        let charIndex = 0;
+        const fullText = messages[currentIndex];
+
+        const interval = setInterval(() => {
+            if (charIndex < fullText.length) {
+                setDisplayedText(prev => prev + fullText[charIndex]);
+                charIndex++;
+            } else {
+                setIsTyping(false);
+                clearInterval(interval);
+            }
+        }, 30); // Speed of typing
+
+        return () => clearInterval(interval);
+    }, [currentIndex, messages]);
+
+    const handleNext = () => {
+        if (isTyping) {
+            // Show all immediately
+            setDisplayedText(messages[currentIndex]);
+            setIsTyping(false);
+        } else {
+            if (currentIndex < messages.length - 1) {
+                setCurrentIndex(prev => prev + 1);
+            } else {
+                onComplete();
+            }
+        }
+    };
+
+    return (
+        <div className="absolute inset-0 bg-black/90 z-[100] flex flex-col justify-end pb-20 px-6 touch-none" onClick={handleNext}>
+            <div className="bg-gray-900 border-2 border-green-500 rounded-lg p-6 max-w-2xl mx-auto w-full relative animate-in slide-in-from-bottom-5 shadow-[0_0_15px_rgba(0,255,0,0.3)]">
+                <div className="absolute -top-3 left-4 bg-black px-2 text-green-500 font-bold border border-green-500 text-xs tracking-widest">
+                    SYSTEM_LOG
+                </div>
+                <p className="text-green-400 font-mono text-lg leading-relaxed whitespace-pre-line">
+                    {displayedText}
+                    <span className="animate-pulse">_</span>
+                </p>
+                <div className="text-right mt-4 text-xs text-green-700 animate-pulse font-mono flex justify-end items-center gap-2">
+                    {isTyping ? "TRANSMISSION..." : <span>TAPER POUR CONTINUER <span className="text-base">▶</span></span>}
+                </div>
+            </div>
+        </div>
+    );
+}
+
 // --- PROXIMITY GAME COMPONENT ---
 interface ProximityGameProps {
     onWin: () => void;
@@ -94,7 +156,7 @@ function ProximityGame({ onWin }: ProximityGameProps) {
     const [isNear, setIsNear] = useState(false);
     const [timeLeft, setTimeLeft] = useState(30);
     const [gameActive, setGameActive] = useState(true);
-    const [statusText, setStatusText] = useState("EN ATTENTE DE CONNEXION...");
+    const [statusText, setStatusText] = useState("RECHERCHE FICHIER...");
     const [statusColor, setStatusColor] = useState("#00ff41");
     const [bgFlash, setBgFlash] = useState(false);
 
@@ -132,7 +194,7 @@ function ProximityGame({ onWin }: ProximityGameProps) {
         setProgress(0);
         setTimeLeft(30);
         setHeat(0);
-        setStatusText("SÉCURITÉ DÉTECTÉE ! RESET...");
+        setStatusText("INTERFÉRENCE DÉTECTÉE ! RECALIBRAGE...");
     }, []);
 
     // Main game loop
@@ -170,13 +232,13 @@ function ProximityGame({ onWin }: ProximityGameProps) {
                     cursorPositionRef.current <= (targetLeftRef.current + 30);
 
                 if (inZone && isNearRef.current && heatRef.current < 95) {
-                    setStatusText("SIPHONAGE...");
+                    setStatusText("TÉLÉCHARGEMENT...");
                     setStatusColor("#00ff41");
                     const newProgress = Math.min(100, prev + 0.35);
 
                     if (newProgress >= 100) {
                         setGameActive(false);
-                        setStatusText("SYSTÈME CRACKÉ !");
+                        setStatusText("FICHIER LOCALISÉ !");
                         if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300]);
                         setTimeout(() => onWin(), 1500);
                         return 100;
@@ -184,10 +246,10 @@ function ProximityGame({ onWin }: ProximityGameProps) {
                     return newProgress;
                 } else {
                     if (heatRef.current >= 95) {
-                        setStatusText("SURCHAUFFE !");
+                        setStatusText("SURCHAUFFE DU SCANNER !");
                         setStatusColor("red");
                     } else {
-                        setStatusText("SIGNAL PERDU");
+                        setStatusText("SIGNAL FAIBLE...");
                         setStatusColor("#008f11");
                     }
                     return Math.max(0, prev - 0.05);
@@ -220,9 +282,8 @@ function ProximityGame({ onWin }: ProximityGameProps) {
         >
             {/* Proximity Area (Touch Zone) */}
             <div
-                className="w-full h-[30%] absolute top-0 flex flex-col items-center justify-center text-center border-b-2"
+                className="w-full h-[30%] absolute top-0 flex flex-col items-center justify-center text-center border-b-2 bg-gradient-to-b from-green-900/10 to-transparent"
                 style={{
-                    backgroundColor: '#0a0a0a',
                     borderColor: '#00ff41'
                 }}
                 onTouchStart={handleTouchStart}
@@ -231,8 +292,8 @@ function ProximityGame({ onWin }: ProximityGameProps) {
                 onMouseUp={handleTouchEnd}
                 onMouseLeave={handleTouchEnd}
             >
-                <div className="text-sm mb-2" style={{ color: '#00ff41' }}>
-                    CAPTEUR DE PROXIMITÉ
+                <div className="text-sm mb-2 font-bold tracking-widest" style={{ color: '#00ff41' }}>
+                    SCANNER ACTIF
                 </div>
                 <div
                     className="text-5xl font-bold mb-2"
@@ -241,13 +302,13 @@ function ProximityGame({ onWin }: ProximityGameProps) {
                         textShadow: timeLeft < 10 ? '0 0 15px #ff0000' : '0 0 15px #00ff41'
                     }}
                 >
-                    {progress >= 100 ? 'WIN' : timeLeft.toFixed(1)}
+                    {progress >= 100 ? '100%' : timeLeft.toFixed(1)}
                 </div>
             </div>
 
             {/* Status Text */}
             <div
-                className="text-base mb-5 h-5 mt-[35%]"
+                className="text-base mb-5 h-5 mt-[35%] font-bold tracking-wider"
                 style={{ color: statusColor }}
             >
                 {statusText}
@@ -255,63 +316,66 @@ function ProximityGame({ onWin }: ProximityGameProps) {
 
             {/* Gauge Container */}
             <div
-                className="w-[85%] h-10 relative border-2"
+                className="w-[85%] h-12 relative border-2 rounded bg-black"
                 style={{
-                    backgroundColor: '#000',
                     borderColor: '#1a1a1a'
                 }}
             >
                 {/* Target Zone */}
                 <div
-                    className="absolute h-full border-l-2 border-r-2 transition-all duration-[1200ms] ease-in-out"
+                    className="absolute h-full border-l-2 border-r-2 transition-all duration-[1200ms] ease-in-out bg-green-500/20"
                     style={{
                         width: '30%',
                         left: `${targetLeft}%`,
-                        backgroundColor: 'rgba(0, 255, 65, 0.2)',
                         borderColor: '#00ff41'
                     }}
                 />
 
                 {/* Progress Bar */}
                 <div
-                    className="h-full"
+                    className="h-full transition-all duration-75"
                     style={{
                         width: `${progress}%`,
                         backgroundColor: '#00ff41',
-                        boxShadow: '0 0 10px #00ff41'
+                        boxShadow: '0 0 15px #00ff41'
                     }}
                 />
 
                 {/* Cursor */}
                 <div
-                    className="absolute w-1 bg-white"
+                    className="absolute w-1 bg-white shadow-[0_0_10px_white]"
                     style={{
-                        height: '50px',
-                        top: '-5px',
+                        height: '60px',
+                        top: '-6px',
                         left: `${cursorPosition}%`
                     }}
                 />
             </div>
 
             {/* Heat Bar */}
-            <div className="w-[85%] mt-5">
+            <div className="w-[85%] mt-6">
+                <div className="flex justify-between text-[10px] text-gray-500 mb-1 uppercase">
+                    <span>Température Scanner</span>
+                    <span>Critique</span>
+                </div>
                 <div
-                    className="w-full h-[5px]"
-                    style={{ backgroundColor: '#200' }}
+                    className="w-full h-[6px] bg-gray-900 rounded-full overflow-hidden"
                 >
                     <div
                         className="h-full transition-all duration-200"
                         style={{
                             width: `${heat}%`,
-                            backgroundColor: '#f00'
+                            backgroundColor: heat > 80 ? '#f00' : '#00ff41',
+                            boxShadow: heat > 80 ? '0 0 10px #f00' : 'none'
                         }}
                     />
                 </div>
             </div>
 
-            <div className="absolute bottom-8 text-center text-xs" style={{ color: '#00ff41' }}>
-                <p className="opacity-70">Maintenez appuyé sur la zone supérieure</p>
-                <p className="opacity-70">pour activer le siphonage</p>
+            <div className="absolute bottom-8 text-center text-xs text-green-500/70 select-none pointer-events-none">
+                <p>Maintenez appuyé sur la zone supérieure</p>
+                <p>pour scanner le disque.</p>
+                <p className="mt-1 text-red-500">Relâchez si surchauffe.</p>
             </div>
         </div>
     );
@@ -499,10 +563,10 @@ function CoreExplorerGame({ onWin }: CoreExplorerGameProps) {
             ctx.strokeRect(w.x, w.y, w.w, w.h);
         });
 
-        // Draw goal (CPU)
-        ctx.fillStyle = '#00ff41';
+        // Draw goal (SSD)
+        ctx.fillStyle = '#4488ff';
         ctx.shadowBlur = 30;
-        ctx.shadowColor = '#00ff41';
+        ctx.shadowColor = '#0088ff';
         ctx.fillRect(goal.x, goal.y, goal.size, goal.size);
         ctx.shadowBlur = 0;
 
@@ -510,7 +574,7 @@ function CoreExplorerGame({ onWin }: CoreExplorerGameProps) {
         ctx.fillStyle = '#000';
         ctx.font = 'bold 16px Courier New';
         ctx.textAlign = 'center';
-        ctx.fillText('CPU', goal.x + goal.size / 2, goal.y + goal.size / 2 + 5);
+        ctx.fillText('SSD', goal.x + goal.size / 2, goal.y + goal.size / 2 + 5);
 
         // Draw sentinels
         ctx.fillStyle = '#ff0000';
@@ -596,18 +660,18 @@ function CoreExplorerGame({ onWin }: CoreExplorerGameProps) {
             {showMenu && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center z-10 text-center" style={{ color: '#00ff41' }}>
                     <h1 className="text-3xl font-bold mb-4" style={{ textShadow: '0 0 10px #00ff41' }}>
-                        CRITICAL INFILTRATION
+                        CARTE MÈRE
                     </h1>
                     <p className="mb-6 text-sm opacity-80">
-                        Évitez les sentinelles rouges.<br />
-                        Atteignez le CPU avant d'être repéré.
+                        Inclinez pour déplacer la sonde.<br />
+                        Atteignez le SSD.
                     </p>
                     <button
                         onClick={startGame}
                         className="px-6 py-3 bg-transparent border-2 text-lg cursor-pointer hover:bg-green-900/30 transition-colors"
                         style={{ borderColor: '#00ff41', color: '#00ff41' }}
                     >
-                        DÉPLOYER LA SONDE
+                        COMMENCER
                     </button>
                 </div>
             )}
@@ -615,7 +679,7 @@ function CoreExplorerGame({ onWin }: CoreExplorerGameProps) {
             {/* UI */}
             {gameRunning && (
                 <div className="absolute top-5 left-5 z-5 font-bold" style={{ color: '#00ff41', textShadow: '0 0 5px #00ff41' }}>
-                    SIGNAL : ÉTABLI | SYSTÈME : SÉCURISÉ
+                    EXPLORATION : ÉTAGE 2
                 </div>
             )}
 
@@ -635,7 +699,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
     const [timeLeft, setTimeLeft] = useState(30.0);
     const [progress, setProgress] = useState(0);
     const [layersWon, setLayersWon] = useState(0);
-    const [statusText, setStatusText] = useState("SCANNER THERMIQUE...");
+    const [statusText, setStatusText] = useState("VÉRIFICATION BIOS...");
     const [statusColor, setStatusColor] = useState("#ff0000");
     const [isPanicMode, setIsPanicMode] = useState(false);
     const [targetAngle, setTargetAngle] = useState(Math.random() * 360);
@@ -665,11 +729,10 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
         return () => window.removeEventListener('deviceorientation', handleOrientation);
     }, []);
 
-    // Mouse fallback for desktop - simulate rotation with mouse X position
+    // Mouse fallback for desktop
     useEffect(() => {
         const handleMouseMove = (e: MouseEvent) => {
             if (!gameActiveRef.current) return;
-            // Map mouse X to 0-360 degrees
             currentAlphaRef.current = (e.clientX / window.innerWidth) * 360;
         };
         window.addEventListener('mousemove', handleMouseMove);
@@ -712,17 +775,17 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
             let diff = Math.abs(((-currentAlphaRef.current % 360) + 360) % 360 - (targetAngleRef.current % 360));
             if (diff > 180) diff = 360 - diff;
 
-            // Precision check (2.5 degrees)
+            // Precision check (8 degrees -> plus facile)
             setProgress(prev => {
                 let newProgress: number;
-                if (diff < 2.5) {
+                if (diff < 8) {
                     newProgress = Math.min(100, prev + 0.8);
-                    setStatusText("TRANSFERT DE DONNÉES...");
+                    setStatusText("DÉVERROUILLAGE...");
                     setStatusColor("#00ff41");
                     if (navigator.vibrate) navigator.vibrate(15);
                 } else {
                     newProgress = Math.max(0, prev - 1.2);
-                    setStatusText("ALERTE : INTERFERENCE !");
+                    setStatusText("LOCKED");
                     setStatusColor("#ff0000");
                 }
 
@@ -736,7 +799,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
                         gameActiveRef.current = false;
                         setGameActive(false);
                         setHasWon(true);
-                        setStatusText("NOYAU COMPROMIS. SUCCÈS.");
+                        setStatusText("ACCÈS AUTORISÉ");
                         setStatusColor("gold");
                         if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300]);
                         setTimeout(() => onWin(), 1500);
@@ -745,7 +808,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
                         // Next layer
                         setTargetAngle(Math.random() * 360);
                         setTimeLeft(prev => prev + 10);
-                        setStatusText(`PALIER ${newLayersWon}/3 COMPLÉTÉ...`);
+                        setStatusText(`NIVEAU ${newLayersWon}/3...`);
                         return 0;
                     }
                 }
@@ -800,8 +863,9 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
                         className="px-8 py-4 bg-red-950 border border-red-600 text-red-500 text-lg cursor-pointer hover:bg-red-900/50 transition-colors"
                         style={{ fontFamily: "'Courier New', monospace" }}
                     >
-                        INFILTRER LE NOYAU
+                        INITIALISER FORÇAGE BIOS
                     </button>
+                    <p className="mt-4 text-xs text-red-500">Tournez-vous pour aligner l'aiguille.</p>
                 </div>
             )}
 
@@ -816,7 +880,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
                             color: hasWon ? 'gold' : (isPanicMode && Math.floor(timeLeft * 10) % 2 === 0 ? '#fff' : '#f00')
                         }}
                     >
-                        {hasWon ? 'WIN' : timeLeft.toFixed(1)}
+                        {hasWon ? 'OPEN' : timeLeft.toFixed(1)}
                     </div>
 
                     {/* Lock Visual */}
@@ -826,7 +890,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
                     >
                         {/* Target Zone */}
                         <div
-                            className="absolute w-1 h-full left-1/2 -ml-0.5"
+                            className="absolute w-2 h-full left-1/2 -ml-1"
                             style={{
                                 background: '#00ff41',
                                 transformOrigin: 'center',
@@ -837,7 +901,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
 
                         {/* Needle */}
                         <div
-                            className="absolute w-0.5 bg-white"
+                            className="absolute w-1 bg-white"
                             style={{
                                 height: '110px',
                                 bottom: '50%',
@@ -856,7 +920,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-64 h-1.5 mt-4" style={{ background: '#200' }}>
+                    <div className="w-64 h-2 mt-4" style={{ background: '#200' }}>
                         <div
                             className="h-full transition-all duration-100"
                             style={{
@@ -869,7 +933,7 @@ function MagneticLockGame({ onWin }: MagneticLockGameProps) {
 
                     {/* Layer indicator */}
                     <div className="mt-4 text-xs" style={{ color: '#555' }}>
-                        LAYER {layersWon + 1}/3 - CRITICAL - UNSTABLE SIGNAL
+                        SECURITÉ {layersWon + 1}/3
                     </div>
                 </>
             )}
@@ -881,10 +945,16 @@ export default function ShooterGame() {
     const { goToNextStep } = useGameState();
 
     // UI State - All game phases
+    // Phases: menu -> capture -> playing (shooter) -> magnetic -> explorer -> proximity
     const [gameState, setGameState] = useState<'menu' | 'capture' | 'playing' | 'gameover' | 'win' | 'proximity' | 'proximityWin' | 'explorer' | 'explorerWin' | 'magnetic' | 'magneticWin'>('menu');
     const [score, setScore] = useState(0);
     const [health, setHealth] = useState(100);
     const [faceImage, setFaceImage] = useState<HTMLImageElement | null>(null);
+
+    // Dialogue State
+    const [showDialogue, setShowDialogue] = useState(false);
+    const [dialogueScript, setDialogueScript] = useState<string[]>([]);
+    const [onDialogueComplete, setOnDialogueComplete] = useState<() => void>(() => { });
 
     // Refs for Game Loop
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -1068,17 +1138,26 @@ export default function ShooterGame() {
 
     // --- ACTIONS ---
     const startCamera = async () => {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-            if (videoRef.current) {
-                videoRef.current.srcObject = stream;
-                setGameState('capture');
+        // Trigger Intro Dialogue first
+        setDialogueScript([
+            "INTRUSION DÉTECTÉE : PC DE LESTIDEAU.",
+            "PARE-FEU ACTIF : TYPE 'DRONE'.",
+            "NEUTRALISEZ 10 DRONES POUR OBTENIR UN ACCÈS."
+        ]);
+        setOnDialogueComplete(() => async () => {
+            setShowDialogue(false);
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+                if (videoRef.current) {
+                    videoRef.current.srcObject = stream;
+                    setGameState('capture');
+                }
+            } catch (err) {
+                console.error("Camera Error", err);
+                startGame();
             }
-        } catch (err) {
-            console.error("Camera Error", err);
-            // Skip capture if error
-            startGame();
-        }
+        });
+        setShowDialogue(true);
     };
 
     const captureFrame = () => {
@@ -1137,14 +1216,90 @@ export default function ShooterGame() {
         bulletsRef.current.push(new Bullet(width / 2, height / 2, x, y));
     };
 
-    // Handler for when proximity game is won
+    // --- GAME FLOW HANDLERS WITH DIALOGUES ---
+
+    // 1. End of Shooter (Win) -> Handled in render 'win' state button
+
+    // 2. Start Magnetic (replaces Proximity transition)
+    const startMagnetic = () => {
+        setDialogueScript([
+            "PARE-FEU NEUTRALISÉ. ACCÈS SYSTÈME OBTENU.",
+            "ATTENTION : BIOS VERROUILLÉ PAR SÉCURITÉ MAGNÉTIQUE.",
+            "UTILISEZ LE GYROSCOPE POUR FORCER LE VERROU."
+        ]);
+        setOnDialogueComplete(() => () => {
+            setShowDialogue(false);
+            setGameState('magnetic');
+        });
+        setShowDialogue(true);
+    };
+
+    // 3. End Magnetic (Win) -> Start Explorer
+    const handleMagneticWin = () => {
+        setGameState('magneticWin');
+    };
+
+    const startExplorer = () => {
+        setDialogueScript([
+            "ACCÈS BIOS : AUTORISÉ.",
+            "VOUS ÊTES MAINTENANT DANS LA CARTE MÈRE.",
+            "FRAYEZ-VOUS UN CHEMIN JUSQU'AU DISQUE SSD.",
+            "ÉVITEZ LES IMPULSIONS ÉLECTRIQUES."
+        ]);
+        setOnDialogueComplete(() => () => {
+            setShowDialogue(false);
+            setGameState('explorer');
+        });
+        setShowDialogue(true);
+    };
+
+    // 4. End Explorer (Win) -> Start Proximity
+    const handleExplorerWin = () => {
+        setGameState('explorerWin');
+    };
+
+    const startProximity = () => {
+        setDialogueScript([
+            "DISQUE SSD ATTEINT.",
+            "RECHERCHE DU FICHIER 'LECAIS.TXT' EN COURS...",
+            "UTILISEZ LE SCANNER DE PROXIMITÉ POUR LE LOCALISER.",
+            "NAVIGUEZ À L'AVEUGLE."
+        ]);
+        setOnDialogueComplete(() => () => {
+            setShowDialogue(false);
+            setGameState('proximity');
+        });
+        setShowDialogue(true);
+    };
+
+
+    // 5. End Proximity (Win) -> Transition to Next Step
     const handleProximityWin = () => {
         setGameState('proximityWin');
     };
 
+    const finishMission = () => {
+        setDialogueScript([
+            "FICHIER RÉCUPÉRÉ AVEC SUCCÈS.",
+            "CONTENU DÉCHIFFRÉ : DATE DU PIRE RENDEZ-VOUS.",
+            "DÉCONNEXION DU SYSTÈME..."
+        ]);
+        setOnDialogueComplete(() => () => {
+            setShowDialogue(false);
+            goToNextStep('05_PireDateLestideau');
+        });
+        setShowDialogue(true);
+    };
+
+
     return (
         <DebugWrapper title="04.2 Jacquots Bots (Face Raiders)" nextStep="05_PireDateLestideau">
             <div className="relative w-full h-full min-h-[500px] bg-black overflow-hidden rounded-xl border border-gray-800">
+
+                {/* DIALOGUE OVERLAY */}
+                {showDialogue && (
+                    <DialogueOverlay messages={dialogueScript} onComplete={onDialogueComplete} />
+                )}
 
                 {/* MENU */}
                 {gameState === 'menu' && (
@@ -1185,13 +1340,61 @@ export default function ShooterGame() {
                     </div>
                 )}
 
-                {/* WINNER - First game completed, transition to proximity game */}
+                {/* WINNER (SHOOTER) -> GO TO MAGNETIC */}
                 {gameState === 'win' && (
                     <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
                         <h2 className="text-5xl font-black text-white mb-4">PHASE 1 COMPLÈTE !</h2>
-                        <p className="text-green-200 text-xl mb-8">Accès partiel obtenu. Lancez le siphonage des données...</p>
-                        <Button onClick={() => setGameState('proximity')} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
-                            ⚡ Lancer le siphonage ➡️
+                        <p className="text-green-200 text-xl mb-8">Accès initial obtenu.</p>
+                        <Button onClick={startMagnetic} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
+                            🔒 Déverrouiller le BIOS ➡️
+                        </Button>
+                    </div>
+                )}
+
+                {/* MAGNETIC LOCK GAME */}
+                {gameState === 'magnetic' && (
+                    <div className="absolute inset-0 z-30">
+                        <MagneticLockGame onWin={handleMagneticWin} />
+                        <button
+                            onClick={handleMagneticWin}
+                            className="absolute bottom-4 right-4 z-50 px-3 py-1 bg-gray-800/80 text-gray-400 text-xs rounded hover:bg-gray-700 hover:text-white"
+                        >
+                            ⏭️ Skip
+                        </button>
+                    </div>
+                )}
+
+                {/* MAGNETIC WIN -> GO TO EXPLORER */}
+                {gameState === 'magneticWin' && (
+                    <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
+                        <h2 className="text-5xl font-black text-white mb-4">PHASE 2 COMPLÈTE !</h2>
+                        <p className="text-green-200 text-xl mb-8">BIOS déverrouillé.</p>
+                        <Button onClick={startExplorer} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
+                            🎯 Explorer la carte mère ➡️
+                        </Button>
+                    </div>
+                )}
+
+                {/* EXPLORER GAME */}
+                {gameState === 'explorer' && (
+                    <div className="absolute inset-0 z-30">
+                        <CoreExplorerGame onWin={handleExplorerWin} />
+                        <button
+                            onClick={handleExplorerWin}
+                            className="absolute bottom-4 right-4 z-50 px-3 py-1 bg-gray-800/80 text-gray-400 text-xs rounded hover:bg-gray-700 hover:text-white"
+                        >
+                            ⏭️ Skip
+                        </button>
+                    </div>
+                )}
+
+                {/* EXPLORER WIN -> GO TO PROXIMITY */}
+                {gameState === 'explorerWin' && (
+                    <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
+                        <h2 className="text-5xl font-black text-white mb-4">PHASE 3 COMPLÈTE !</h2>
+                        <p className="text-green-200 text-xl mb-8">Disque SSD atteint.</p>
+                        <Button onClick={startProximity} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
+                            ⚡ Scanner les fichiers ➡️
                         </Button>
                     </div>
                 )}
@@ -1201,7 +1404,7 @@ export default function ShooterGame() {
                     <div className="absolute inset-0 z-30">
                         <ProximityGame onWin={handleProximityWin} />
                         <button
-                            onClick={() => setGameState('proximityWin')}
+                            onClick={handleProximityWin}
                             className="absolute bottom-4 right-4 z-50 px-3 py-1 bg-gray-800/80 text-gray-400 text-xs rounded hover:bg-gray-700 hover:text-white"
                         >
                             ⏭️ Skip
@@ -1209,61 +1412,13 @@ export default function ShooterGame() {
                     </div>
                 )}
 
-                {/* PROXIMITY WIN - Transition to explorer game */}
+                {/* PROXIMITY WIN (FINAL) -> FINISH */}
                 {gameState === 'proximityWin' && (
                     <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
-                        <h2 className="text-5xl font-black text-white mb-4">PHASE 2 COMPLÈTE !</h2>
-                        <p className="text-green-200 text-xl mb-8">Données siphonnées. Infiltrez le noyau système...</p>
-                        <Button onClick={() => setGameState('explorer')} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
-                            🎯 Infiltrer le noyau ➡️
-                        </Button>
-                    </div>
-                )}
-
-                {/* EXPLORER GAME */}
-                {gameState === 'explorer' && (
-                    <div className="absolute inset-0 z-30">
-                        <CoreExplorerGame onWin={() => setGameState('explorerWin')} />
-                        <button
-                            onClick={() => setGameState('explorerWin')}
-                            className="absolute bottom-4 right-4 z-50 px-3 py-1 bg-gray-800/80 text-gray-400 text-xs rounded hover:bg-gray-700 hover:text-white"
-                        >
-                            ⏭️ Skip
-                        </button>
-                    </div>
-                )}
-
-                {/* EXPLORER WIN - Transition to magnetic game */}
-                {gameState === 'explorerWin' && (
-                    <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
-                        <h2 className="text-5xl font-black text-white mb-4">PHASE 3 COMPLÈTE !</h2>
-                        <p className="text-green-200 text-xl mb-8">Noyau infiltré. Neutralisez le verrou magnétique...</p>
-                        <Button onClick={() => setGameState('magnetic')} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
-                            🔒 Cracker le verrou ➡️
-                        </Button>
-                    </div>
-                )}
-
-                {/* MAGNETIC LOCK GAME */}
-                {gameState === 'magnetic' && (
-                    <div className="absolute inset-0 z-30">
-                        <MagneticLockGame onWin={() => setGameState('magneticWin')} />
-                        <button
-                            onClick={() => setGameState('magneticWin')}
-                            className="absolute bottom-4 right-4 z-50 px-3 py-1 bg-gray-800/80 text-gray-400 text-xs rounded hover:bg-gray-700 hover:text-white"
-                        >
-                            ⏭️ Skip
-                        </button>
-                    </div>
-                )}
-
-                {/* MAGNETIC WIN - All games completed */}
-                {gameState === 'magneticWin' && (
-                    <div className="absolute inset-0 bg-green-900/90 flex flex-col items-center justify-center z-20 animate-in zoom-in">
-                        <h2 className="text-5xl font-black text-white mb-4">🎉 SYSTÈME CRACKÉ ! 🎉</h2>
-                        <p className="text-green-200 text-xl mb-8">Accès Root total obtenu. Lestideau est maintenant vulnérable.</p>
-                        <Button onClick={() => goToNextStep('05_PireDateLestideau')} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
-                            Poursuivre la traque ➡️
+                        <h2 className="text-5xl font-black text-white mb-4">🎉 SYSTÈME COMPROMIS ! 🎉</h2>
+                        <p className="text-green-200 text-xl mb-8">Fichier 'Pire Date' récupéré.</p>
+                        <Button onClick={finishMission} className="bg-white text-green-900 font-bold text-xl py-4 px-8 hover:bg-gray-100">
+                            📂 Lire les données ➡️
                         </Button>
                     </div>
                 )}
