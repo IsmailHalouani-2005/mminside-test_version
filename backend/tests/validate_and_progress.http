@@ -1,0 +1,47 @@
+### Test de la fonction "Smart Validation" (validateAndProgress)
+
+### Scénario : Joueur 1 termine la manche 2 du niveau 3
+
+### 1. Validation + Vérification automatique (Équipe incomplète)
+POST http://localhost:8000/api_v2.php/gameplay/validateAndProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_e=1&id_lvl=3&step=2&score=100
+
+###
+
+### 2. Validation + Vérification automatique (Équipe complète)
+# Après que tous les joueurs aient validé
+POST http://localhost:8000/api_v2.php/gameplay/validateAndProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_j=4&id_e=1&id_lvl=3&step=2&score=95
+
+###
+
+### Réponse attendue si INCOMPLET (pas tout le monde a fini):
+# {
+#   "status": true,
+#   "data": {
+#     "complete": false,
+#     "validated": 2,
+#     "required": 4,
+#     "missing": [
+#       { "id": 3, "nom": "Joueur3" },
+#       { "id": 4, "nom": "Joueur4" }
+#     ]
+#   },
+#   "msg": "Validation et vérification effectuées"
+# }
+
+### Réponse attendue si COMPLET (tout le monde a fini):
+# {
+#   "status": true,
+#   "data": {
+#     "complete": true,
+#     "validated": 4,
+#     "required": 4,
+#     "missing": []
+#   },
+#   "msg": "Validation et vérification effectuées"
+# }

@@ -104,6 +104,21 @@ class Gameplay extends Model
         return $result ? (int) $result['num_step'] : 1;
     }
 
+    // Fonction "intelligente" : Valider + Vérifier + Progresser automatiquement
+    public function validateAndProgress($id_j, $id_e, $id_lvl, $step, $score)
+    {
+        // 1. Valider la manche du joueur
+        $this->validateStep($id_j, $id_lvl, $step, $score);
+
+        // 2. Vérifier si toute l'équipe a fini cette manche
+        $check = $this->checkStepCompletion($id_e, $id_lvl, $step);
+
+        // 3. Retourner l'état de synchronisation
+        // Note: La progression automatique (changement de manche/niveau) 
+        // est gérée côté frontend pour plus de flexibilité
+        return $check;
+    }
+
     // Vérifier si toute l'équipe a terminé un niveau
     public function checkTeamLevelCompletion($id_e, $id_lvl)
     {

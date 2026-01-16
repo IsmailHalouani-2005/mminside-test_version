@@ -64,6 +64,7 @@ $router->add('GET', '/gameplay/teamProgress', 'GameplayController', 'teamProgres
 $router->add('POST', '/gameplay/updateTeamProgress', 'GameplayController', 'updateTeamProgress');
 $router->add('POST', '/gameplay/updatePlayerProgress', 'GameplayController', 'updatePlayerProgress');
 $router->add('POST', '/gameplay/validate', 'GameplayController', 'validate');
+$router->add('POST', '/gameplay/validateAndProgress', 'GameplayController', 'validateAndProgress');
 $router->add('GET', '/gameplay/scores', 'GameplayController', 'scores');
 $router->add('GET', '/gameplay/checkCompletion', 'GameplayController', 'checkCompletion');
 $router->add('GET', '/gameplay/checkStepCompletion', 'GameplayController', 'checkStepCompletion');

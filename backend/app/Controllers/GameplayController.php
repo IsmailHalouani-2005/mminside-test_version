@@ -123,6 +123,26 @@ class GameplayController extends Controller
         }
     }
 
+    public function validateAndProgress()
+    {
+        if (isset($_POST["id_j"]) && isset($_POST["id_e"]) && isset($_POST["id_lvl"]) && isset($_POST["step"]) && isset($_POST["score"])) {
+            try {
+                $result = $this->gameplayModel->validateAndProgress(
+                    $_POST['id_j'],
+                    $_POST['id_e'],
+                    $_POST['id_lvl'],
+                    $_POST['step'],
+                    $_POST['score']
+                );
+                $this->sendSuccess($result, "Validation et vérification effectuées");
+            } catch (Exception $e) {
+                $this->sendError("Erreur validation/progression: " . $e->getMessage());
+            }
+        } else {
+            $this->sendError("Paramètres manquants (id_j, id_e, id_lvl, step, score)");
+        }
+    }
+
     public function checkLevel()
     {
         // Prend JSON body aussi au cas où

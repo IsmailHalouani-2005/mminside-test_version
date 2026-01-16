@@ -6,15 +6,33 @@ La synchronisation d'équipe est **optionnelle** et **à la carte**. Tu décides
 
 ---
 
-## 📦 Fonction Disponible
+## 📦 Fonctions Disponibles
+
+### Option 1 : Smart Validation (Recommandé) ⭐
 
 ```typescript
-import { checkStepCompletion } from '@/services/api';
+import { validateAndProgress } from '@/services/api';
 
+const result = await validateAndProgress(playerId, equipeId, levelId, stepNumber, score);
+```
+
+**Avantage** : Fait tout en un seul appel (validation + vérification)
+
+### Option 2 : Validation Manuelle
+
+```typescript
+import { validateStep, checkStepCompletion } from '@/services/api';
+
+// 1. Valider
+await validateStep(playerId, levelId, stepNumber, score);
+
+// 2. Vérifier
 const result = await checkStepCompletion(equipeId, levelId, stepNumber);
 ```
 
-### Réponse
+**Avantage** : Plus de contrôle granulaire
+
+### Réponse (identique pour les 2 options)
 ```typescript
 {
   complete: boolean,        // true si tout le monde a fini
