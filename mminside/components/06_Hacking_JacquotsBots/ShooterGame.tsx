@@ -100,8 +100,10 @@ function DialogueOverlay({ messages, onComplete }: DialogueOverlayProps) {
 
         const interval = setInterval(() => {
             if (charIndex < fullText.length) {
-                setDisplayedText(prev => prev + fullText[charIndex]);
+                // Capture the character BEFORE updating state to avoid closure issues
+                const currentChar = fullText[charIndex];
                 charIndex++;
+                setDisplayedText(prev => prev + currentChar);
             } else {
                 setIsTyping(false);
                 clearInterval(interval);
