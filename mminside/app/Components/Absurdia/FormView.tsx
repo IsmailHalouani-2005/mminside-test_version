@@ -1,5 +1,6 @@
 import { Card, Button, Overlay, FormViewProps } from "./UI";
 import { useRouter } from "next/navigation";
+import {useGameState} from "@/hooks/useGameState";
 
 export function FormView({
     agree,
@@ -14,12 +15,12 @@ export function FormView({
     cookieOpen,
     captchaOpen,
     formSent,
-    routerPush,
     userName,
     setUserName,
     userTime,
     setUserTime
 }: FormViewProps) {
+    const { goToNextStep } = useGameState();
     return (
         <main className="min-h-screen relative overflow-hidden flex flex-col pt-8 px-6" style={{ backgroundColor: "var(--background)" }}>
             <div className="z-10 relative">
@@ -106,7 +107,7 @@ export function FormView({
                             {!formSent ? (
                                 <span className="opacity-50 line-through cursor-not-allowed decoration-red-500" title="Envoie le formulaire d'abord">CONTINUER</span>
                             ) : (
-                                <button onClick={() => routerPush("/jeu/etape4/jackoBot")} className="text-(--color-newRed) font-bold underline animate-pulse">
+                                <button onClick={() => goToNextStep('06_Hacking_JacquotsBots')} className="text-(--color-newRed) font-bold underline animate-pulse">
                                     CONTINUER
                                 </button>
                             )}

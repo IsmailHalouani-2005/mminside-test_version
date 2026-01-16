@@ -12,6 +12,7 @@ import { saveSession } from "@/lib/session";
 
 export default function NouveauGroupePage() {
     const [prenom, setPrenom] = useState("");
+    const [equipeName, setEquipeName] = useState("");
     const [loading, setLoading] = useState(false);
     const router = useRouter();
 
@@ -21,7 +22,7 @@ export default function NouveauGroupePage() {
 
         try {
             const gamemasterID = await createJoueur(prenom);
-            const newEquipeID = await createEquipe(prenom, gamemasterID);
+            const newEquipeID = await createEquipe(equipeName, gamemasterID);
             await addExistantJoueurEquipe(gamemasterID, newEquipeID)
             const newEquipe: Equipe = await selectEquipe(newEquipeID);
 
@@ -83,12 +84,22 @@ export default function NouveauGroupePage() {
                         className="w-full rounded-[15px] bg-input_bg px-6 py-4 text-sm text-foreground shadow-md placeholder:text-placeholder_color focus:outline-none disabled:opacity-50"
                     />
 
+                    <InputText
+                        disabled={loading}
+                        type="text"
+                        placeholder="Nom de l'Équipe"
+                        value={equipeName}
+                        onChange={(e) => setEquipeName(e.target.value)}
+                        required
+                        className="w-full rounded-[15px] bg-input_bg px-6 py-4 text-sm text-foreground shadow-md placeholder:text-placeholder_color focus:outline-none disabled:opacity-50"
+                    />
+
                     <Button
                         type="submit"
                         variant="primary"
                         className="w-full"
                         isLoading={loading}
-                        disabled={!prenom}
+                        disabled={!prenom || !equipeName}
                     >
                         {loading ? "CRÉATION..." : "CRÉER LE GROUPE"}
                     </Button>
