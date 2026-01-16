@@ -95,6 +95,34 @@ class GameplayController extends Controller
         }
     }
 
+    public function checkCompletion()
+    {
+        if (isset($_GET["id_e"]) && isset($_GET["id_lvl"])) {
+            try {
+                $result = $this->gameplayModel->checkTeamLevelCompletion($_GET['id_e'], $_GET['id_lvl']);
+                $this->sendSuccess($result, "Vérification de complétion du niveau");
+            } catch (Exception $e) {
+                $this->sendError("Erreur vérification: " . $e->getMessage());
+            }
+        } else {
+            $this->sendError("Paramètres manquants (id_e, id_lvl)");
+        }
+    }
+
+    public function checkStepCompletion()
+    {
+        if (isset($_GET["id_e"]) && isset($_GET["id_lvl"]) && isset($_GET["step"])) {
+            try {
+                $result = $this->gameplayModel->checkStepCompletion($_GET['id_e'], $_GET['id_lvl'], $_GET['step']);
+                $this->sendSuccess($result, "Vérification de complétion de la step");
+            } catch (Exception $e) {
+                $this->sendError("Erreur vérification step: " . $e->getMessage());
+            }
+        } else {
+            $this->sendError("Paramètres manquants (id_e, id_lvl, step)");
+        }
+    }
+
     public function checkLevel()
     {
         // Prend JSON body aussi au cas où

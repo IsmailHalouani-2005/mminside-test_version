@@ -94,6 +94,99 @@ class Gameplay extends Model
         return $this->fetchAll($sql, [':id_e' => $id_e, ':id_lvl' => $id_lvl]);
     }
 
+    // --- VÉRIFICATION COMPLETION ÉQUIPE ---
+
+    // Récupérer le nombre de steps attendus pour un niveau
+    private function getStepCountForLevel($id_lvl)
+    {
+        $sql = "SELECT num_step FROM EtapeLvl WHERE id = :id_lvl";
+        $result = $this->fetchOne($sql, [':id_lvl' => $id_lvl]);
+        return $result ? (int) $result['num_step'] : 1;
+    }
+
+    // Vérifier si toute l'équipe a terminé un niveau
+    public function checkTeamLevelCompletion($id_e, $id_lvl)
+    {
+        // 1. Récupérer le nombre de steps attendus pour ce niveau
+        $expectedSteps = $this->getStepCountForLevel($id_lvl);
+
+        // 2. Vérifier chaque joueur de l'équipe
+        $sql = "SELECT 
+                    j.id, 
+                    j.nom,
+                    COUNT(DISTINCT v.step) as steps_valides
+                FROM Joueur j
+                JOIN EquipeJoueurs ej ON j.id = ej.id_j
+                LEFT JOIN validate v ON j.id = v.id_j AND v.id_lvl = :id_lvl
+                WHERE ej.id_e = :id_e
+                GROUP BY j.id, j.nom";
+
+        $results = $this->fetchAll($sql, [':id_e' => $id_e, ':id_lvl' => $id_lvl]);
+
+        // 3. Identifier les joueurs qui n'ont pas fini
+        $missing = [];
+        foreach ($results as $player) {
+            if ($player['steps_valides'] < $expectedSteps) {
+                $missing[] = [
+                    'id' => $player['id'],
+                    'nom' => $player['nom'],
+                    'progress' => $player['steps_valides'] . '/' . $expectedSteps
+                ];
+            }
+        }
+
+        return [
+            'complete' => empty($missing),
+            'missing' => $missing,
+            'expected_steps' => $expectedSteps,
+            'total_players' => count($results)
+        ];
+    }
+
+    // Vérifier si toute l'équipe a terminé une STEP spécifique (Sync Lock)
+    public function checkStepCompletion($id_e, $id_lvl, $step)
+    {
+        // 1. Compter le nombre de joueurs dans l'équipe
+        $sqlTeamSize = "SELECT COUNT(*) as team_size FROM EquipeJoueurs WHERE id_e = :id_e";
+        $teamSizeResult = $this->fetchOne($sqlTeamSize, [':id_e' => $id_e]);
+        $teamSize = $teamSizeResult ? (int) $teamSizeResult['team_size'] : 0;
+
+        // 2. Compter combien de joueurs ont validé cette step
+        $sqlValidated = "SELECT COUNT(DISTINCT v.id_j) as validated_count
+                         FROM validate v
+                         JOIN EquipeJoueurs ej ON v.id_j = ej.id_j
+                         WHERE ej.id_e = :id_e AND v.id_lvl = :id_lvl AND v.step = :step";
+
+        $validatedResult = $this->fetchOne($sqlValidated, [
+            ':id_e' => $id_e,
+            ':id_lvl' => $id_lvl,
+            ':step' => $step
+        ]);
+        $validatedCount = $validatedResult ? (int) $validatedResult['validated_count'] : 0;
+
+        // 3. Identifier qui n'a pas encore validé
+        $sqlMissing = "SELECT j.id, j.nom
+                       FROM Joueur j
+                       JOIN EquipeJoueurs ej ON j.id = ej.id_j
+                       LEFT JOIN validate v ON j.id = v.id_j AND v.id_lvl = :id_lvl AND v.step = :step
+                       WHERE ej.id_e = :id_e AND v.id IS NULL";
+
+        $missing = $this->fetchAll($sqlMissing, [
+            ':id_e' => $id_e,
+            ':id_lvl' => $id_lvl,
+            ':step' => $step
+        ]);
+
+        return [
+            'complete' => $validatedCount >= $teamSize && $teamSize > 0,
+            'validated' => $validatedCount,
+            'required' => $teamSize,
+            'missing' => array_map(function ($player) {
+                return ['id' => $player['id'], 'nom' => $player['nom']];
+            }, $missing)
+        ];
+    }
+
     // Vérifier si le niveau est complété pour toute l'équipe
     public function checkLevelStatus($id_e, $id_lvl)
     {

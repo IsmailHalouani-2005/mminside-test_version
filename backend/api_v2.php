@@ -64,7 +64,10 @@ $router->add('GET', '/gameplay/teamProgress', 'GameplayController', 'teamProgres
 $router->add('POST', '/gameplay/updateTeamProgress', 'GameplayController', 'updateTeamProgress');
 $router->add('POST', '/gameplay/updatePlayerProgress', 'GameplayController', 'updatePlayerProgress');
 $router->add('POST', '/gameplay/validate', 'GameplayController', 'validate');
-$router->add('GET', '/gameplay/scores', 'GameplayController', 'scores');      // ?id_e=...&id_lvl=...
+$router->add('GET', '/gameplay/scores', 'GameplayController', 'scores');
+$router->add('GET', '/gameplay/checkCompletion', 'GameplayController', 'checkCompletion');
+$router->add('GET', '/gameplay/checkStepCompletion', 'GameplayController', 'checkStepCompletion');
+// ?id_e=...&id_lvl=...
 $router->add('POST', '/gameplay/checkLevel', 'GameplayController', 'checkLevel');
 
 // Note: Les routes 'validate' et 'scores' (présentes dans l'ancienne API) 

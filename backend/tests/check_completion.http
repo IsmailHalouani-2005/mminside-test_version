@@ -1,0 +1,43 @@
+### Test de vérification de complétion d'équipe
+
+### 1. Vérifier si l'équipe 1 a terminé le niveau 3 (MMI Explorer)
+GET http://localhost:8000/api_v2.php/gameplay/checkCompletion?id_e=1&id_lvl=3
+Accept: application/json
+
+###
+
+### 2. Vérifier si l'équipe 1 a terminé le niveau 2 (Geoguesseur)
+GET http://localhost:8000/api_v2.php/gameplay/checkCompletion?id_e=1&id_lvl=2
+Accept: application/json
+
+###
+
+### Réponse attendue si INCOMPLET:
+# {
+#   "status": true,
+#   "data": {
+#     "complete": false,
+#     "missing": [
+#       {
+#         "id": 2,
+#         "nom": "JoueurLambda",
+#         "progress": "1/3"
+#       }
+#     ],
+#     "expected_steps": 3,
+#     "total_players": 2
+#   },
+#   "msg": "Vérification de complétion du niveau"
+# }
+
+### Réponse attendue si COMPLET:
+# {
+#   "status": true,
+#   "data": {
+#     "complete": true,
+#     "missing": [],
+#     "expected_steps": 3,
+#     "total_players": 2
+#   },
+#   "msg": "Vérification de complétion du niveau"
+# }
