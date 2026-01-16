@@ -1,0 +1,153 @@
+### SCÉNARIO COMPLET (Conforme au narratif)
+### Ce fichier teste TOUTES les étapes du jeu, de l'intro à la fin.
+
+### ----------------------------------------------------------------------
+### 0. SETUP (Création de l'équipe et des joueurs)
+### ----------------------------------------------------------------------
+
+### A. Créer le Gamemaster (Joueur 1)
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=NolanGM
+
+### B. Créer l'équipe (Code court "TEST" pour éviter l'erreur SQL)
+POST http://localhost:8000/api_v2.php/equipe/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=EquipeScenario&gamemaster=1&code=TEST
+
+### C. Ajouter un 2ème joueur
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=JoueurLambda
+
+### D. Ajouter Joueur 2 à l'équipe 1
+POST http://localhost:8000/api_v2.php/equipe/addPlayer
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_j=2
+
+### ----------------------------------------------------------------------
+### 1. NIVEAU 1 : LE RÉBUS (Automatique à la création)
+### ----------------------------------------------------------------------
+
+### Vérifier qu'on est bien au niveau 1
+GET http://localhost:8000/api_v2.php/gameplay/teamProgress?id_e=1
+Accept: application/json
+
+### (Optionnel) Valider le score du rébus (Step 1)
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=1&step=1&score=100
+
+### ----------------------------------------------------------------------
+### PASSAGE AU NIVEAU 2 : GEOGUESSEUR
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=2&current_step=02_Geoguesseur
+
+### ----------------------------------------------------------------------
+### 2. NIVEAU 2 : GEOGUESSEUR (2 Manches : Recherche + Code)
+### ----------------------------------------------------------------------
+
+### Valider Manche 1 (Recherche)
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=2&step=1&score=50
+
+### Valider Manche 2 (Code Commun)
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=2&step=2&score=50
+
+### ----------------------------------------------------------------------
+### PASSAGE AU NIVEAU 3 : MMI EXPLORER (Nolan)
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=3&current_step=03_TestsDeNolan_MMIExplorer
+
+### ----------------------------------------------------------------------
+### 3. NIVEAU 3 : MMI EXPLORER (3 Sessions de secouage)
+### ----------------------------------------------------------------------
+
+### Session 1
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=3&step=1&score=120
+
+### Session 2
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=3&step=2&score=130
+
+### Session 3
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=3&step=3&score=140
+
+### ----------------------------------------------------------------------
+### PASSAGE AU NIVEAU 4 : TESTS PHOTO
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=4&current_step=04_TestsDeNolan_Photo
+
+### ----------------------------------------------------------------------
+### 4. NIVEAU 4 : TESTS PHOTO (3 Épreuves)
+### ----------------------------------------------------------------------
+### Epreuve 1 (Caméra), Epreuve 2 (Gyro), Epreuve 3 (Tiers)
+POST http://localhost:8000/api_v2.php/gameplay/validate
+Content-Type: application/x-www-form-urlencoded
+
+id_j=1&id_lvl=4&step=1&score=10
+
+### ----------------------------------------------------------------------
+### PASSAGE AU NIVEAU 5 : DEVINE POIDS
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=5&current_step=05_DevinePoids
+
+### ----------------------------------------------------------------------
+### PASSAGE AU NIVEAU 6 : INFILTRATION (JACQUOTS BOTS)
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=6&current_step=06_Hacking_JacquotsBots
+
+### ----------------------------------------------------------------------
+### PASSAGE AU NIVEAU 7 : PIRE DATE (QUIZZ)
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=7&current_step=07_PireDateLestideau
+
+### ----------------------------------------------------------------------
+### FIN DU JEU
+### ----------------------------------------------------------------------
+POST http://localhost:8000/api_v2.php/gameplay/updateTeamProgress
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_lvl=8&current_step=FIN
+
+### ----------------------------------------------------------------------
+### VÉRIFICATION FINALE
+### ----------------------------------------------------------------------
+GET http://localhost:8000/api_v2.php/gameplay/teamProgress?id_e=1
+Accept: application/json

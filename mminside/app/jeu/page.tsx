@@ -9,13 +9,14 @@ import TeamSyncButton from '@/components/shared/TeamSyncButton';
 // Import des composants d'étape
 import RebusContainer from '@/components/01_RebusSecretariat/RebusContainer';
 import GeoguesseurContainer from '@/components/02_Geoguesseur/GeoguesseurContainer';
-import IntroNolan from '@/components/03_TestsDeNolan/IntroNolan';
-import ShakeGame from '@/components/03_TestsDeNolan/MMIExplorer/ShakeGame';
-import ImposteurGame from '@/components/03_TestsDeNolan/QuiEstLimposteur/ImposteurGame';
-import MazeGame from '@/components/04_Hacking/Absurdia/MazeGame';
+// IntroNolan n'existe pas dans les dossiers
+// import IntroNolan from '@/components/03_TestsDeNolan/IntroNolan';
+import ShakeGame from '@/components/03_TestsDeNolan_MMIExplorer/ShakeGame';
+import ImposteurGame from '@/components/04_TestsDeNolan_Imposteur/ImposteurGame';
+import MazeGame from '@/components/05_Hacking_Absurdia/MazeGame';
 
 // --- CHANGEMENT ICI : On importe le nouveau jeu ---
-import ShooterGame from '@/components/04_Hacking/JacquotsBots/ShooterGame';
+import ShooterGame from '@/components/06_Hacking_JacquotsBots/ShooterGame';
 
 import DateContainer from '@/components/07_PireDateLestideau/DateContainer';
 import DevinPoidsContainer from '@/components/08_DevinPoids/DevinPoidsContainer';
@@ -34,7 +35,8 @@ function GameContent() {
             case '02_Geoguesseur':
                 return <GeoguesseurContainer />;
             case '03_TestsDeNolan_Intro':
-                return <IntroNolan />;
+                // return <IntroNolan />;
+                return <div className="text-white text-center p-10">IntroNolan manquante (fichier introuvable)</div>;
             case '03_TestsDeNolan_MMIExplorer':
                 return <ShakeGame />;
             case '04_TestsDeNolan_Imposteur':
@@ -91,8 +93,8 @@ function GameContent() {
                             className={`
                                 flex-shrink-0 px-3 py-2 rounded-lg text-xs font-medium transition-all
                                 ${currentStep === step
-                                ? 'bg-blue-600 text-white shadow-lg scale-105'
-                                : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'}
+                                    ? 'bg-blue-600 text-white shadow-lg scale-105'
+                                    : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'}
                             `}
                         >
                             {step.replace('0', '').replace('_', ' ')}

@@ -66,4 +66,53 @@ class GameplayController extends Controller
             $this->sendError("Paramètres manquants (id_e, id_j, id_lvl)");
         }
     }
+
+    public function validate()
+    {
+        if (isset($_POST["id_j"]) && isset($_POST["id_lvl"]) && isset($_POST["step"]) && isset($_POST["score"])) {
+            try {
+                $this->gameplayModel->validateStep($_POST['id_j'], $_POST['id_lvl'], $_POST['step'], $_POST['score']);
+                $this->sendSuccess(true, "Étape (Manche) validée et score enregistré");
+            } catch (Exception $e) {
+                $this->sendError("Erreur validation: " . $e->getMessage());
+            }
+        } else {
+            $this->sendError("Paramètres manquants (id_j, id_lvl, step, score)");
+        }
+    }
+
+    public function scores()
+    {
+        if (isset($_GET["id_e"]) && isset($_GET["id_lvl"])) {
+            try {
+                $scores = $this->gameplayModel->getTeamValidatedSteps($_GET['id_e'], $_GET['id_lvl']);
+                $this->sendSuccess($scores, "Historique des manches pour l'équipe sur ce niveau");
+            } catch (Exception $e) {
+                $this->sendError("Erreur récupération scores: " . $e->getMessage());
+            }
+        } else {
+            $this->sendError("Paramètres manquants (id_e, id_lvl)");
+        }
+    }
+
+    public function checkLevel()
+    {
+        // Prend JSON body aussi au cas où
+        $input = json_decode(file_get_contents('php://input'), true);
+        $id_e = $_POST['id_e'] ?? $input['id_e'] ?? null;
+        $id_lvl = $_POST['id_lvl'] ?? $input['id_lvl'] ?? null;
+
+        if ($id_e && $id_lvl) {
+            try {
+                $status = $this->gameplayModel->checkLevelStatus($id_e, $id_lvl);
+                $this->sendSuccess($status, "Statut du niveau");
+            } catch (Exception $e) {
+                $this->sendError("Erreur check niveau: " . $e->getMessage());
+            }
+        } else {
+            $this->sendError("Paramètres manquants (id_e, id_lvl)");
+        }
+    }
+
 }
+

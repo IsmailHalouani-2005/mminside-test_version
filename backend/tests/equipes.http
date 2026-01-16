@@ -1,22 +1,12 @@
-### Liste des équipes
-GET http://localhost:8000/api_v2.php/equipe/list
-Accept: application/json
+### 1. Créer le Gamemaster (Joueur 1)
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=GamemasterHTTP
 
 ###
 
-### Voir une équipe spécifique (ID 1)
-GET http://localhost:8000/api_v2.php/equipe/select?id=1
-Accept: application/json
-
-###
-
-### Trouver une équipe par Code
-GET http://localhost:8000/api_v2.php/equipe/find?code=TEST
-Accept: application/json
-
-###
-
-### Créer une équipe
+### 2. Créer une équipe (avec l'ID du gamemaster créé ci-dessus, ex: 1)
 POST http://localhost:8000/api_v2.php/equipe/add
 Content-Type: application/x-www-form-urlencoded
 
@@ -24,7 +14,7 @@ nom=EquipeHTTP&gamemaster=1&code=HTTP_TEST
 
 ###
 
-### Ajouter un joueur à une équipe
+### 3. Ajouter le Gamemaster comme joueur dans l'équipe
 POST http://localhost:8000/api_v2.php/equipe/addPlayer
 Content-Type: application/x-www-form-urlencoded
 
@@ -32,12 +22,68 @@ id_e=1&id_j=1
 
 ###
 
-### Liste des joueurs d'une équipe
-GET http://localhost:8000/api_v2.php/equipe/listPlayers?id_e=1
-Accept: application/json
+### 4. Créer 3 autres joueurs (pour remplir l'équipe)
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=Joueur2
+
+###
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=Joueur3
+
+###
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=Joueur4
 
 ###
 
-### Gamemaster d'une équipe
-GET http://localhost:8000/api_v2.php/equipe/gamemaster?id_e=1
+### 5. Ajouter les joueurs 2, 3, 4 à l'équipe
+POST http://localhost:8000/api_v2.php/equipe/addPlayer
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_j=2
+
+###
+POST http://localhost:8000/api_v2.php/equipe/addPlayer
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_j=3
+
+###
+POST http://localhost:8000/api_v2.php/equipe/addPlayer
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_j=4
+
+###
+
+### 6. Créer un 5ème joueur (Intrus)
+POST http://localhost:8000/api_v2.php/joueur/add
+Content-Type: application/x-www-form-urlencoded
+
+nom=Joueur5
+
+###
+
+### 7. Tenter d'ajouter le 5ème joueur (DOIT ÉCHOUER: "L'équipe est complète")
+POST http://localhost:8000/api_v2.php/equipe/addPlayer
+Content-Type: application/x-www-form-urlencoded
+
+id_e=1&id_j=5
+
+###
+
+### 8. Vérifications diverses
+### Liste des équipes
+GET http://localhost:8000/api_v2.php/equipe/list
+Accept: application/json
+
+###
+### Liste des joueurs de l'équipe (Doit en retourner 4)
+GET http://localhost:8000/api_v2.php/equipe/listPlayers?id_e=1
 Accept: application/json

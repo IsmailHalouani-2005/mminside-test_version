@@ -2,6 +2,19 @@
 
 class Controller
 {
+    protected function getInput()
+    {
+        // Check for JSON input
+        $contentType = $_SERVER["CONTENT_TYPE"] ?? '';
+        if (strpos($contentType, "application/json") !== false) {
+            $content = file_get_contents("php://input");
+            $data = json_decode($content, true);
+            return $data ?? [];
+        }
+        // Default to $_POST
+        return $_POST;
+    }
+
     protected function json($data, $status = 200)
     {
         header("Content-Type: application/json");

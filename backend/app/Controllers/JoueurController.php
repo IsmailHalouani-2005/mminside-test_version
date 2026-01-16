@@ -29,9 +29,10 @@ class JoueurController extends Controller
 
     public function add()
     {
-        if (isset($_POST["nom"])) {
+        $input = $this->getInput();
+        if (isset($input["nom"])) {
             try {
-                $id = $this->joueurModel->create($_POST['nom']);
+                $id = $this->joueurModel->create($input['nom']); //Je créé un joueurModel et je lui applique la  fonction crate
                 $this->sendSuccess($id, "Joueur créé");
             } catch (Exception $e) {
                 $this->sendError("Erreur création joueur: " . $e->getMessage());

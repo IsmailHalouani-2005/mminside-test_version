@@ -41,6 +41,8 @@ $router->add('POST', '/equipe/add', 'EquipeController', 'add');
 $router->add('POST', '/equipe/addPlayer', 'EquipeController', 'addPlayer');
 $router->add('GET', '/equipe/listPlayers', 'EquipeController', 'listPlayers'); // ?id_e=...
 $router->add('GET', '/equipe/gamemaster', 'EquipeController', 'gamemaster');  // ?id_e=...
+$router->add('GET', '/equipe/dashboard', 'EquipeController', 'dashboard');
+
 
 // --- Routes JOUEUR ---
 $router->add('GET', '/joueur/list', 'JoueurController', 'list');
@@ -51,7 +53,7 @@ $router->add('POST', '/joueur/add', 'JoueurController', 'add');
 $router->add('GET', '/jeu/list', 'JeuController', 'list');
 $router->add('GET', '/jeu/dialogues', 'JeuController', 'dialogues');     // ?id_jeu=...
 
-// --- Routes TEST ---
+// --- Routes TEST CONNEXION BDD---
 $router->add('GET', '/test/db', 'TestController', 'db');
 
 // --- Routes ETAPE ---
@@ -61,6 +63,9 @@ $router->add('GET', '/etape/list', 'EtapeController', 'list');        // ?id_jeu
 $router->add('GET', '/gameplay/teamProgress', 'GameplayController', 'teamProgress');       // ?id_e=...
 $router->add('POST', '/gameplay/updateTeamProgress', 'GameplayController', 'updateTeamProgress');
 $router->add('POST', '/gameplay/updatePlayerProgress', 'GameplayController', 'updatePlayerProgress');
+$router->add('POST', '/gameplay/validate', 'GameplayController', 'validate');
+$router->add('GET', '/gameplay/scores', 'GameplayController', 'scores');      // ?id_e=...&id_lvl=...
+$router->add('POST', '/gameplay/checkLevel', 'GameplayController', 'checkLevel');
 
 // Note: Les routes 'validate' et 'scores' (présentes dans l'ancienne API) 
 // ne sont pas encore implémentées dans GameplayController.

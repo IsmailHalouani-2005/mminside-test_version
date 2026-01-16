@@ -56,6 +56,11 @@ class EquipeController extends Controller
             try {
                 // On calcule l'ordre automatiquement
                 $currentCount = $this->equipeModel->getPlayerCount($_POST['id_e']);
+
+                if ($currentCount >= 4) {
+                    $this->sendError("L'équipe est complète (4 joueurs maximum)");
+                }
+
                 $ordre = $currentCount + 1;
 
                 $this->equipeModel->addPlayer($_POST['id_e'], $_POST['id_j'], $ordre);
@@ -84,5 +89,46 @@ class EquipeController extends Controller
         }
         $gm = $this->equipeModel->getGamemaster($_GET['id_e']);
         $this->sendSuccess($gm, "Gamemaster de l'équipe");
+    }
+
+    public function dashboard()
+    {
+        try {
+            // On utilise la nouvelle méthode enrichie
+            $equipes = $this->equipeModel->getAllWithProgression();
+            $data = [];
+
+            foreach ($equipes as $equipe) {
+                // Récupérer les joueurs de l'équipe
+                $joueurs = $this->equipeModel->getPlayers($equipe['id']);
+
+                // Formater les joueurs
+                $joueursFormat = [];
+                if ($joueurs) {
+                    foreach ($joueurs as $joueur) {
+                        $joueursFormat[] = [
+                            'id' => $joueur['id'],
+                            'nom' => $joueur['nom'],
+                            'is_gm' => ($joueur['id'] == $equipe['gamemaster'])
+                        ];
+                    }
+                }
+
+                $data[] = [
+                    'id' => $equipe['id'],
+                    'nom' => $equipe['nom'],
+                    'code' => $equipe['code'],
+                    'progression' => [
+                        'id_lvl' => $equipe['id_lvl'],
+                        'current_step' => $equipe['current_step']
+                    ],
+                    'joueurs' => $joueursFormat
+                ];
+            }
+
+            $this->sendSuccess($data, "Données dashboard (enrichies)");
+        } catch (Exception $e) {
+            $this->sendError("Erreur dashboard: " . $e->getMessage());
+        }
     }
 }

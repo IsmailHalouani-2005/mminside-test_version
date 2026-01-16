@@ -9,6 +9,17 @@ class Equipe extends Model
         return $this->fetchAll("SELECT * FROM Equipe");
     }
 
+    public function getAllWithProgression()
+    {
+        // On récupère les équipes AVEC leur progression actuelle
+        $sql = "SELECT e.*, tp.id_lvl, tp.current_step, el.nom as nom_etape_bdd
+                FROM Equipe e
+                LEFT JOIN TeamProgression tp ON e.id = tp.id_e
+                LEFT JOIN EtapeLvl el ON tp.id_lvl = el.id";
+        return $this->fetchAll($sql);
+    }
+
+
     public function find($id)
     {
         return $this->fetchOne("SELECT * FROM Equipe WHERE id = :id", [':id' => $id]);
@@ -27,8 +38,17 @@ class Equipe extends Model
             ':gamemaster' => $gamemaster,
             ':code' => $code
         ]);
-        return $this->lastInsertId();
+
+        $id_equipe = $this->lastInsertId();
+
+        // INITIALISATION PROGRESSION (AUTO)
+        // On met l'équipe directement à l'étape 1
+        $reqProg = "INSERT INTO TeamProgression (id_e, id_lvl, current_step) VALUES (:id_e, 1, '01_RebusSecretariat')";
+        $this->query($reqProg, [':id_e' => $id_equipe]);
+
+        return $id_equipe;
     }
+
 
     public function addPlayer($id_e, $id_j, $ordre)
     {

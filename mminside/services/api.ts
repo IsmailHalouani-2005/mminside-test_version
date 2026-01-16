@@ -51,6 +51,16 @@ async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise
         if (!res.ok) {
             const errorText = await res.text();
             console.error(`[API Error] ${res.status} ${res.statusText}: ${errorText}`);
+
+            try {
+                const jsonError = JSON.parse(errorText);
+                if (jsonError.msg) {
+                    throw new Error(jsonError.msg);
+                }
+            } catch (e) {
+                // Ignore parse error, fallback to generic
+            }
+
             throw new Error(`Erreur API: ${res.status} ${res.statusText}`);
         }
         return res.json();
@@ -191,7 +201,7 @@ export async function savePlayerProgress(idE: number, idJ: number, currentStep: 
     // Vérifions index.php : updatePlayerProgress attend id_e, id_j, id_lvl et optionnellement current_step
     // La demande dit : "pour la progression du joueur il faut envoyer id_e, id_j et id_lvl"
     // Je vais laisser current_step car il est dans la signature et peut être utile, mais je m'assure que id_lvl est bien là.
-    
+
     formData.append('id_lvl', idLvl.toString());
     // On envoie aussi current_step au cas où l'API PHP a été mise à jour pour le stocker aussi
     formData.append('current_step', currentStep);
@@ -205,5 +215,54 @@ export async function savePlayerProgress(idE: number, idJ: number, currentStep: 
 }
 
 
+// GET : Dashboard
+export interface DashboardEquipe extends Equipe {
+    joueurs: (Joueur & { is_gm: boolean })[];
+    progression: {
+        id_lvl: number;
+        current_step: string;
+    };
+}
+
+export async function getDashboardData() {
+    const json = await fetchAPI<DashboardEquipe[]>('equipe/dashboard');
+    return json.data;
+}
+
 // GET : Score
 // Get the score of team
+export async function getTeamScores(idE: number, idLvl: number) {
+    const json = await fetchAPI<any[]>(`gameplay/scores?id_e=${idE}&id_lvl=${idLvl}`);
+    return json.data;
+}
+
+// POST : Valider une sous-étape (Manche)
+export async function validateStep(idJ: number, idLvl: number, step: number, score: number) {
+    const formData = new FormData();
+    formData.append('id_j', idJ.toString());
+    formData.append('id_lvl', idLvl.toString());
+    formData.append('step', step.toString());
+    formData.append('score', score.toString());
+
+    const json = await fetchAPI('gameplay/validate', {
+        method: 'POST',
+        body: formData,
+    });
+
+    return json.data;
+}
+
+export async function checkTeamLevelCompletion(idE: number, idLvl: number) {
+    const formData = new FormData();
+    formData.append('id_e', idE.toString());
+    formData.append('id_lvl', idLvl.toString());
+
+    const json = await fetchAPI<{ status: boolean; missing?: string[]; required?: number }>(
+        'gameplay/checkLevel',
+        {
+            method: 'POST',
+            body: formData,
+        }
+    );
+    return json.data;
+}

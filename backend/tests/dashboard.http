@@ -1,0 +1,9 @@
+### Récupérer les données du Dashboard
+GET http://localhost:8000/api_v2.php/equipe/dashboard
+Accept: application/json
+
+### Vérification attendue :
+# Le JSON doit contenir une clé "status": "success"
+# Et une clé "data" qui est un tableau d'équipes.
+# Chaque équipe doit avoir : id, nom, code, joueurs (tableau).
+# Chaque joueur doit avoir : id, nom, is_gm (booléen).

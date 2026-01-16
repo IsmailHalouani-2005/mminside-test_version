@@ -11,7 +11,7 @@ Accept: application/json
 ###
 
 ### Créer un joueur
-POST http://localhost:8000/api_v2.php/joueur/add
+POST http://localhost:8000/api_v2.php/joueur/add?
 Content-Type: application/x-www-form-urlencoded
 
 nom=JoueurHTTP
