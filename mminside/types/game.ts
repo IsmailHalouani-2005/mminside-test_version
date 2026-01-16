@@ -1,4 +1,6 @@
 import { GAME_TIMELINE } from "@/app/data/gameTimeline";
+
+// La liste des étapes est dérivée de GAME_TIMELINE (source unique de vérité)
 export const ALL_STEPS = GAME_TIMELINE.map(step => step.id);
 export type StepId = string;
 
