@@ -1,5 +1,4 @@
-import { Speaker } from './narrativeData';
-
+export type Speaker = 'Narrateur' | 'Secrétaire' | 'M. Lestideau' | 'Bastien' | 'none';
 export type StepType = 'DIALOGUE' | 'MISSION';
 
 export interface GameStep {
@@ -8,7 +7,7 @@ export interface GameStep {
     speaker?: Speaker;
     text?: string;
     action?: 'scanner';
-    codeScanner?: string; // Code attendu lors du scan
+    codeScanner?: string;
     missionId?: string;
 }
 
@@ -45,23 +44,19 @@ export const GAME_TIMELINE: GameStep[] = [
     { id: 't2_5', type: 'DIALOGUE', speaker: 'Bastien', text: "Réussissez ces 3 tests et je verrais comment mieux vous orienter." },
 
     // --- MISSION 3 ---
-    { id: '03_TestsDeNolan_Intro', type: 'MISSION', missionId: 'TestsDeNolan_Intro' },
     { id: '03_TestsDeNolan_MMIExplorer', type: 'MISSION', missionId: 'TestsDeNolan_MMIExplorer' },
-    { id: '03_TestsDeNolan_Imposteur', type: 'MISSION', missionId: 'TestsDeNolan_Imposteur' },
-    { id: '03_TestsDeNolan_Poids', type: 'MISSION', missionId: 'TestsDeNolan_Poids' },
 
     // --- TRANSITION 3 -> 4 ---
     { id: 't3_1', type: 'DIALOGUE', speaker: 'Bastien', text: "Pas mal... Mais vous pouvez mieux faire, si vous êtes vraiment des nôtres." },
 
-    // --- MISSION 4 ---
-    { id: '04_Hacking_Absurdia', type: 'MISSION', missionId: 'Hacking_Absurdia' },
-    { id: '04_Hacking_JacquotsBots', type: 'MISSION', missionId: 'Hacking_JacquotsBots' },
+    // --- MISSION 4
+    { id: '04_TestsDeNolan_Imposteur', type: 'MISSION', missionId: 'TestsDeNolan_Imposteur' },
 
     // --- TRANSITION 4 -> 5 ---
     { id: 't4_1', type: 'DIALOGUE', speaker: 'Bastien', text: "Ok, vous avez fait fort, bravo. Ils vous reste une dernière mission pour me convaincre..." },
 
     // --- MISSION 5 ---
-    { id: '05_PireDateLestideau', type: 'MISSION', missionId: 'PireDateLestideau' },
+    { id: '05_Hacking_Absurdia', type: 'MISSION', missionId: 'Hacking_Absurdia' },
 
     // --- TRANSITION 5 -> 6 ---
     { id: 't5_1', type: 'DIALOGUE', speaker: 'Bastien', text: "Chapeau, vous m’avez bien convaincu." },
@@ -70,6 +65,9 @@ export const GAME_TIMELINE: GameStep[] = [
     { id: 't5_4', type: 'DIALOGUE', speaker: 'Bastien', text: "Pour se faire, M. JOCQUOT vous à préparer un virus, qui va vous aider à attaquer le parefeu." },
     { id: 't5_5', type: 'DIALOGUE', speaker: 'Bastien', text: "Détruisez le plus de Face Raiders pour outrepasser la sécurité de l’ordinateur de M. Lestideau." },
     { id: 't5_6', type: 'DIALOGUE', speaker: 'Bastien', text: "Et surtout, bonne chance." },
+
+    // --- MISSION 6 ---
+    { id: '06_Hacking_JacquotsBots', type: 'MISSION', missionId: 'Hacking_JacquotsBots' },
 
     // --- TRANSITION 6 -> 7 ---
     { id: 't6_1', type: 'DIALOGUE', speaker: 'Narrateur', text: "Tout va bien ? Je viens de croiser Bastien dans les escaliers, il a été appelé par le chef du département !" },
@@ -85,20 +83,21 @@ export const GAME_TIMELINE: GameStep[] = [
     { id: 't6_11', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Mmmh je ne sais pas si tu mérites de retrouver ta place en MMI..." },
     { id: 't6_12', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "On va voir si tu me connais bien. Je vais te poser des questions et tu vas y répondre." },
 
-    // --- MISSION 6 ---
-    { id: '06_DevinPoids', type: 'MISSION', missionId: 'DevinPoids' },
+    // --- MISSION 7 ---
+    { id: '07_PireDateLestideau', type: 'MISSION', missionId: 'PireDateLestideau' },
+
 
     // --- TRANSITION 7 -> 8 ---
     { id: 't7_1', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Mouais pas mal, j’ai vu mieux." },
     { id: 't7_2', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Bon allez, faisons un autre test. Je vais te montrer des images, tu devras trouver leur poids en mega octet dans un temps imparti. Tes amis pourront t’aider." },
 
-    // --- TRANSITION 8 -> 9 ---
+    // --- MISSION 8 ---
+    { id: '08_DevinPoids', type: 'MISSION', missionId: 'DevinPoids' },
+
+    // --- FIN ---
     { id: 't8_1', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Bon, tu as sû prouver que tu étais digne d’un étudiant MMI." },
     { id: 't8_2', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Je reconnais avoir fait une erreur en te retirant de ce parcours." },
     { id: 't8_3', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Félicitations pour ton retour en MMI, et à tes 3 amis qui t’ont aider." },
     { id: 't8_4', type: 'DIALOGUE', speaker: 'M. Lestideau', text: "Rendez vous en Amphi 007, un collègue vous fera signer votre contrat de réadmission." },
     { id: 't8_5', type: 'DIALOGUE', speaker: 'none', text: "Rendez vous en Amphi 007" },
-
-    // --- FIN ---
-    { id: 'FIN', type: 'DIALOGUE', speaker: 'Narrateur', text: "Félicitations ! Vous avez terminé toutes les missions." }
 ];
