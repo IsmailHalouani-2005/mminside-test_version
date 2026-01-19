@@ -5,38 +5,63 @@ import { DebugWrapper } from '@/components/shared/DebugWrapper';
 import { useGameState } from '@/hooks/useGameState';
 import { Button } from '@/components/shared/Button';
 
-// Question Data
+// Question Data - Niveau Difficile / Expert MMI
 const QUESTIONS = [
     {
         id: 1,
-        domain: "HTML",
-        question: "Laquelle de ces balises n'existe PAS ?",
+        domain: "INTÉGRATION",
+        question: "Laquelle de ces balises HTML5 n'existe PAS dans le standard ?",
         options: [
-            { id: 'A', text: '<section>' },
-            { id: 'B', text: '<box-shadow>', isImpostor: true },
-            { id: 'C', text: '<nav>' }
-        ]
+            { id: 'A', text: '<ruby>' },
+            { id: 'B', text: '<container>', isImpostor: true },
+            { id: 'C', text: '<bdi>' }
+        ],
+        anecdote: "Piégé ! <container> est souvent une classe (Bootstrap/Tailwind), mais la balise n'existe pas. <ruby> sert aux annotations asiatiques."
     },
     {
         id: 2,
-        domain: "CSS",
-        question: "Quelle propriété CSS est fausse ?",
+        domain: "DÉVELOPPEMENT JS",
+        question: "En JavaScript, quel type de donnée primitif n'existe PAS ?",
         options: [
-            { id: 'A', text: 'color: blue' },
-            { id: 'B', text: 'flex-direction: middle', isImpostor: true },
-            { id: 'C', text: 'margin: 0' }
-        ]
+            { id: 'A', text: 'bigint' },
+            { id: 'B', text: 'symbol' },
+            { id: 'C', text: 'float', isImpostor: true }
+        ],
+        anecdote: "En JS, tout est 'number'. Il n'y a pas de distinction int/float native comme en C ou Java !"
     },
     {
         id: 3,
-        domain: "CULTURE MMI",
-        question: "Lequel n'est PAS un logiciel Adobe ?",
+        domain: "UX / DESIGN",
+        question: "Lequel de ces principes UX est une pure invention ?",
         options: [
-            { id: 'A', text: 'Photoshop' },
-            { id: 'B', text: 'Figma', isImpostor: true },
-            { id: 'C', text: 'Illustrator' }
-        ]
+            { id: 'A', text: 'La Loi de Hick' },
+            { id: 'B', text: 'Le Théorème de Comic Sans', isImpostor: true },
+            { id: 'C', text: 'L\'Effet Von Restorff' }
+        ],
+        anecdote: "La loi de Hick (temps de décision) et Von Restorff (isolation) existent. Le théorème Comic Sans, c'est juste du mauvais goût."
     },
+    {
+        id: 4,
+        domain: "AUDIOVISUEL",
+        question: "Dans le vocabulaire du cadrage, quel plan n'existe pas ?",
+        options: [
+            { id: 'A', text: 'Le Plan Italien' },
+            { id: 'B', text: 'Le Plan Allemand', isImpostor: true },
+            { id: 'C', text: 'Le Plan Américain' }
+        ],
+        anecdote: "Le plan Italien coupe aux genoux, l'Américain aux cuisses (pour les colts). L'Allemand n'existe pas au cinéma !"
+    },
+    {
+        id: 5,
+        domain: "CULTURE WEB",
+        question: "Quelle erreur HTTP est une pure fiction ?",
+        options: [
+            { id: 'A', text: '418 I\'m a teapot' },
+            { id: 'B', text: '451 Unavailable For Legal Reasons' },
+            { id: 'C', text: '707 Server Tired', isImpostor: true }
+        ],
+        anecdote: "L'erreur 418 existe vraiment (Poisson d'avril 1998) ! La 707 n'existe pas, même si les serveurs fatiguent parfois."
+    }
 ];
 
 export default function ImposteurGame() {
@@ -44,8 +69,9 @@ export default function ImposteurGame() {
     const [currentStep, setCurrentStep] = useState(0);
     const [score, setScore] = useState(0);
     const [showError, setShowError] = useState(false);
+    const [showSuccess, setShowSuccess] = useState(false);
     const [gameFinished, setGameFinished] = useState(false);
-    const [nolanText, setNolanText] = useState("Initialisation de l'interrogatoire...");
+    const [nolanText, setNolanText] = useState("Initialisation du niveau EXPERT...");
 
     const currentQuestion = QUESTIONS[currentStep];
 
@@ -53,21 +79,27 @@ export default function ImposteurGame() {
         if (option.isImpostor) {
             // Success
             setScore(prev => prev + 100);
-            if (currentStep < QUESTIONS.length - 1) {
-                setCurrentStep(prev => prev + 1);
-                setNolanText("Bien. Suivant.");
-            } else {
-                setGameFinished(true);
-            }
+            setShowSuccess(true);
+            setNolanText(currentQuestion.anecdote || "Bien vu !");
+            
+            setTimeout(() => {
+                setShowSuccess(false);
+                if (currentStep < QUESTIONS.length - 1) {
+                    setCurrentStep(prev => prev + 1);
+                    setNolanText("Pas mal. La suivante est plus dure.");
+                } else {
+                    setGameFinished(true);
+                }
+            }, 3500); // Temps un peu plus long pour lire les anecdotes techniques
         } else {
             // Fail
             setShowError(true);
-            setNolanText("IMPOSTEUR ! Ce n'est pas un intrus, c'est valide ! On recommence.");
+            setNolanText("IMPOSTEUR ! C'est une vraie notion MMI ! Tu bluffes !");
             setTimeout(() => {
                 setShowError(false);
                 setCurrentStep(0); // Reset to start
                 setScore(0);
-                setNolanText("Reprenons depuis le début.");
+                setNolanText("On recommence tout. Prouve que tu mérites ta place.");
             }, 2000);
         }
     };
@@ -77,9 +109,9 @@ export default function ImposteurGame() {
             <DebugWrapper title="03.2 Résultat Interrogatoire" nextStep="03_TestsDeNolan_Poids">
                 <div className="flex flex-col items-center justify-center gap-6 h-full text-center animate-in fade-in zoom-in">
                     <div className="bg-white text-gray-900 p-8 rounded-custom border-2 border-newGreen shadow-custom max-w-sm w-full font-[family-name:var(--font-geist-mono)]">
-                        <div className="text-4xl mb-4">🔓</div>
-                        <h2 className="text-2xl font-bold text-newGreen mb-2">ACCÈS ACCORDÉ</h2>
-                        <p className="text-gray-600 mb-6 font-sans">"Pas mal. Vous savez au moins reconnaître un imposteur."</p>
+                        <div className="text-4xl mb-4">🎓</div>
+                        <h2 className="text-2xl font-bold text-newGreen mb-2">EXPERTISE VALIDÉE</h2>
+                        <p className="text-gray-600 mb-6 font-sans">"Impressionnant. Tu connais les détails techniques que seuls les vrais MMI maîtrisent."</p>
 
                         <div className="text-xs text-gray-500 mb-6">
                             Score final: {score} PTS
@@ -100,9 +132,9 @@ export default function ImposteurGame() {
     return (
         <DebugWrapper title="03.2 Qui est l'imposteur ?" nextStep="03_TestsDeNolan_Poids">
             <div className={`
-                flex flex-col items-center justify-center min-h-[400px] w-full max-w-lg p-6
+                flex flex-col items-center justify-center min-h-[480px] w-full max-w-lg p-6
                 bg-white text-gray-900 font-[family-name:var(--font-geist-mono)] rounded-custom border-2 transition-colors duration-500
-                ${showError ? 'border-newRed bg-red-50' : 'border-gray-200'}
+                ${showError ? 'border-newRed bg-red-50' : showSuccess ? 'border-newGreen bg-green-50' : 'border-gray-200'}
                 shadow-custom
             `}>
 
@@ -112,12 +144,18 @@ export default function ImposteurGame() {
                     <span>GAINS : {score} PTS</span>
                 </div>
 
-                {/* Nolan Text */}
-                <div className="w-full text-center italic text-gray-600 min-h-[60px] mb-6 px-4 font-sans">
-                    {showError
-                        ? <span className="text-newRed font-bold animate-pulse">⚠️ {nolanText}</span>
-                        : <span className="animate-in fade-in">{`[${currentQuestion.domain}] Nolan : "${currentQuestion.question}"`}</span>
-                    }
+                {/* Nolan Text / Feedback */}
+                <div className="w-full text-center min-h-[100px] mb-6 px-4 flex items-center justify-center">
+                    {showError ? (
+                        <span className="text-newRed font-bold animate-pulse text-lg">⚠️ {nolanText}</span>
+                    ) : showSuccess ? (
+                        <span className="text-newGreen font-bold animate-bounce text-sm md:text-base">{nolanText}</span>
+                    ) : (
+                        <div className="flex flex-col gap-2">
+                            <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Thème : {currentQuestion.domain}</span>
+                            <span className="text-gray-800 font-sans text-lg italic">"{currentQuestion.question}"</span>
+                        </div>
+                    )}
                 </div>
 
                 {/* Options List */}
@@ -126,19 +164,26 @@ export default function ImposteurGame() {
                         <button
                             key={option.id}
                             onClick={() => handleChoice(option)}
-                            disabled={showError}
+                            disabled={showError || showSuccess}
                             className={`
-                                w-full text-left p-4 rounded-xl border-l-4 transition-all hover:translate-x-1 shadow-sm
-                                ${showError
+                                w-full text-left p-4 rounded-xl border-l-4 transition-all shadow-sm relative overflow-hidden group
+                                ${showError || showSuccess
                                     ? 'bg-gray-100 border-gray-300 text-gray-400 cursor-not-allowed'
                                     : 'bg-gray-50 border-gray-300 hover:border-newGreen hover:bg-green-50 active:scale-[0.98] text-gray-800'
                                 }
                             `}
                         >
-                            <span className={`font-bold mr-3 ${showError ? 'text-gray-400' : 'text-newGreen'}`}>
+                            <span className={`font-bold mr-3 ${showError || showSuccess ? 'text-gray-400' : 'text-newGreen'}`}>
                                 [{option.id}]
                             </span>
                             {option.text}
+                            
+                            {/* Hover effect hint */}
+                            {!showError && !showSuccess && (
+                                <span className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 text-xs text-gray-400 transition-opacity">
+                                    Est-ce l'imposteur ?
+                                </span>
+                            )}
                         </button>
                     ))}
                 </div>
