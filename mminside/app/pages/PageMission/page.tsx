@@ -16,16 +16,11 @@ function PageMissionContent() {
                     <h1 className="text-title1">MMInside</h1>
                 </header>
                 <TempsRestant />
-                <h2 className="text-lg font-bold">
-                    Mission en cours
-                </h2>
             </div>
 
             <div className="flex-1 min-h-0 w-full relative">
                 <UI_Section>
-                    <div className="w-full h-full flex flex-col overflow-y-auto scrollbar-hide">
-                        <GameOrchestrator />
-                    </div>
+                    <GameOrchestrator />
                 </UI_Section>
             </div>
 

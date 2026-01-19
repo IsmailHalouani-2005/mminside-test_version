@@ -23,7 +23,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const [isLoaded, setIsLoaded] = useState(false);
     const [equipeId, setEquipeId] = useState<number | null>(null);
     const [playerId, setPlayerId] = useState<number | null>(null);
-    
+
     // Mock/Simple implementation for legacy support (Geoguesseur etc.)
     const [simulatedPlayerId, setSimulatedPlayerId] = useState('p1');
     const [stepProgress, setStepProgress] = useState<Record<string, boolean>>({});
@@ -39,7 +39,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
                 const pId = parseInt(session.playerUid);
                 if (!isNaN(pId)) setPlayerId(pId);
             }
-            
+
             // Récupérer l'ID de l'équipe depuis la session s'il existe
             if (session?.equipeId) {
                 const eId = parseInt(session.equipeId);
@@ -50,14 +50,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
                 try {
                     // 2. Trouver l'ID équipe et la progression serveur
                     const { findEquipeCode, getTeamProgress } = await import("@/services/api");
-                    
+
                     // Si on n'a pas l'ID équipe dans la session, on le cherche via l'API
                     let eqId = equipeId;
                     if (!eqId) {
                         const equipeData = await findEquipeCode(groupCode);
                         if (Array.isArray(equipeData) && equipeData.length > 0) eqId = equipeData[0].id;
                         else if (equipeData && 'id' in equipeData) eqId = (equipeData as any).id;
-                        
+
                         if (eqId) setEquipeId(eqId);
                     }
 
@@ -90,11 +90,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
                 // Pas de session de groupe, on utilise le comportement par défaut ou on reset
                 // Pour l'instant on garde le comportement par défaut (t0_1)
             }
-            
+
             // Load other states (Legacy support)
             const savedPlayer = localStorage.getItem('gamePlayerId');
             if (savedPlayer) setSimulatedPlayerId(savedPlayer);
-            
+
             const savedProgress = localStorage.getItem('gameStepProgress');
             if (savedProgress) setStepProgress(JSON.parse(savedProgress));
 
