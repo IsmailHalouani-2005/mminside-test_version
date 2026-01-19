@@ -92,9 +92,9 @@ export function useTeamCard(equipe: Equipe, onRefresh?: () => void) {
         const currentLvl = equipe.progression.id_lvl;
         try {
             const check = await checkTeamLevelCompletion(equipe.id, currentLvl);
-            if (!check.status) {
-                const missing = check.missing?.join(", ");
-                alert(`Impossible de passer au niveau suivant.\n${check.missing?.length} joueur(s) n'ont pas fini :\n${missing}`);
+            if (!check.complete) {
+                const details = check.missing?.map(p => `${p.nom} (${p.progress})`).join("\n");
+                alert(`Impossible de passer au niveau suivant.\n\n${details}`);
                 return;
             }
             const currentIndex = STEPS.findIndex(s => s.id === currentLvl);

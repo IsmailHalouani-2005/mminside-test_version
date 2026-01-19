@@ -1,0 +1,48 @@
+### Test de vérification de complétion d'une STEP spécifique (Sync Lock)
+
+### Scénario : Vérifier si tous les joueurs de l'équipe 1 ont fini la manche 2 du niveau 3
+
+### 1. Vérifier la manche 1 du niveau 3 (MMI Explorer)
+GET http://localhost:8000/api_v2.php/gameplay/checkStepCompletion?id_e=1&id_lvl=3&step=1
+Accept: application/json
+
+###
+
+### 2. Vérifier la manche 2 du niveau 3
+GET http://localhost:8000/api_v2.php/gameplay/checkStepCompletion?id_e=1&id_lvl=3&step=2
+Accept: application/json
+
+###
+
+### 3. Vérifier la manche 3 du niveau 3
+GET http://localhost:8000/api_v2.php/gameplay/checkStepCompletion?id_e=1&id_lvl=3&step=3
+Accept: application/json
+
+###
+
+### Réponse attendue si INCOMPLET (2 joueurs sur 4 ont validé):
+# {
+#   "status": true,
+#   "data": {
+#     "complete": false,
+#     "validated": 2,
+#     "required": 4,
+#     "missing": [
+#       { "id": 3, "nom": "Joueur3" },
+#       { "id": 4, "nom": "Joueur4" }
+#     ]
+#   },
+#   "msg": "Vérification de complétion de la step"
+# }
+
+### Réponse attendue si COMPLET (tous ont validé):
+# {
+#   "status": true,
+#   "data": {
+#     "complete": true,
+#     "validated": 4,
+#     "required": 4,
+#     "missing": []
+#   },
+#   "msg": "Vérification de complétion de la step"
+# }

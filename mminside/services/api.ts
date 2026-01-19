@@ -252,17 +252,47 @@ export async function validateStep(idJ: number, idLvl: number, step: number, sco
     return json.data;
 }
 
-export async function checkTeamLevelCompletion(idE: number, idLvl: number) {
+// POST : Valider une sous-étape ET vérifier la synchronisation (Smart Validation)
+export async function validateAndProgress(idJ: number, idE: number, idLvl: number, step: number, score: number) {
     const formData = new FormData();
+    formData.append('id_j', idJ.toString());
     formData.append('id_e', idE.toString());
     formData.append('id_lvl', idLvl.toString());
+    formData.append('step', step.toString());
+    formData.append('score', score.toString());
 
-    const json = await fetchAPI<{ status: boolean; missing?: string[]; required?: number }>(
-        'gameplay/checkLevel',
-        {
-            method: 'POST',
-            body: formData,
-        }
-    );
+    const json = await fetchAPI<{
+        complete: boolean;
+        validated: number;
+        required: number;
+        missing: Array<{ id: number; nom: string }>;
+    }>('gameplay/validateAndProgress', {
+        method: 'POST',
+        body: formData,
+    });
+
     return json.data;
 }
+
+// GET : Vérifier si toute l'équipe a terminé un niveau
+export async function checkTeamLevelCompletion(idE: number, idLvl: number) {
+    const json = await fetchAPI<{
+        complete: boolean;
+        missing: Array<{ id: number; nom: string; progress: string }>;
+        expected_steps: number;
+        total_players: number;
+    }>(`gameplay/checkCompletion?id_e=${idE}&id_lvl=${idLvl}`);
+    return json.data;
+}
+
+// GET : Vérifier si toute l'équipe a terminé une STEP spécifique (Sync Lock)
+export async function checkStepCompletion(idE: number, idLvl: number, step: number) {
+    const json = await fetchAPI<{
+        complete: boolean;
+        validated: number;
+        required: number;
+        missing: Array<{ id: number; nom: string }>;
+    }>(`gameplay/checkStepCompletion?id_e=${idE}&id_lvl=${idLvl}&step=${step}`);
+    return json.data;
+}
+
