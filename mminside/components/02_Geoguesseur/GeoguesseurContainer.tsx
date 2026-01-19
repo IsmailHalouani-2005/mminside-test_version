@@ -311,7 +311,7 @@ export default function GeoguesseurContainer() {
     }, []);
 
     return (
-        <DebugWrapper title="02. GeoGuesseur IUT" nextStep="03_TestsDeNolan_Intro">
+        <DebugWrapper title="02. GeoGuesseur IUT" nextStep="03_TestsDeNolan_MMIExplorer">
             <div className={`flex flex-col items-center w-full max-w-sm min-h-[500px] gap-4 transition-colors duration-200 ${flashRed ? 'bg-red-100' : ''}`}>
 
                 {/* === ÉCRAN START : Secrétariat === */}
@@ -467,7 +467,7 @@ export default function GeoguesseurContainer() {
                         )}
 
                         <button
-                            onClick={() => goToNextStep('03_TestsDeNolan_Intro')}
+                            onClick={() => goToNextStep('03_TestsDeNolan_MMIExplorer')}
                             className="w-full py-3 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:bg-blue-700 transition-colors"
                         >
                             Aller voir Nolan →
@@ -555,7 +555,7 @@ export default function GeoguesseurContainer() {
                         </Button>
 
                         <button
-                            onClick={() => goToNextStep('03_TestsDeNolan_Intro')}
+                            onClick={() => goToNextStep('03_TestsDeNolan_MMIExplorer')}
                             className="w-full py-4 bg-blue-600 text-white font-bold rounded-xl shadow-md hover:bg-blue-700 transition-colors"
                         >
                             Aller voir Nolan →
