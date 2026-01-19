@@ -21,11 +21,9 @@ export default function GameOrchestrator() {
     const currentIndex = GAME_TIMELINE.findIndex(step => step.id === currentStep);
     const currentStepData = GAME_TIMELINE[currentIndex];
 
-    // 2. Calculer l'ID de l'étape suivante (pour le bouton "Suivant" des dialogues)
     const nextStepData = GAME_TIMELINE[currentIndex + 1];
     const nextStepId = nextStepData ? nextStepData.id : 'FIN';
     
-    // Vérifier si la prochaine étape est une mission (pour afficher "Continuer" au lieu de "Suivant")
     const isLastDialogue = nextStepData && nextStepData.type === 'MISSION';
 
     if (!currentStepData) {

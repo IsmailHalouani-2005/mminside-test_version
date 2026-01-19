@@ -13,11 +13,16 @@ import { GroupInfoCard } from "@/app/Components/GroupInfoCard";
 import { StepId } from "@/types/game";
 import { findEquipeCode, getTeamProgress } from "@/services/api";
 import { getSession } from "@/lib/session";
+import { GameProvider, useGameState } from "@/hooks/useGameState";
+import { GAME_TIMELINE } from "@/app/data/gameTimeline";
 
 function PageOutilsContent() {
     const searchParams = useSearchParams();
     const [code, setCode] = useState("");
-    const [currentStep, setCurrentStep] = useState<StepId>('01_RebusSecretariat');
+    const [currentStep, setCurrentStep] = useState<StepId>('t0_1');
+    
+    // Utilisation du hook useGameState pour accéder à la fonction nextStep et à l'étape courante du contexte
+    const { nextStep, currentStep: contextStep } = useGameState();
 
     // Initialisation Code + Polling
     useEffect(() => {
@@ -39,10 +44,8 @@ function PageOutilsContent() {
 
         if (!effectiveCode) return;
 
-        // 2. Poll Step logic
         const fetchStep = async () => {
             try {
-                // Resolve ID
                 const equipeData = await findEquipeCode(effectiveCode);
                 let eqId: number | null = null;
                 if (Array.isArray(equipeData) && equipeData.length > 0) eqId = equipeData[0].id; // Safe cast check
@@ -65,6 +68,17 @@ function PageOutilsContent() {
 
     }, [searchParams]);
 
+    // Synchroniser l'étape locale avec celle du contexte si disponible
+    useEffect(() => {
+        if (contextStep && contextStep !== 't0_1') {
+            setCurrentStep(contextStep as StepId);
+        }
+    }, [contextStep]);
+
+    // Trouver le codeScanner attendu pour l'étape actuelle
+    const currentStepData = GAME_TIMELINE.find(s => s.id === currentStep);
+    const expectedCode = currentStepData?.codeScanner;
+
     return (
         <div className="flex h-screen w-screen flex-col bg-gray-100 p-4 shadow-custom">
 
@@ -83,8 +97,19 @@ function PageOutilsContent() {
                 )}
 
                 <div className="flex w-full shrink-0 flex-row gap-4">
-                    <ActionCard text={"Discuter avec quelqu'un"} iconType={"scanner"} />
-                    <ActionCard text={"Scanner un code"} iconType={"camera"} bgColor={"white"} fontColor={"black"} />
+                    <ActionCard 
+                        text={"Discuter avec quelqu'un (Désactivé)"} 
+                        iconType={"scanner"} 
+                        disabled={true}
+                    />
+                    <ActionCard 
+                        text={"Scanner un code"} 
+                        iconType={"camera"} 
+                        bgColor={"white"} 
+                        fontColor={"black"} 
+                        nextStep={nextStep}
+                        expectedCode={expectedCode}
+                    />
                 </div>
 
                 <div className="flex-1 h-full overflow-y-auto pb-4">
@@ -104,7 +129,9 @@ function PageOutilsContent() {
 export default function PageOutils() {
     return (
         <Suspense fallback={<div>Chargement...</div>}>
-            <PageOutilsContent />
+            <GameProvider>
+                <PageOutilsContent />
+            </GameProvider>
         </Suspense>
     );
 }

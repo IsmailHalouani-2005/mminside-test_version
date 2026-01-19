@@ -87,14 +87,6 @@ export default function GeoguesseurContainer() {
     return (
         <DebugWrapper title="02. Localisation (Géoguesseur)" nextStep="03_TestsDeNolan_Intro">
             <div className="flex flex-col items-center gap-6 w-full max-w-sm px-4">
-
-                {/* Intro Text */}
-                <div className="bg-white p-4 rounded-lg shadow-sm w-full">
-                    <p className="text-sm text-gray-700">
-                        <span className="font-bold">Secrétaire :</span> "J'ai besoin de codes spécifiques pour débloquer votre dossier. J'ai envoyé une localisation différente à chacun de vous. Allez-y et scannez le QR code sur place."
-                    </p>
-                </div>
-
                 {/* Location Image */}
                 <div className="w-full aspect-video bg-gray-100 rounded-lg flex flex-col items-center justify-center border-2 border-dashed border-gray-300 overflow-hidden shadow-sm relative">
                     {isCurrentPlayerValidated ? (
