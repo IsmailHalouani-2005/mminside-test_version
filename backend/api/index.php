@@ -260,13 +260,11 @@ class Gameplay extends BDHandler {
             $check = $this->select($checkReq, [':id_e' => $id_e]);
 
             if (empty($check)) {
-                // Création : L'équipe commence le jeu
                 $lvl = $id_lvl ?: 1;
-                $step = $current_step ?: '01_RebusSecretariat';
+                $step = $current_step ?: 't0_1';
                 $req = "INSERT INTO TeamProgression (id_e, id_lvl, current_step) VALUES (:id_e, :lvl, :step)";
                 $params = [':id_e' => $id_e, ':lvl' => $lvl, ':step' => $step];
             } else {
-                // Mise à jour partielle
                 $updates = [];
                 $params = [':id_e' => $id_e];
 
